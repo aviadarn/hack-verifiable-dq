@@ -1,0 +1,28 @@
+# Datasets and anything derived from participant video. Never committed.
+data/
+corpora/
+generated/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.parquet
+frames/
+features/
+video/
+
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Scratch
+scratch/
+tmp/
