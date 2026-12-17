@@ -292,15 +292,16 @@
     <p class="eyebrow">Measurement report &middot; December 2026</p>
     <h1>What quality checks on robot training data actually catch</h1>
     <p class="standfirst">
-      Five checks, two planted defect types, 384 egocentric cooking recordings.
+      Five checks, four planted defect types, 384 egocentric cooking recordings.
       The check with the highest recall turned out to carry no information at
-      all, and the desync band that breaks a trained policy was invisible to
-      everything measured.
+      all &mdash; sometimes negative information &mdash; and the desync band that
+      breaks a trained policy was invisible to everything measured.
     </p>
     <div class="meta">
       <span><b>Corpus</b> CaptainCook4D, 384 recordings, 94.5&nbsp;h</span>
       <span><b>Steps</b> 5,700 annotated</span>
-      <span><b>Groups</b> 8 participants, 10 sites</span>
+      <span><b>Groups</b> 8 participants, 10 sites, 24 tasks</span>
+      <span><b>Matrix</b> 5 checks &times; 4 defects, 6 cells carry signal</span>
       <span><b>Compute</b> one laptop, $0</span>
     </div>
   </header>
@@ -395,6 +396,78 @@
         precision 1.000 at every rate with a 0.000 false-positive rate, at recall
         0.063 to 0.096. <strong>Ranking graders by recall ships both useless checks
         and bins the one that works.</strong>
+      </p>
+
+      <h3>It can be worse than uninformative</h3>
+      <p>
+        Against <code>annotator_drift</code> &mdash; an offset that grows across
+        the session, so the first step does not move and the last moves furthest
+        &mdash; the same check fires <em>less</em> often on the defective version
+        than on the sound one.
+      </p>
+    </div>
+
+    <div class="tablewrap col">
+      <table>
+        <caption>Drift spreads successive steps apart, removing overlaps the clean annotation had.</caption>
+        <thead>
+          <tr><th scope="col">Injection rate</th><th scope="col">Recall on drift</th><th scope="col">Its own baseline</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0.05</td><td class="hl">0.568</td><td>0.663</td></tr>
+          <tr><td>0.10</td><td class="hl">0.484</td><td>0.595</td></tr>
+          <tr><td>0.25</td><td class="hl">0.531</td><td>0.598</td></tr>
+          <tr><td>0.50</td><td class="hl">0.545</td><td>0.604</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <p>
+        It reports the defective annotation as <em>cleaner</em> than the original.
+        A pipeline gating on overlap would preferentially keep drifted
+        annotations and discard sound ones. Negative information is worse than
+        none, and only the matched baseline makes it visible &mdash; against the
+        pooled clean rate of 0.612 these figures read as unremarkable detection.
+      </p>
+
+      <h3>And it does not reject clips evenly</h3>
+      <p>
+        A pooled false-positive rate says what share of a delivery a check
+        rejects. It does not say whose. Broken out by task, that single 61.2%
+        hides a range from <strong>0.150 to 1.000</strong>.
+      </p>
+    </div>
+
+    <div class="figure-row">
+      <div class="fig bad">
+        <span class="v">2</span>
+        <span class="k">recipes with <em>every</em> recording flagged &mdash; 17/17 and 16/16</span>
+      </div>
+      <div class="fig">
+        <span class="v">0.150</span>
+        <span class="k">flag rate for Cucumber Raita, 3 of 20</span>
+      </div>
+      <div class="fig">
+        <span class="v">p &lt; 0.0001</span>
+        <span class="k">against a Bonferroni-corrected 0.0021</span>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>
+        The mechanism is plain once the groups are visible: a recipe whose steps
+        run in parallel &mdash; fry the tomatoes while the omelet sets &mdash;
+        produces annotations whose intervals legitimately overlap. A strictly
+        sequential recipe does not. The check is measuring how parallel the
+        cooking is, and rejecting concurrency.
+      </p>
+      <p>
+        So a pipeline gating on this check <strong>removes two entire recipes from
+        the dataset and keeps 85% of another, while detecting nothing</strong>.
+        Not a uniform tax on review budget, which is how 61% reads when pooled,
+        but a structural bias in which tasks survive curation. By operator,
+        nothing survives correction on any grader.
       </p>
     </div>
   </section>
@@ -720,6 +793,73 @@
         rig state, so a flat operator axis may be an artifact of how they got
         there.
       </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="finding-head col">
+      <span class="num">06</span>
+      <h2>The one check that works has 50% precision, correctly</h2>
+    </div>
+    <div class="col">
+      <p>
+        <code>duplicate_annotation</code> is the only check in the suite that
+        compares recordings against each other. It detects a duplicated
+        annotation &mdash; one recording carrying another&rsquo;s timings, which
+        is what a pipeline produces when the same take is submitted twice
+        &mdash; at <strong>recall 1.000 at every rate</strong>, with no false
+        positives on pristine data.
+      </p>
+      <p>
+        Its precision is 0.505. It flags both halves of every duplicated pair,
+        and only one half is the planted copy. The check cannot know which of two
+        identical annotations is the duplicate, and guessing would be a detection
+        presented on no evidence. <strong>A reviewer applying a precision
+        threshold mechanically would reject the only grader that works.</strong>
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Recall is shown only where the interval cleared the grader&rsquo;s own baseline. A dash means the check carries no information about that defect.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Defect</th>
+            <th scope="col">overlap</th>
+            <th scope="col">chronology</th>
+            <th scope="col">duration</th>
+            <th scope="col">negative&nbsp;time</th>
+            <th scope="col">duplicate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>clean false-positive rate</td><td class="hl">0.612</td><td class="hl">0.188</td><td>0.000</td><td>0.000</td><td>0.000</td></tr>
+          <tr><td>global time offset</td><td>&ndash;</td><td>&ndash;</td><td>0.07</td><td>0.10</td><td>&ndash;</td></tr>
+          <tr><td>step boundary shift</td><td>0.67 weak</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>annotator drift</td><td class="hl">below baseline</td><td>&ndash;</td><td class="eq">0.52</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>near duplicate</td><td>&ndash;</td><td>&ndash;</td><td>0.47</td><td>&ndash;</td><td class="eq">1.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <p>
+        Twenty cells, six carrying information. The duration check catches 47% of
+        duplicates &mdash; not by detecting duplication, but because borrowed
+        timings belong to a clip of a different length and run past the end of the
+        one they were pasted into. It catches drift at 0.52 against 0.07 for a
+        uniform offset, because drift accumulates exactly where the slack runs
+        out.
+      </p>
+      <div class="note">
+        <p class="kicker">What the matrix says</p>
+        <p style="margin:0">
+          Each working check detects one defect family and nothing generalises. A
+          quality suite is not a set of checks each contributing a little signal;
+          it is a set of narrow instruments, and the coverage of the suite is the
+          union of the questions they answer, never a blended score.
+        </p>
+      </div>
     </div>
   </section>
 

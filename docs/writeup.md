@@ -5,6 +5,9 @@ planting defects whose type, size and location are known, then scoring the
 checks against both the planted defects and the real ones the corpus already
 carries.
 
+Five checks, four planted defect types, twenty cells, six of which carry
+information.
+
 All work is on CaptainCook4D: 384 egocentric cooking recordings, 94.5 hours,
 5,700 annotated steps, 8 participants, 10 sites, and 2,574 annotations of real
 mistakes the participants were asked to make. Every number below was measured on
@@ -85,6 +88,45 @@ against anything outside itself — has **precision 1.000 at every rate** and a
 
 **Ranking graders by recall ships both useless checks and bins the one that
 works.**
+
+### It can be worse than uninformative
+
+Against `annotator_drift` — an offset that grows across the session, so the
+first step does not move and the last moves furthest — the same check fires
+*less* often on the defective version than on the sound one:
+
+| Rate | Recall on drift | Its own baseline |
+|---|---|---|
+| 0.05 | 0.568 | 0.663 |
+| 0.10 | 0.484 | 0.595 |
+| 0.25 | 0.531 | 0.598 |
+| 0.50 | 0.545 | 0.604 |
+
+Drift spreads successive steps apart, removing overlaps the clean annotation
+had, so the check reports the defective annotation as *cleaner* than the
+original. A pipeline gating on overlap would preferentially keep drifted
+annotations and discard sound ones. Negative information is worse than none,
+and only the matched baseline makes it visible: against the pooled clean rate
+of 0.612 these figures read as unremarkable detection.
+
+### And it does not reject clips evenly
+
+A pooled false-positive rate says what share of a delivery a check rejects. It
+does not say whose. Broken out by task, that single 61.2% hides a range from
+**0.150 to 1.000**: two recipes have every recording flagged (17/17 and 16/16),
+while Cucumber Raita has 3 of 20. Worst group against the rest is 0.150 against
+0.637, p < 0.0001 against a Bonferroni-corrected threshold of 0.0021.
+
+The mechanism is plain once the groups are visible. A recipe whose steps run in
+parallel — fry the tomatoes while the omelet sets — produces annotations whose
+intervals legitimately overlap; a strictly sequential recipe does not. The check
+is measuring how parallel the cooking is, and rejecting concurrency.
+
+So a pipeline gating on it **removes two entire recipes from the dataset and
+keeps 85% of another, while detecting nothing**. Not a uniform tax on review
+budget, which is how 61% reads when pooled, but a structural bias in which tasks
+survive curation. By operator, nothing survives correction on any grader, which
+is consistent with Finding 5.
 
 ## Finding 2: nothing cheap detects the desync band that matters
 
@@ -213,6 +255,44 @@ there. Where clustering is real, though, ignoring it under-samples badly:
 bounding the Timing Error rate to within five points needs 901 clips under task
 clustering against 334 if the draws were independent.
 
+## Finding 6: the one check that works has 50% precision, correctly
+
+`duplicate_annotation` is the only check that compares recordings against each
+other. It detects a duplicated annotation — one recording carrying another's
+timings, which is what a pipeline produces when the same take is submitted twice
+— at **recall 1.000 at every rate**, with no false positives on pristine data.
+
+Its precision is 0.505, rising to 0.620 at a 50% rate. It flags both halves of
+every duplicated pair and only one half is the planted copy; the check cannot
+know which of two identical annotations is the duplicate, and guessing would be
+a detection presented on no evidence. **A reviewer applying a precision
+threshold mechanically would reject the only grader that works.**
+
+| Defect | overlap | chronology | duration | negative time | duplicate |
+|---|---|---|---|---|---|
+| *clean false-positive rate* | 0.612 | 0.188 | 0.000 | 0.000 | 0.000 |
+| global time offset | – | – | 0.07 | 0.10 | – |
+| step boundary shift | 0.67 weak | – | – | – | – |
+| annotator drift | *below baseline* | – | **0.52** | – | – |
+| near duplicate | – | – | 0.47 | – | **1.00** |
+
+Recall is shown only where the interval cleared the grader's own baseline; a
+dash means the check carries no information about that defect.
+
+Two readings of the matrix. The duration check catches 47% of duplicates, but
+it is not detecting duplication: borrowed timings belong to a clip of a
+different length and run past the end of the one they were pasted into. A
+benign side channel, and a reminder that recall on a defect does not imply the
+grader measures that defect. And it catches drift at 0.52 against 0.07 for a
+uniform offset at the same rate, because drift accumulates exactly where the
+trailing slack runs out — a prediction written into the drift module before the
+sweep ran.
+
+**Each working check detects one defect family and nothing generalises.** A
+quality suite is not a set of checks each contributing a little signal. It is a
+set of narrow instruments, and the coverage of the suite is the union of the
+questions they answer, never a blended score.
+
 ## Corrections made during the work
 
 Listed because the method's whole claim is that measurement overturns plausible
@@ -226,6 +306,7 @@ expectations, including the author's.
 | 35 GB of disk is free, so the full corpus will not fit | 41.77 GB. It fits with 11 GB to spare. |
 | No step ends after its video does | 9 of 384 overrun by up to 0.0048 s, because the duration column is rounded to two decimals. That slack sets the grader's tolerance floor. |
 | Boundary alignment should peak at zero shift | The aggregate peaks at +2 s, which ruled out the design that assumed zero. |
+| Any defect can be planted at any rate | Not duplication: every overwritten episode needs a donor that is not itself overwritten, so the rate caps at one half. The Phase 1 gate caught the generator planting fewer than requested in silence. |
 
 Each correction is pinned by a test, so a later change that quietly restores the
 wrong behaviour fails the suite rather than the reader.
