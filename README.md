@@ -11,7 +11,7 @@ training data: you cannot claim a quality grader is hard to fool until you have
 tried to fool it, so this plants defects of known type, rate and location, then
 measures what each grader and each audit plan actually catches.
 
-Status: Phases 0, 1 and 2 complete. Nothing is published, and the repository
+Status: Phases 0 through 3 complete. Nothing is published, and the repository
 has no remote.
 
 ## Why these four things and not the obvious one
@@ -73,6 +73,32 @@ Tests that need the CaptainCook4D release skip without it. Point them elsewhere
 with `HVDQ_CC4D_ROOT`.
 
 ## Results so far
+
+### Phase 3: the real-error channel cannot validate a capture-defect grader
+
+Written up in [docs/phase3-findings.md](docs/phase3-findings.md).
+
+Four graders against the 220 recordings carrying real human errors, over 7 tags
+plus any-error. **32 Fisher exact tests, zero significant** — chance alone would
+have given about 1.6.
+
+The reason is a category difference, not a failure. Planted defects are
+annotation and capture defects: the timestamps are wrong relative to the
+content. CaptainCook4D's real errors are task-execution errors: the timestamps
+are right and the participant did the wrong thing. A timing grader reads
+timestamps and cannot see the second kind.
+
+**The lesson that generalises:** "does my grader also catch the real errors in
+this dataset?" is not a well-posed validity check unless the real errors are the
+same category as the planted ones. This corpus validates task-execution
+detectors and cannot validate capture-defect detectors, however tempting its 220
+labelled recordings look — and nothing in its documentation prompts that check.
+
+The complement is the leak. `skipped_step`, deliberately kept out of the scored
+registry, discriminates **every** label overwhelmingly — Missing Step at 0.971
+against 0.020 — while inferring nothing, because the sentinel *is* the label.
+Scored without a leakage check, this corpus ranks the circular grader first and
+the working one last.
 
 ### Phase 2: the check most people write first carries no information
 
