@@ -64,7 +64,12 @@ def changed_positions(clean: Episode, dirty: Episode) -> set[Position]:
 
 
 def claimed_positions(defect: PlantedDefect, episode: Episode) -> set[Position]:
-    """The positions a planted defect says it changed."""
+    """The positions a planted defect says it may have changed.
+
+    Episode-scoped loci claim the header and every step; see
+    ``requires_every_claimed_position`` for why that is a weaker claim than it
+    looks.
+    """
     locus = defect.locus
     rid = defect.recording_id
 
@@ -77,6 +82,24 @@ def claimed_positions(defect: PlantedDefect, episode: Episode) -> set[Position]:
             (rid, index) for index in range(len(episode.steps))
         }
     raise ValueError(f"locus names no position: {locus}")
+
+
+def requires_every_claimed_position(defect: PlantedDefect) -> bool:
+    """Whether every claimed position must show a change, or merely one.
+
+    A locus that names its steps is making an exact claim: those steps changed,
+    and a step that did not change is a generator that failed.
+
+    An episode-scoped locus is making a bounded claim: the change is somewhere
+    inside this recording and nowhere else. It cannot be exact, because some
+    claimed positions legitimately do not move -- a global time offset leaves
+    the episode header untouched and leaves a skipped step on its -1.0
+    sentinel. Demanding every claimed position would report a correct
+    injection as a missing defect. The containment half of the claim is still
+    enforced: anything that changed outside the claim is reported as
+    unexpected.
+    """
+    return defect.locus.get("scope") != EPISODE_SCOPE
 
 
 def verify(
@@ -104,7 +127,11 @@ def verify(
             continue
         claimed = claimed_positions(defect, episode)
         accounted |= claimed
-        if claimed <= observed:
+        if requires_every_claimed_position(defect):
+            satisfied = claimed <= observed
+        else:
+            satisfied = bool(claimed & observed)
+        if satisfied:
             recovered += 1
         else:
             missing.append(defect)

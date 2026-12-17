@@ -10,9 +10,11 @@ from __future__ import annotations
 
 from hvdq.defects.base import Defect
 from hvdq.defects.boundary_shift import StepBoundaryShift
+from hvdq.defects.time_offset import GlobalTimeOffset
 
 REGISTRY: dict[str, type[Defect]] = {
     StepBoundaryShift.name: StepBoundaryShift,
+    GlobalTimeOffset.name: GlobalTimeOffset,
 }
 
 
@@ -26,4 +28,10 @@ def get_defect(name: str) -> Defect:
     return factory()
 
 
-__all__ = ["Defect", "REGISTRY", "get_defect", "StepBoundaryShift"]
+__all__ = [
+    "Defect",
+    "GlobalTimeOffset",
+    "REGISTRY",
+    "StepBoundaryShift",
+    "get_defect",
+]
