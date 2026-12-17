@@ -11,7 +11,7 @@ training data: you cannot claim a quality grader is hard to fool until you have
 tried to fool it, so this plants defects of known type, rate and location, then
 measures what each grader and each audit plan actually catches.
 
-Status: Phase 0 and Phase 1 complete. Nothing is published, and the repository
+Status: Phases 0, 1 and 2 complete. Nothing is published, and the repository
 has no remote.
 
 ## Why these four things and not the obvious one
@@ -73,6 +73,33 @@ Tests that need the CaptainCook4D release skip without it. Point them elsewhere
 with `HVDQ_CC4D_ROOT`.
 
 ## Results so far
+
+### Phase 2: the check most people write first carries no information
+
+Full table in [`results/phase2_graders.json`](results/phase2_graders.json),
+written up in [docs/phase2-findings.md](docs/phase2-findings.md).
+
+`step_overlap` has the **highest recall in the sweep**, 0.60 to 0.74, and
+carries **exactly zero information** on a global time offset: recall equals its
+matched baseline to three decimals at every rate, because sliding every step by
+one delta cannot create or remove an overlap. Its precision tracks the
+injection rate and nothing else -- 0.054 at a 5% rate, 0.494 at 50% -- the
+signature of a check firing at a fixed 61.2% whatever the data says.
+`chronology` behaves identically.
+
+`video_duration_bounds` has **precision 1.000 at every rate** and a 0.000
+false-positive rate on pristine data, with recall 0.063 to 0.096. The exact
+opposite profile, and invisible to anyone ranking graders by recall.
+
+Its recall against offset size is the headroom distribution: 0.042 at 0.2 s,
+0.318 at 5 s, 0.751 at 15 s, 1.000 at 300 s -- crossing one half between 5 and
+15 seconds, against a median headroom of 7.97 s. And **negative offsets are
+caught at a rate of exactly 0.000 at every magnitude**, since moving every step
+earlier can never push one past the end of the video. Pooled over both signs,
+recall caps near 0.5 however large the defect, a ceiling a pooled AUROC would
+hide entirely.
+
+### Phase 4 preview: how strongly real defects cluster
 
 [`results/icc_captaincook4d.json`](results/icc_captaincook4d.json) — how
 strongly the corpus's real, human-made errors cluster, by operator, site and
