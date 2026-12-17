@@ -12,6 +12,7 @@ import pytest
 from hvdq.metrics import wilson
 from hvdq.sampling import (
     audit_plan,
+    bootstrap_icc,
     design_effect,
     effective_sample_size,
     intraclass_correlation,
@@ -120,3 +121,57 @@ def test_the_plan_reports_how_much_clustering_costs():
 def test_an_audit_plan_rejects_an_impossible_half_width():
     with pytest.raises(ValueError, match="half width"):
         audit_plan(prevalence=0.1, half_width=0.0, icc=0.0, cluster_size=1.0)
+
+
+def test_the_bootstrap_is_reproducible_from_a_seed():
+    clusters = [[1.0] * 6, [0.0] * 6, [1.0, 0.0] * 3, [0.0] * 6, [1.0] * 6]
+    first = bootstrap_icc(clusters, seed=1, draws=200)
+    second = bootstrap_icc(clusters, seed=1, draws=200)
+    assert first == second
+
+
+def test_a_different_seed_moves_the_bootstrap_interval():
+    clusters = [[1.0] * 6, [0.0] * 6, [1.0, 0.0] * 3, [0.0] * 6, [1.0] * 6]
+    first = bootstrap_icc(clusters, seed=1, draws=200)
+    second = bootstrap_icc(clusters, seed=2, draws=200)
+    assert (first.low, first.high) != (second.low, second.high)
+
+
+def test_the_bootstrap_brackets_the_point_estimate():
+    clusters = [[1.0] * 8, [0.0] * 8, [1.0] * 8, [0.0] * 8, [1.0] * 8, [0.0] * 8]
+    interval = bootstrap_icc(clusters, seed=3, draws=300)
+    assert interval.low <= interval.value <= interval.high
+
+
+def test_evenly_spread_defects_give_an_interval_that_includes_zero():
+    clusters = [[1.0, 0.0, 1.0, 0.0] for _ in range(8)]
+    interval = bootstrap_icc(clusters, seed=4, draws=300)
+    assert interval.low == pytest.approx(0.0, abs=1e-9)
+
+
+def test_eight_clusters_give_a_wider_interval_than_eighty():
+    # The honest reason this exists: an ICC from 8 operators is not a number
+    # you can act on without seeing how wide it is.
+    # Clusters with distinct but overlapping rates, so the ICC sits strictly
+    # between 0 and 1 and the interval has room to narrow. Perfectly separated
+    # clusters would pin it at exactly 1.0 at every cluster count.
+    pattern = [
+        [1.0, 1.0, 1.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 1.0, 1.0, 1.0, 0.0],
+    ]
+    few = bootstrap_icc(pattern * 2, seed=5, draws=400)
+    many = bootstrap_icc(pattern * 20, seed=5, draws=400)
+    assert 0.0 < few.value < 1.0
+    assert (few.high - few.low) > (many.high - many.low)
+
+
+def test_the_bootstrap_needs_at_least_two_clusters():
+    with pytest.raises(ValueError, match="at least two clusters"):
+        bootstrap_icc([[1.0, 0.0]], seed=1, draws=10)
+
+
+def test_the_bootstrap_refuses_a_nonpositive_draw_count():
+    with pytest.raises(ValueError, match="draws"):
+        bootstrap_icc([[1.0], [0.0]], seed=1, draws=0)

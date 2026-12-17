@@ -185,3 +185,69 @@ def audit_plan(
         prevalence=prevalence,
         half_width=half_width,
     )
+
+
+@dataclass(frozen=True)
+class IccInterval:
+    """A cluster-bootstrap interval around an intraclass correlation.
+
+    An ICC estimated from 8 operators is not a number anyone should act on
+    without seeing its width. The bootstrap resamples whole clusters with
+    replacement, because resampling units would destroy the very correlation
+    being estimated.
+    """
+
+    value: float
+    low: float
+    high: float
+    draws: int
+    clusters: int
+
+
+def bootstrap_icc(
+    clusters: Sequence[Sequence[float]],
+    *,
+    seed: int,
+    draws: int = 2000,
+    confidence: float = 0.95,
+) -> IccInterval:
+    """Percentile interval for the ICC, resampling whole clusters."""
+    if len(clusters) < 2:
+        raise ValueError(f"need at least two clusters, got {len(clusters)}")
+    if draws <= 0:
+        raise ValueError(f"draws must be positive, got {draws}")
+    if not 0.0 < confidence < 1.0:
+        raise ValueError(f"confidence outside (0, 1): {confidence}")
+
+    point = intraclass_correlation(clusters)
+
+    import numpy as np
+
+    rng = np.random.default_rng(np.random.PCG64(seed))
+    count = len(clusters)
+    estimates: list[float] = []
+
+    for _ in range(draws):
+        picks = rng.integers(0, count, size=count)
+        resampled = [clusters[int(i)] for i in picks]
+        # A draw that happens to select one cluster repeatedly carries no
+        # between-cluster information; skip it rather than record a zero that
+        # the design did not produce.
+        if len({id(c) for c in resampled}) < 2:
+            continue
+        estimates.append(intraclass_correlation(resampled).value)
+
+    if not estimates:
+        return IccInterval(point.value, 0.0, 1.0, 0, count)
+
+    estimates.sort()
+    tail = (1.0 - confidence) / 2.0
+    low = estimates[max(0, math.floor(tail * (len(estimates) - 1)))]
+    high = estimates[min(len(estimates) - 1, math.ceil((1.0 - tail) * (len(estimates) - 1)))]
+    return IccInterval(
+        value=point.value,
+        low=min(low, point.value),
+        high=max(high, point.value),
+        draws=len(estimates),
+        clusters=count,
+    )

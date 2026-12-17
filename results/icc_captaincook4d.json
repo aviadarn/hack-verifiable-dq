@@ -1,0 +1,703 @@
+{
+  "corpus": "CaptainCook4D",
+  "episodes": 384,
+  "half_width": 0.05,
+  "rows": [
+    {
+      "outcome": "any recorded error",
+      "grouped_by": "person_id",
+      "clusters": 8,
+      "mean_cluster_size": 48.0,
+      "affected": 220,
+      "episodes": 384,
+      "prevalence": 0.5729,
+      "icc": 0.0,
+      "icc_raw": -0.0099,
+      "icc_ci": [
+        0.0,
+        0.0
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.523,
+        0.6214
+      ],
+      "clustered_interval": [
+        0.523,
+        0.6214
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 376,
+      "audit_units_clustered": 376,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "any recorded error",
+      "grouped_by": "environment_id",
+      "clusters": 10,
+      "mean_cluster_size": 38.4,
+      "affected": 220,
+      "episodes": 384,
+      "prevalence": 0.5729,
+      "icc": 0.0196,
+      "icc_raw": 0.0196,
+      "icc_ci": [
+        0.0,
+        0.0801
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.732,
+      "naive_interval": [
+        0.523,
+        0.6214
+      ],
+      "clustered_interval": [
+        0.5071,
+        0.6362
+      ],
+      "interval_widening": 1.311,
+      "audit_units_independent": 376,
+      "audit_units_clustered": 652,
+      "audit_extra_units": 276
+    },
+    {
+      "outcome": "any recorded error",
+      "grouped_by": "activity_id",
+      "clusters": 24,
+      "mean_cluster_size": 16.0,
+      "affected": 220,
+      "episodes": 384,
+      "prevalence": 0.5729,
+      "icc": 0.0,
+      "icc_raw": -0.0103,
+      "icc_ci": [
+        0.0,
+        0.01
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.523,
+        0.6214
+      ],
+      "clustered_interval": [
+        0.523,
+        0.6214
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 376,
+      "audit_units_clustered": 376,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Order Error",
+      "grouped_by": "person_id",
+      "clusters": 8,
+      "mean_cluster_size": 48.0,
+      "affected": 117,
+      "episodes": 384,
+      "prevalence": 0.3047,
+      "icc": 0.0283,
+      "icc_raw": 0.0283,
+      "icc_ci": [
+        0.0,
+        0.0538
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 2.332,
+      "naive_interval": [
+        0.2608,
+        0.3525
+      ],
+      "clustered_interval": [
+        0.2395,
+        0.3788
+      ],
+      "interval_widening": 1.519,
+      "audit_units_independent": 326,
+      "audit_units_clustered": 761,
+      "audit_extra_units": 435
+    },
+    {
+      "outcome": "Order Error",
+      "grouped_by": "environment_id",
+      "clusters": 10,
+      "mean_cluster_size": 38.4,
+      "affected": 117,
+      "episodes": 384,
+      "prevalence": 0.3047,
+      "icc": 0.0,
+      "icc_raw": -0.0094,
+      "icc_ci": [
+        0.0,
+        0.0
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.2608,
+        0.3525
+      ],
+      "clustered_interval": [
+        0.2608,
+        0.3525
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 326,
+      "audit_units_clustered": 326,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Order Error",
+      "grouped_by": "activity_id",
+      "clusters": 24,
+      "mean_cluster_size": 16.0,
+      "affected": 117,
+      "episodes": 384,
+      "prevalence": 0.3047,
+      "icc": 0.0523,
+      "icc_raw": 0.0523,
+      "icc_ci": [
+        0.0,
+        0.1121
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.785,
+      "naive_interval": [
+        0.2608,
+        0.3525
+      ],
+      "clustered_interval": [
+        0.2471,
+        0.3692
+      ],
+      "interval_widening": 1.332,
+      "audit_units_independent": 326,
+      "audit_units_clustered": 582,
+      "audit_extra_units": 256
+    },
+    {
+      "outcome": "Technique Error",
+      "grouped_by": "person_id",
+      "clusters": 8,
+      "mean_cluster_size": 48.0,
+      "affected": 179,
+      "episodes": 384,
+      "prevalence": 0.4661,
+      "icc": 0.0,
+      "icc_raw": -0.0021,
+      "icc_ci": [
+        0.0,
+        0.0077
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.4168,
+        0.5161
+      ],
+      "clustered_interval": [
+        0.4168,
+        0.5161
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 383,
+      "audit_units_clustered": 383,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Technique Error",
+      "grouped_by": "environment_id",
+      "clusters": 10,
+      "mean_cluster_size": 38.4,
+      "affected": 179,
+      "episodes": 384,
+      "prevalence": 0.4661,
+      "icc": 0.0043,
+      "icc_raw": 0.0043,
+      "icc_ci": [
+        0.0,
+        0.0378
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.159,
+      "naive_interval": [
+        0.4168,
+        0.5161
+      ],
+      "clustered_interval": [
+        0.4131,
+        0.52
+      ],
+      "interval_widening": 1.076,
+      "audit_units_independent": 383,
+      "audit_units_clustered": 445,
+      "audit_extra_units": 62
+    },
+    {
+      "outcome": "Technique Error",
+      "grouped_by": "activity_id",
+      "clusters": 24,
+      "mean_cluster_size": 16.0,
+      "affected": 179,
+      "episodes": 384,
+      "prevalence": 0.4661,
+      "icc": 0.0,
+      "icc_raw": -0.0023,
+      "icc_ci": [
+        0.0,
+        0.0364
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.4168,
+        0.5161
+      ],
+      "clustered_interval": [
+        0.4168,
+        0.5161
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 383,
+      "audit_units_clustered": 383,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Preparation Error",
+      "grouped_by": "person_id",
+      "clusters": 8,
+      "mean_cluster_size": 48.0,
+      "affected": 154,
+      "episodes": 384,
+      "prevalence": 0.401,
+      "icc": 0.0,
+      "icc_raw": -0.012,
+      "icc_ci": [
+        0.0,
+        0.0
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.3532,
+        0.4508
+      ],
+      "clustered_interval": [
+        0.3532,
+        0.4508
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 370,
+      "audit_units_clustered": 370,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Preparation Error",
+      "grouped_by": "environment_id",
+      "clusters": 10,
+      "mean_cluster_size": 38.4,
+      "affected": 154,
+      "episodes": 384,
+      "prevalence": 0.401,
+      "icc": 0.0,
+      "icc_raw": -0.011,
+      "icc_ci": [
+        0.0,
+        0.0026
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.3532,
+        0.4508
+      ],
+      "clustered_interval": [
+        0.3532,
+        0.4508
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 370,
+      "audit_units_clustered": 370,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Preparation Error",
+      "grouped_by": "activity_id",
+      "clusters": 24,
+      "mean_cluster_size": 16.0,
+      "affected": 154,
+      "episodes": 384,
+      "prevalence": 0.401,
+      "icc": 0.0232,
+      "icc_raw": 0.0232,
+      "icc_ci": [
+        0.0,
+        0.0645
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.348,
+      "naive_interval": [
+        0.3532,
+        0.4508
+      ],
+      "clustered_interval": [
+        0.3458,
+        0.4589
+      ],
+      "interval_widening": 1.159,
+      "audit_units_independent": 370,
+      "audit_units_clustered": 499,
+      "audit_extra_units": 129
+    },
+    {
+      "outcome": "Measurement Error",
+      "grouped_by": "person_id",
+      "clusters": 8,
+      "mean_cluster_size": 48.0,
+      "affected": 147,
+      "episodes": 384,
+      "prevalence": 0.3828,
+      "icc": 0.0,
+      "icc_raw": -0.0061,
+      "icc_ci": [
+        0.0,
+        0.0037
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.3356,
+        0.4324
+      ],
+      "clustered_interval": [
+        0.3356,
+        0.4324
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 364,
+      "audit_units_clustered": 364,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Measurement Error",
+      "grouped_by": "environment_id",
+      "clusters": 10,
+      "mean_cluster_size": 38.4,
+      "affected": 147,
+      "episodes": 384,
+      "prevalence": 0.3828,
+      "icc": 0.0485,
+      "icc_raw": 0.0485,
+      "icc_ci": [
+        0.0,
+        0.0936
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 2.815,
+      "naive_interval": [
+        0.3356,
+        0.4324
+      ],
+      "clustered_interval": [
+        0.3055,
+        0.4665
+      ],
+      "interval_widening": 1.664,
+      "audit_units_independent": 364,
+      "audit_units_clustered": 1025,
+      "audit_extra_units": 661
+    },
+    {
+      "outcome": "Measurement Error",
+      "grouped_by": "activity_id",
+      "clusters": 24,
+      "mean_cluster_size": 16.0,
+      "affected": 147,
+      "episodes": 384,
+      "prevalence": 0.3828,
+      "icc": 0.0233,
+      "icc_raw": 0.0233,
+      "icc_ci": [
+        0.0,
+        0.0553
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.349,
+      "naive_interval": [
+        0.3356,
+        0.4324
+      ],
+      "clustered_interval": [
+        0.3283,
+        0.4405
+      ],
+      "interval_widening": 1.16,
+      "audit_units_independent": 364,
+      "audit_units_clustered": 492,
+      "audit_extra_units": 128
+    },
+    {
+      "outcome": "Missing Step",
+      "grouped_by": "person_id",
+      "clusters": 8,
+      "mean_cluster_size": 48.0,
+      "affected": 140,
+      "episodes": 384,
+      "prevalence": 0.3646,
+      "icc": 0.0,
+      "icc_raw": -0.0077,
+      "icc_ci": [
+        0.0,
+        0.0032
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.318,
+        0.4138
+      ],
+      "clustered_interval": [
+        0.318,
+        0.4138
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 356,
+      "audit_units_clustered": 356,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Missing Step",
+      "grouped_by": "environment_id",
+      "clusters": 10,
+      "mean_cluster_size": 38.4,
+      "affected": 140,
+      "episodes": 384,
+      "prevalence": 0.3646,
+      "icc": 0.0128,
+      "icc_raw": 0.0128,
+      "icc_ci": [
+        0.0,
+        0.028
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.477,
+      "naive_interval": [
+        0.318,
+        0.4138
+      ],
+      "clustered_interval": [
+        0.3084,
+        0.4247
+      ],
+      "interval_widening": 1.213,
+      "audit_units_independent": 356,
+      "audit_units_clustered": 526,
+      "audit_extra_units": 170
+    },
+    {
+      "outcome": "Missing Step",
+      "grouped_by": "activity_id",
+      "clusters": 24,
+      "mean_cluster_size": 16.0,
+      "affected": 140,
+      "episodes": 384,
+      "prevalence": 0.3646,
+      "icc": 0.0115,
+      "icc_raw": 0.0115,
+      "icc_ci": [
+        0.0,
+        0.0392
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.172,
+      "naive_interval": [
+        0.318,
+        0.4138
+      ],
+      "clustered_interval": [
+        0.3143,
+        0.418
+      ],
+      "interval_widening": 1.082,
+      "audit_units_independent": 356,
+      "audit_units_clustered": 418,
+      "audit_extra_units": 62
+    },
+    {
+      "outcome": "Timing Error",
+      "grouped_by": "person_id",
+      "clusters": 8,
+      "mean_cluster_size": 48.0,
+      "affected": 122,
+      "episodes": 384,
+      "prevalence": 0.3177,
+      "icc": 0.0021,
+      "icc_raw": 0.0021,
+      "icc_ci": [
+        0.0,
+        0.0195
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.1,
+      "naive_interval": [
+        0.2731,
+        0.3659
+      ],
+      "clustered_interval": [
+        0.2711,
+        0.3683
+      ],
+      "interval_widening": 1.049,
+      "audit_units_independent": 334,
+      "audit_units_clustered": 368,
+      "audit_extra_units": 34
+    },
+    {
+      "outcome": "Timing Error",
+      "grouped_by": "environment_id",
+      "clusters": 10,
+      "mean_cluster_size": 38.4,
+      "affected": 122,
+      "episodes": 384,
+      "prevalence": 0.3177,
+      "icc": 0.0543,
+      "icc_raw": 0.0543,
+      "icc_ci": [
+        0.0,
+        0.1275
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 3.031,
+      "naive_interval": [
+        0.2731,
+        0.3659
+      ],
+      "clustered_interval": [
+        0.243,
+        0.4031
+      ],
+      "interval_widening": 1.726,
+      "audit_units_independent": 334,
+      "audit_units_clustered": 1013,
+      "audit_extra_units": 679
+    },
+    {
+      "outcome": "Timing Error",
+      "grouped_by": "activity_id",
+      "clusters": 24,
+      "mean_cluster_size": 16.0,
+      "affected": 122,
+      "episodes": 384,
+      "prevalence": 0.3177,
+      "icc": 0.1131,
+      "icc_raw": 0.1131,
+      "icc_ci": [
+        0.0215,
+        0.1977
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 2.696,
+      "naive_interval": [
+        0.2731,
+        0.3659
+      ],
+      "clustered_interval": [
+        0.2469,
+        0.3981
+      ],
+      "interval_widening": 1.63,
+      "audit_units_independent": 334,
+      "audit_units_clustered": 901,
+      "audit_extra_units": 567
+    },
+    {
+      "outcome": "Temperature Error",
+      "grouped_by": "person_id",
+      "clusters": 8,
+      "mean_cluster_size": 48.0,
+      "affected": 58,
+      "episodes": 384,
+      "prevalence": 0.151,
+      "icc": 0.0,
+      "icc_raw": -0.0105,
+      "icc_ci": [
+        0.0,
+        0.0
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 1.0,
+      "naive_interval": [
+        0.1187,
+        0.1903
+      ],
+      "clustered_interval": [
+        0.1187,
+        0.1903
+      ],
+      "interval_widening": 1.0,
+      "audit_units_independent": 198,
+      "audit_units_clustered": 198,
+      "audit_extra_units": 0
+    },
+    {
+      "outcome": "Temperature Error",
+      "grouped_by": "environment_id",
+      "clusters": 10,
+      "mean_cluster_size": 38.4,
+      "affected": 58,
+      "episodes": 384,
+      "prevalence": 0.151,
+      "icc": 0.0282,
+      "icc_raw": 0.0282,
+      "icc_ci": [
+        0.0,
+        0.0656
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 2.056,
+      "naive_interval": [
+        0.1187,
+        0.1903
+      ],
+      "clustered_interval": [
+        0.1068,
+        0.2094
+      ],
+      "interval_widening": 1.433,
+      "audit_units_independent": 198,
+      "audit_units_clustered": 408,
+      "audit_extra_units": 210
+    },
+    {
+      "outcome": "Temperature Error",
+      "grouped_by": "activity_id",
+      "clusters": 24,
+      "mean_cluster_size": 16.0,
+      "affected": 58,
+      "episodes": 384,
+      "prevalence": 0.151,
+      "icc": 0.1067,
+      "icc_raw": 0.1067,
+      "icc_ci": [
+        0.0394,
+        0.1745
+      ],
+      "icc_bootstrap_draws": 2000,
+      "design_effect": 2.6,
+      "naive_interval": [
+        0.1187,
+        0.1903
+      ],
+      "clustered_interval": [
+        0.1022,
+        0.2176
+      ],
+      "interval_widening": 1.611,
+      "audit_units_independent": 198,
+      "audit_units_clustered": 515,
+      "audit_extra_units": 317
+    }
+  ]
+}
