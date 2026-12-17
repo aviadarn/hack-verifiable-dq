@@ -74,6 +74,39 @@ with `HVDQ_CC4D_ROOT`.
 
 ## Results so far
 
+### Phase 2b: nothing cheap detects the desync band that matters
+
+Written up in [docs/phase2b-findings.md](docs/phase2b-findings.md).
+
+The obvious next move after Phase 2 was to compare the annotation against the
+video rather than against itself, using the 1-second Omnivore embeddings the
+release ships for all 384 recordings. `boundary_alignment` estimates the shift
+that best aligns annotated boundaries with embedding change points.
+
+**It does not help at any operating point that matters.** At 1 and 2 second
+offsets its recall equals its own false-positive rate at every tolerance —
+0.106 against 0.107 at a 15 s tolerance. A one-second feature stride cannot
+resolve a one-second misalignment, and no amount of corpus fixes that. Where it
+does carry information it is dominated: at 15 s it has more recall than the
+bounds checks and pays a 31% false-positive rate for it, and at 60 s the bounds
+checks beat it outright while reporting nothing on clean data.
+
+Putting Phases 2 and 2b together, for an annotation-to-video time offset:
+
+| Offset | Annotation-only checks | 1-fps content check |
+|---|---|---|
+| under 1 s | invisible | invisible (below resolution) |
+| 1–2 s | 85–93% missed | **zero information** |
+| 5 s | 65% missed | recall only at 31% false positives |
+| 15 s and up | works, zero false positives | dominated |
+
+An offset large enough for the cheap checks to catch is one obvious enough to be
+caught in review anyway. **The band that silently damages a trained policy — a
+fraction of a second to a few seconds, where state and action stop corresponding
+— is invisible to every check measured here.** Closing it needs a finer temporal
+stride, a different signal, or the capture rig's own clocks recorded at
+collection time so the question never has to be inferred from the delivery.
+
 ### Phase 3: the real-error channel cannot validate a capture-defect grader
 
 Written up in [docs/phase3-findings.md](docs/phase3-findings.md).
