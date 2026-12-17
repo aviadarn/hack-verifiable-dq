@@ -1,0 +1,962 @@
+{
+  "corpus": "CaptainCook4D",
+  "episodes": 384,
+  "recordings_with_a_recorded_error": 220,
+  "alpha": 0.05,
+  "rows": [
+    {
+      "grader": "step_overlap",
+      "label": "any recorded error",
+      "flagged_positive": 137,
+      "positives": 220,
+      "flagged_negative": 98,
+      "negatives": 164,
+      "rate_positive": 0.6227272727272727,
+      "rate_negative": 0.5975609756097561,
+      "rate_positive_ci": [
+        0.5570889798419725,
+        0.6841531934555851
+      ],
+      "rate_negative_ci": [
+        0.5211054422660477,
+        0.6695506699057712
+      ],
+      "fisher_p": 0.6721636832398767,
+      "precision": 0.5829787234042553,
+      "recall": 0.6227272727272727,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "step_overlap",
+      "label": "Order Error",
+      "flagged_positive": 78,
+      "positives": 117,
+      "flagged_negative": 157,
+      "negatives": 267,
+      "rate_positive": 0.6666666666666666,
+      "rate_negative": 0.5880149812734082,
+      "rate_positive_ci": [
+        0.5771523809129953,
+        0.745584537199427
+      ],
+      "rate_negative_ci": [
+        0.5281360880532966,
+        0.6453971671752374
+      ],
+      "fisher_p": 0.17219858915291777,
+      "precision": 0.33191489361702126,
+      "recall": 0.6666666666666666,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "step_overlap",
+      "label": "Technique Error",
+      "flagged_positive": 112,
+      "positives": 179,
+      "flagged_negative": 123,
+      "negatives": 205,
+      "rate_positive": 0.6256983240223464,
+      "rate_negative": 0.6,
+      "rate_positive_ci": [
+        0.5528615372041621,
+        0.6932533225778845
+      ],
+      "rate_negative_ci": [
+        0.5316927231789674,
+        0.6646284490227721
+      ],
+      "fisher_p": 0.6746801183521012,
+      "precision": 0.4765957446808511,
+      "recall": 0.6256983240223464,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "step_overlap",
+      "label": "Preparation Error",
+      "flagged_positive": 99,
+      "positives": 154,
+      "flagged_negative": 136,
+      "negatives": 230,
+      "rate_positive": 0.6428571428571429,
+      "rate_negative": 0.591304347826087,
+      "rate_positive_ci": [
+        0.5645487655499185,
+        0.7142119626437017
+      ],
+      "rate_negative_ci": [
+        0.5267789925273142,
+        0.6528298767117583
+      ],
+      "fisher_p": 0.33704663288515235,
+      "precision": 0.42127659574468085,
+      "recall": 0.6428571428571429,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "step_overlap",
+      "label": "Measurement Error",
+      "flagged_positive": 89,
+      "positives": 147,
+      "flagged_negative": 146,
+      "negatives": 237,
+      "rate_positive": 0.6054421768707483,
+      "rate_negative": 0.6160337552742616,
+      "rate_positive_ci": [
+        0.5247134161410938,
+        0.6808003745790678
+      ],
+      "rate_negative_ci": [
+        0.5527320911061551,
+        0.6756339064646675
+      ],
+      "fisher_p": 0.9142421447136502,
+      "precision": 0.37872340425531914,
+      "recall": 0.6054421768707483,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "step_overlap",
+      "label": "Missing Step",
+      "flagged_positive": 79,
+      "positives": 140,
+      "flagged_negative": 156,
+      "negatives": 244,
+      "rate_positive": 0.5642857142857143,
+      "rate_negative": 0.639344262295082,
+      "rate_positive_ci": [
+        0.4815187166864511,
+        0.6436190575517672
+      ],
+      "rate_negative_ci": [
+        0.5773628554341784,
+        0.6970060912447386
+      ],
+      "fisher_p": 0.15810784039724488,
+      "precision": 0.33617021276595743,
+      "recall": 0.5642857142857143,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "step_overlap",
+      "label": "Timing Error",
+      "flagged_positive": 77,
+      "positives": 122,
+      "flagged_negative": 158,
+      "negatives": 262,
+      "rate_positive": 0.6311475409836066,
+      "rate_negative": 0.6030534351145038,
+      "rate_positive_ci": [
+        0.5427490151750971,
+        0.7115392003294241
+      ],
+      "rate_negative_ci": [
+        0.5427314526943711,
+        0.6603971346958378
+      ],
+      "fisher_p": 0.6532393590332481,
+      "precision": 0.3276595744680851,
+      "recall": 0.6311475409836066,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "step_overlap",
+      "label": "Temperature Error",
+      "flagged_positive": 36,
+      "positives": 58,
+      "flagged_negative": 199,
+      "negatives": 326,
+      "rate_positive": 0.6206896551724138,
+      "rate_negative": 0.6104294478527608,
+      "rate_positive_ci": [
+        0.492028071927689,
+        0.7343572732271242
+      ],
+      "rate_negative_ci": [
+        0.5565009161138208,
+        0.6617857730653587
+      ],
+      "fisher_p": 1.0,
+      "precision": 0.15319148936170213,
+      "recall": 0.6206896551724138,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "chronology",
+      "label": "any recorded error",
+      "flagged_positive": 38,
+      "positives": 220,
+      "flagged_negative": 34,
+      "negatives": 164,
+      "rate_positive": 0.17272727272727273,
+      "rate_negative": 0.2073170731707317,
+      "rate_positive_ci": [
+        0.12850605183083713,
+        0.2281814860423425
+      ],
+      "rate_negative_ci": [
+        0.15232209315061404,
+        0.2757095703339289
+      ],
+      "fisher_p": 0.42866673126000304,
+      "precision": 0.5277777777777778,
+      "recall": 0.17272727272727273,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "chronology",
+      "label": "Order Error",
+      "flagged_positive": 22,
+      "positives": 117,
+      "flagged_negative": 50,
+      "negatives": 267,
+      "rate_positive": 0.18803418803418803,
+      "rate_negative": 0.18726591760299627,
+      "rate_positive_ci": [
+        0.12758198294157508,
+        0.2683207087967116
+      ],
+      "rate_negative_ci": [
+        0.14502870828803915,
+        0.23837440611270172
+      ],
+      "fisher_p": 1.0,
+      "precision": 0.3055555555555556,
+      "recall": 0.18803418803418803,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "chronology",
+      "label": "Technique Error",
+      "flagged_positive": 32,
+      "positives": 179,
+      "flagged_negative": 40,
+      "negatives": 205,
+      "rate_positive": 0.1787709497206704,
+      "rate_negative": 0.1951219512195122,
+      "rate_positive_ci": [
+        0.12957319453248922,
+        0.24146660824672472
+      ],
+      "rate_negative_ci": [
+        0.1466906998738533,
+        0.25476914097450154
+      ],
+      "fisher_p": 0.6964827244552324,
+      "precision": 0.4444444444444444,
+      "recall": 0.1787709497206704,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "chronology",
+      "label": "Preparation Error",
+      "flagged_positive": 22,
+      "positives": 154,
+      "flagged_negative": 50,
+      "negatives": 230,
+      "rate_positive": 0.14285714285714285,
+      "rate_negative": 0.21739130434782608,
+      "rate_positive_ci": [
+        0.0962711916321223,
+        0.2068269878838274
+      ],
+      "rate_negative_ci": [
+        0.1689639111510225,
+        0.2751038745375628
+      ],
+      "fisher_p": 0.08255375046135943,
+      "precision": 0.3055555555555556,
+      "recall": 0.14285714285714285,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "chronology",
+      "label": "Measurement Error",
+      "flagged_positive": 21,
+      "positives": 147,
+      "flagged_negative": 51,
+      "negatives": 237,
+      "rate_positive": 0.14285714285714285,
+      "rate_negative": 0.21518987341772153,
+      "rate_positive_ci": [
+        0.09537404484545026,
+        0.20853085755400258
+      ],
+      "rate_negative_ci": [
+        0.16763321550894106,
+        0.27183206318085806
+      ],
+      "fisher_p": 0.08192722230529656,
+      "precision": 0.2916666666666667,
+      "recall": 0.14285714285714285,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "chronology",
+      "label": "Missing Step",
+      "flagged_positive": 22,
+      "positives": 140,
+      "flagged_negative": 50,
+      "negatives": 244,
+      "rate_positive": 0.15714285714285714,
+      "rate_negative": 0.20491803278688525,
+      "rate_positive_ci": [
+        0.1061241171795998,
+        0.2264744202165691
+      ],
+      "rate_negative_ci": [
+        0.15903155897753804,
+        0.2599518480553438
+      ],
+      "fisher_p": 0.27868172480255804,
+      "precision": 0.3055555555555556,
+      "recall": 0.15714285714285714,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "chronology",
+      "label": "Timing Error",
+      "flagged_positive": 21,
+      "positives": 122,
+      "flagged_negative": 51,
+      "negatives": 262,
+      "rate_positive": 0.1721311475409836,
+      "rate_negative": 0.1946564885496183,
+      "rate_positive_ci": [
+        0.11542980868980691,
+        0.24884965254889002
+      ],
+      "rate_negative_ci": [
+        0.15126963150805944,
+        0.24686788733576587
+      ],
+      "fisher_p": 0.6743756718232681,
+      "precision": 0.2916666666666667,
+      "recall": 0.1721311475409836,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "chronology",
+      "label": "Temperature Error",
+      "flagged_positive": 11,
+      "positives": 58,
+      "flagged_negative": 61,
+      "negatives": 326,
+      "rate_positive": 0.1896551724137931,
+      "rate_negative": 0.18711656441717792,
+      "rate_positive_ci": [
+        0.10934251661120264,
+        0.3085237387049922
+      ],
+      "rate_negative_ci": [
+        0.14851435414963673,
+        0.23300669317602127
+      ],
+      "fisher_p": 1.0,
+      "precision": 0.1527777777777778,
+      "recall": 0.1896551724137931,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "label": "any recorded error",
+      "flagged_positive": 0,
+      "positives": 220,
+      "flagged_negative": 0,
+      "negatives": 164,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.01716151619513562
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.022887425119427582
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "label": "Order Error",
+      "flagged_positive": 0,
+      "positives": 117,
+      "flagged_negative": 0,
+      "negatives": 267,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.03178924566273338
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.014183422425136531
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "label": "Technique Error",
+      "flagged_positive": 0,
+      "positives": 179,
+      "flagged_negative": 0,
+      "negatives": 205,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        1.734723475976807e-18,
+        0.021009779978080914
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.01839413899130202
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "label": "Preparation Error",
+      "flagged_positive": 0,
+      "positives": 154,
+      "flagged_negative": 0,
+      "negatives": 230,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.024337451322329538
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.016427620833650777
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "label": "Measurement Error",
+      "flagged_positive": 0,
+      "positives": 147,
+      "flagged_negative": 0,
+      "negatives": 237,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        1.734723475976807e-18,
+        0.025466863359233906
+      ],
+      "rate_negative_ci": [
+        1.734723475976807e-18,
+        0.015950155922091806
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "label": "Missing Step",
+      "flagged_positive": 0,
+      "positives": 140,
+      "flagged_negative": 0,
+      "negatives": 244,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        1.734723475976807e-18,
+        0.026706200369412993
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.015499661916827667
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "label": "Timing Error",
+      "flagged_positive": 0,
+      "positives": 122,
+      "flagged_negative": 0,
+      "negatives": 262,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.030526178389012865
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.014450187106763993
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "label": "Temperature Error",
+      "flagged_positive": 0,
+      "positives": 58,
+      "flagged_negative": 0,
+      "negatives": 326,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.062117855787202914
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.011646379549826056
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "negative_time",
+      "label": "any recorded error",
+      "flagged_positive": 0,
+      "positives": 220,
+      "flagged_negative": 0,
+      "negatives": 164,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.01716151619513562
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.022887425119427582
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "negative_time",
+      "label": "Order Error",
+      "flagged_positive": 0,
+      "positives": 117,
+      "flagged_negative": 0,
+      "negatives": 267,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.03178924566273338
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.014183422425136531
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "negative_time",
+      "label": "Technique Error",
+      "flagged_positive": 0,
+      "positives": 179,
+      "flagged_negative": 0,
+      "negatives": 205,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        1.734723475976807e-18,
+        0.021009779978080914
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.01839413899130202
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "negative_time",
+      "label": "Preparation Error",
+      "flagged_positive": 0,
+      "positives": 154,
+      "flagged_negative": 0,
+      "negatives": 230,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.024337451322329538
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.016427620833650777
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "negative_time",
+      "label": "Measurement Error",
+      "flagged_positive": 0,
+      "positives": 147,
+      "flagged_negative": 0,
+      "negatives": 237,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        1.734723475976807e-18,
+        0.025466863359233906
+      ],
+      "rate_negative_ci": [
+        1.734723475976807e-18,
+        0.015950155922091806
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "negative_time",
+      "label": "Missing Step",
+      "flagged_positive": 0,
+      "positives": 140,
+      "flagged_negative": 0,
+      "negatives": 244,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        1.734723475976807e-18,
+        0.026706200369412993
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.015499661916827667
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "negative_time",
+      "label": "Timing Error",
+      "flagged_positive": 0,
+      "positives": 122,
+      "flagged_negative": 0,
+      "negatives": 262,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.030526178389012865
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.014450187106763993
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "negative_time",
+      "label": "Temperature Error",
+      "flagged_positive": 0,
+      "positives": 58,
+      "flagged_negative": 0,
+      "negatives": 326,
+      "rate_positive": 0.0,
+      "rate_negative": 0.0,
+      "rate_positive_ci": [
+        0.0,
+        0.062117855787202914
+      ],
+      "rate_negative_ci": [
+        0.0,
+        0.011646379549826056
+      ],
+      "fisher_p": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "discriminates": false,
+      "leak": false
+    },
+    {
+      "grader": "skipped_step",
+      "label": "any recorded error",
+      "flagged_positive": 140,
+      "positives": 220,
+      "flagged_negative": 1,
+      "negatives": 164,
+      "rate_positive": 0.6363636363636364,
+      "rate_negative": 0.006097560975609756,
+      "rate_positive_ci": [
+        0.5709620585999775,
+        0.6970848006195309
+      ],
+      "rate_negative_ci": [
+        0.0010771813904626622,
+        0.03372625073970362
+      ],
+      "fisher_p": 3.582960032872054e-45,
+      "precision": 0.9929078014184397,
+      "recall": 0.6363636363636364,
+      "discriminates": true,
+      "leak": true
+    },
+    {
+      "grader": "skipped_step",
+      "label": "Order Error",
+      "flagged_positive": 70,
+      "positives": 117,
+      "flagged_negative": 71,
+      "negatives": 267,
+      "rate_positive": 0.5982905982905983,
+      "rate_negative": 0.26591760299625467,
+      "rate_positive_ci": [
+        0.507701980493569,
+        0.6826300481368339
+      ],
+      "rate_negative_ci": [
+        0.21651479343121127,
+        0.32196059159928336
+      ],
+      "fisher_p": 1.1893955533568907e-09,
+      "precision": 0.49645390070921985,
+      "recall": 0.5982905982905983,
+      "discriminates": true,
+      "leak": true
+    },
+    {
+      "grader": "skipped_step",
+      "label": "Technique Error",
+      "flagged_positive": 126,
+      "positives": 179,
+      "flagged_negative": 15,
+      "negatives": 205,
+      "rate_positive": 0.7039106145251397,
+      "rate_negative": 0.07317073170731707,
+      "rate_positive_ci": [
+        0.6333149471463242,
+        0.7659380476112183
+      ],
+      "rate_negative_ci": [
+        0.04484079044642897,
+        0.11720298674126786
+      ],
+      "fisher_p": 2.2439686489057397e-40,
+      "precision": 0.8936170212765957,
+      "recall": 0.7039106145251397,
+      "discriminates": true,
+      "leak": true
+    },
+    {
+      "grader": "skipped_step",
+      "label": "Preparation Error",
+      "flagged_positive": 98,
+      "positives": 154,
+      "flagged_negative": 43,
+      "negatives": 230,
+      "rate_positive": 0.6363636363636364,
+      "rate_negative": 0.18695652173913044,
+      "rate_positive_ci": [
+        0.557926180452179,
+        0.7081636055508219
+      ],
+      "rate_negative_ci": [
+        0.14186456733441802,
+        0.24233359527447643
+      ],
+      "fisher_p": 3.0521904846743037e-19,
+      "precision": 0.6950354609929078,
+      "recall": 0.6363636363636364,
+      "discriminates": true,
+      "leak": true
+    },
+    {
+      "grader": "skipped_step",
+      "label": "Measurement Error",
+      "flagged_positive": 103,
+      "positives": 147,
+      "flagged_negative": 38,
+      "negatives": 237,
+      "rate_positive": 0.7006802721088435,
+      "rate_negative": 0.16033755274261605,
+      "rate_positive_ci": [
+        0.622308268841548,
+        0.7688308812387594
+      ],
+      "rate_negative_ci": [
+        0.1190999818524279,
+        0.2124104616220733
+      ],
+      "fisher_p": 1.0490510469301269e-26,
+      "precision": 0.7304964539007093,
+      "recall": 0.7006802721088435,
+      "discriminates": true,
+      "leak": true
+    },
+    {
+      "grader": "skipped_step",
+      "label": "Missing Step",
+      "flagged_positive": 136,
+      "positives": 140,
+      "flagged_negative": 5,
+      "negatives": 244,
+      "rate_positive": 0.9714285714285714,
+      "rate_negative": 0.020491803278688523,
+      "rate_positive_ci": [
+        0.9288427879216012,
+        0.9888342231586664
+      ],
+      "rate_negative_ci": [
+        0.008783868876383178,
+        0.04706416755204991
+      ],
+      "fisher_p": 5.7455488951514926e-92,
+      "precision": 0.9645390070921985,
+      "recall": 0.9714285714285714,
+      "discriminates": true,
+      "leak": true
+    },
+    {
+      "grader": "skipped_step",
+      "label": "Timing Error",
+      "flagged_positive": 84,
+      "positives": 122,
+      "flagged_negative": 57,
+      "negatives": 262,
+      "rate_positive": 0.6885245901639344,
+      "rate_negative": 0.21755725190839695,
+      "rate_positive_ci": [
+        0.601654199745008,
+        0.7638851100427413
+      ],
+      "rate_negative_ci": [
+        0.17187459607660632,
+        0.27140260885393214
+      ],
+      "fisher_p": 1.0338369985997257e-18,
+      "precision": 0.5957446808510638,
+      "recall": 0.6885245901639344,
+      "discriminates": true,
+      "leak": true
+    },
+    {
+      "grader": "skipped_step",
+      "label": "Temperature Error",
+      "flagged_positive": 43,
+      "positives": 58,
+      "flagged_negative": 98,
+      "negatives": 326,
+      "rate_positive": 0.7413793103448276,
+      "rate_negative": 0.3006134969325153,
+      "rate_positive_ci": [
+        0.6162261423525958,
+        0.8365445479570305
+      ],
+      "rate_negative_ci": [
+        0.2533979086484846,
+        0.352473347000219
+      ],
+      "fisher_p": 4.93592162198642e-10,
+      "precision": 0.3049645390070922,
+      "recall": 0.7413793103448276,
+      "discriminates": true,
+      "leak": true
+    }
+  ],
+  "agreement": [
+    {
+      "grader": "step_overlap",
+      "planted_defects_detected": [
+        "step_boundary_shift"
+      ],
+      "real_tags_discriminated": [],
+      "detects_planted": true,
+      "detects_real": false
+    },
+    {
+      "grader": "chronology",
+      "planted_defects_detected": [],
+      "real_tags_discriminated": [],
+      "detects_planted": false,
+      "detects_real": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "planted_defects_detected": [
+        "global_time_offset"
+      ],
+      "real_tags_discriminated": [],
+      "detects_planted": true,
+      "detects_real": false
+    },
+    {
+      "grader": "negative_time",
+      "planted_defects_detected": [],
+      "real_tags_discriminated": [],
+      "detects_planted": false,
+      "detects_real": false
+    }
+  ]
+}
