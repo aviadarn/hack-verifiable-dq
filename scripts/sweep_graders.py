@@ -58,6 +58,8 @@ def rate_sweep(corpus: tuple[Episode, ...]) -> list[dict[str, object]]:
     for defect_name in sorted(REGISTRY):
         defect = get_defect(defect_name)
         for rate in RATES:
+            if rate > defect.max_rate:
+                continue
             per_grader: dict[str, list[dict[str, int]]] = {g: [] for g in GRADERS}
             per_grader_recall: dict[str, list[float | None]] = {g: [] for g in GRADERS}
             clean_rate: dict[str, float] = {}
