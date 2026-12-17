@@ -26,3 +26,7 @@ __pycache__/
 # Scratch
 scratch/
 tmp/
+
+# API keys never enter this repo
+.env
+.env.*
