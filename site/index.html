@@ -1,0 +1,806 @@
+<title>What Quality Checks Miss</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  /* Layout: one 68ch reading column; tables and the chart break out wider. */
+  :root {
+    --bg: #fafafb;
+    --panel: #f1f3f6;
+    --panel-2: #e8ebf0;
+    --fg: #101114;
+    --fg-2: #4b4e57;
+    --fg-3: #767a85;
+    --rule: #dde0e6;
+    --rule-strong: #c3c8d2;
+    --accent: #2a78d6;
+    --series-1: #2a78d6;
+    --series-2: #eb6834;
+    --critical: #c3302f;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121316;
+      --panel: #1a1c21;
+      --panel-2: #22252b;
+      --fg: #eceef2;
+      --fg-2: #b4b8c2;
+      --fg-3: #878c97;
+      --rule: #2a2d34;
+      --rule-strong: #3b3f48;
+      --accent: #3987e5;
+      --series-1: #3987e5;
+      --series-2: #d95926;
+      --critical: #e66767;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121316;
+    --panel: #1a1c21;
+    --panel-2: #22252b;
+    --fg: #eceef2;
+    --fg-2: #b4b8c2;
+    --fg-3: #878c97;
+    --rule: #2a2d34;
+    --rule-strong: #3b3f48;
+    --accent: #3987e5;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --critical: #e66767;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 5rem;
+  }
+  .col { max-width: 36rem; }
+
+  h1, h2, h3, .eyebrow, .num, th, .legend, .tag { font-family: var(--sans); }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 0 0 1rem;
+  }
+  h2 {
+    font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+    line-height: 1.18;
+    letter-spacing: -0.014em;
+    font-weight: 600;
+    text-wrap: balance;
+    margin: 0 0 0.25rem;
+  }
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin: 0 0 0.4rem;
+  }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  code, .mono { font-family: var(--mono); font-size: 0.92em; font-variant-numeric: tabular-nums; }
+  strong { font-weight: 600; }
+
+  header.masthead {
+    border-bottom: 1px solid var(--rule-strong);
+    padding-block: 3.5rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+    margin: 0 0 1.25rem;
+  }
+  .standfirst {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--fg-2);
+    max-width: 38rem;
+    margin: 0 0 1.75rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.75rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--fg-3);
+  }
+  .meta b { color: var(--fg-2); font-weight: 500; }
+
+  section { margin-bottom: 3.25rem; }
+  .finding-head {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    margin-bottom: 0.85rem;
+  }
+  .num {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    padding: 0.1rem 0.4rem;
+    flex: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* Pull-figure: the one number a finding turns on. */
+  .figure-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--panel);
+    border-left: 2px solid var(--accent);
+    margin: 0 0 1.25rem;
+  }
+  .fig { min-width: 0; }
+  .fig .v {
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    display: block;
+  }
+  .fig .k {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--fg-2);
+    display: block;
+    margin-top: 0.2rem;
+    max-width: 15rem;
+  }
+  .fig.bad .v { color: var(--critical); }
+
+  .tablewrap { overflow-x: auto; margin: 0 0 1.25rem; }
+  table { border-collapse: collapse; font-family: var(--mono); font-size: 0.82rem; min-width: 100%; }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--fg-3);
+    padding-bottom: 0.5rem;
+  }
+  th, td {
+    text-align: right;
+    padding: 0.42rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; }
+  thead th {
+    font-family: var(--sans);
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--fg-3);
+    border-bottom: 1px solid var(--rule-strong);
+    letter-spacing: 0.01em;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.hl { color: var(--critical); font-weight: 500; }
+  td.eq { color: var(--accent); font-weight: 500; }
+
+  figure { margin: 0 0 1.5rem; }
+  .chartcard {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 1.1rem 1.1rem 0.5rem;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    font-size: 0.8rem;
+    color: var(--fg-2);
+    margin-bottom: 0.75rem;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .swatch { width: 14px; height: 2px; flex: none; border-radius: 1px; }
+  .swatch.dash { background: none; border-top: 2px dashed var(--series-2); height: 0; }
+  svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    color: var(--fg-3);
+    line-height: 1.5;
+    margin-top: 0.6rem;
+  }
+  .dot { cursor: default; }
+  #tip {
+    position: fixed;
+    pointer-events: none;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    z-index: 20;
+    transform: translate(-50%, -140%);
+  }
+  details {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  summary {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    color: var(--fg-2);
+    cursor: pointer;
+  }
+  summary:focus-visible, a:focus-visible, .dot:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .note {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding-block: 1.1rem;
+    color: var(--fg-2);
+    font-size: 0.98rem;
+  }
+  .kicker {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+    margin: 0 0 0.6rem;
+  }
+  footer {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--fg-3);
+    line-height: 1.7;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Measurement report &middot; December 2026</p>
+    <h1>What quality checks on robot training data actually catch</h1>
+    <p class="standfirst">
+      Five checks, two planted defect types, 384 egocentric cooking recordings.
+      The check with the highest recall turned out to carry no information at
+      all, and the desync band that breaks a trained policy was invisible to
+      everything measured.
+    </p>
+    <div class="meta">
+      <span><b>Corpus</b> CaptainCook4D, 384 recordings, 94.5&nbsp;h</span>
+      <span><b>Steps</b> 5,700 annotated</span>
+      <span><b>Groups</b> 8 participants, 10 sites</span>
+      <span><b>Compute</b> one laptop, $0</span>
+    </div>
+  </header>
+
+  <section class="col">
+    <h2>Why plant defects</h2>
+    <p>
+      A quality grader&rsquo;s score can be earned in ways that have nothing to do
+      with detecting the defect. It can fire constantly and collect recall as a
+      base rate. It can read the answer out of its own input. It can look like it
+      works at one defect size and carry nothing at another. None of that is
+      visible from a single reported number.
+    </p>
+    <p>
+      Planting defects of known type, size and location makes each of those
+      measurable: the grader is blind, the ground truth is exact, and the same
+      grader runs on the untouched corpus to establish what it does when there is
+      nothing to find. The approach is lifted from
+      <a href="https://arxiv.org/abs/2605.20744">Hack-Verifiable Environments</a>,
+      which plants detectable reward hacks inside RL environments so gaming can be
+      checked deterministically instead of inspected afterwards.
+    </p>
+    <p>Three measurement choices did most of the work, and each one changed a result.</p>
+    <ol>
+      <li>The false-positive rate on pristine data is measured, never assumed.</li>
+      <li>The control for recall shares recall&rsquo;s denominator &mdash; how often the
+        grader fired on <em>those same episodes</em> before they were corrupted.</li>
+      <li>Defect size is swept, and the sweep is split by sign.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="finding-head col">
+      <span class="num">01</span>
+      <h2>The check most people write first carries no information</h2>
+    </div>
+    <div class="col">
+      <p>
+        <code>step_overlap</code> flags an episode where one step begins before the
+        previous one ends. It had the highest recall of any grader measured.
+      </p>
+    </div>
+
+    <div class="figure-row">
+      <div class="fig">
+        <span class="v">0.60&ndash;0.74</span>
+        <span class="k">recall, highest in the suite</span>
+      </div>
+      <div class="fig bad">
+        <span class="v">0.612</span>
+        <span class="k">of pristine recordings it also flags &mdash; 235 of 384</span>
+      </div>
+      <div class="fig">
+        <span class="v">exact</span>
+        <span class="k">match between its recall and its own baseline, to three decimals</span>
+      </div>
+    </div>
+
+    <div class="tablewrap col">
+      <table>
+        <caption>Against a global annotation time offset. Baseline = how often it flagged the same episodes before corruption.</caption>
+        <thead>
+          <tr><th scope="col">Injection rate</th><th scope="col">Recall</th><th scope="col">Baseline</th><th scope="col">Precision</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0.05</td><td class="eq">0.663</td><td class="eq">0.663</td><td>0.054</td></tr>
+          <tr><td>0.10</td><td class="eq">0.595</td><td class="eq">0.595</td><td>0.096</td></tr>
+          <tr><td>0.25</td><td class="eq">0.598</td><td class="eq">0.598</td><td>0.244</td></tr>
+          <tr><td>0.50</td><td class="eq">0.604</td><td class="eq">0.604</td><td>0.494</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <p>
+        Sliding every step by one delta cannot create or remove an overlap, so the
+        grader flags precisely the same recordings before and after corruption.
+        <code>chronology</code> behaves identically. Precision tracks the injection
+        rate and nothing else, which is what a check firing at a fixed 61.2%
+        regardless of the data produces.
+      </p>
+      <p>
+        That 61.2% is not a property of the defect. <strong>235 of the 384 pristine
+        recordings already contain overlapping adjacent steps</strong>, and 72 have
+        steps out of chronological order. Scored without measuring that,
+        <code>step_overlap</code> reports precision 0.494 at a 50% injection rate
+        and looks like a working check.
+      </p>
+      <p>
+        Meanwhile <code>video_duration_bounds</code> &mdash; the only check
+        comparing the annotation against anything outside itself &mdash; held
+        precision 1.000 at every rate with a 0.000 false-positive rate, at recall
+        0.063 to 0.096. <strong>Ranking graders by recall ships both useless checks
+        and bins the one that works.</strong>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="finding-head col">
+      <span class="num">02</span>
+      <h2>Nothing cheap detects the desync band that matters</h2>
+    </div>
+    <div class="col">
+      <p>
+        Whether a timing offset is visible depends on the slack at each end of the
+        clip. A positive offset shows up once it exceeds the trailing slack, median
+        7.97&nbsp;s. A negative one shows up once it exceeds the lead-in, median
+        7.11&nbsp;s, and drives a timestamp below zero. The two checks are exact
+        complements: each catches the opposite sign at a rate of precisely 0.000.
+      </p>
+      <p>
+        The obvious next move is to compare the annotation against the video
+        itself. The corpus ships one-second Omnivore embeddings for all 384
+        recordings, so a grader aligning annotated step boundaries against
+        embedding change points costs nothing to build.
+      </p>
+    </div>
+
+    <figure>
+      <div class="chartcard">
+        <div class="legend">
+          <span><i class="swatch" style="background: var(--series-1)"></i> Annotation-only checks</span>
+          <span><i class="swatch" style="background: var(--series-2)"></i> 1&nbsp;fps content check</span>
+          <span><i class="swatch dash"></i> Content check&rsquo;s false-positive floor</span>
+        </div>
+        <svg viewBox="0 0 760 392" role="img" aria-labelledby="ct cd">
+          <title id="ct">Detection rate against desync size</title>
+          <desc id="cd">Annotation-only checks rise from 0.072 at 0.2 seconds to 0.999 at 300 seconds. The content check sits on its own 0.107 false-positive floor from 1 to 5 seconds, reaching 0.510 only at 15 seconds.</desc>
+
+          <!-- band: the sizes that damage a policy silently -->
+          <rect x="54" y="24" width="258" height="308" fill="var(--panel-2)"></rect>
+          <text x="60" y="44" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="var(--fg-3)">breaks a policy silently</text>
+          <text x="60" y="59" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="var(--fg-3)">&mdash; and is not caught</text>
+
+          <!-- y grid -->
+          <g stroke="var(--rule)" stroke-width="1">
+            <line x1="54" y1="332" x2="640" y2="332"></line>
+            <line x1="54" y1="255" x2="640" y2="255"></line>
+            <line x1="54" y1="178" x2="640" y2="178"></line>
+            <line x1="54" y1="101" x2="640" y2="101"></line>
+            <line x1="54" y1="24" x2="640" y2="24"></line>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--fg-3)" text-anchor="end">
+            <text x="44" y="336">0.00</text>
+            <text x="44" y="259">0.25</text>
+            <text x="44" y="182">0.50</text>
+            <text x="44" y="105">0.75</text>
+            <text x="44" y="28">1.00</text>
+          </g>
+
+          <!-- x ticks: 0.2 0.5 1 2 5 15 60 300 s, log spaced -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--fg-3)" text-anchor="middle">
+            <text x="54" y="352">0.2</text>
+            <text x="127" y="352">0.5</text>
+            <text x="183" y="352">1</text>
+            <text x="239" y="352">2</text>
+            <text x="312" y="352">5</text>
+            <text x="400" y="352">15</text>
+            <text x="511" y="352">60</text>
+            <text x="636" y="352">300</text>
+          </g>
+          <text x="347" y="378" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--fg-2)" text-anchor="middle">desync planted into the annotation (seconds, log scale)</text>
+
+          <!-- false-positive floor of the content check -->
+          <line x1="54" y1="299" x2="640" y2="299" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"></line>
+
+          <!-- series 1: annotation-only checks -->
+          <polyline fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+            points="54,309.8 127,307.4 183,299.0 239,285.5 312,223.6 400,111.8 511,46.2 636,24.3"></polyline>
+          <!-- series 2: 1 fps content check -->
+          <polyline fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+            points="183,299.3 239,300.3 312,294.4 400,174.9 455,83.4 511,168.4"></polyline>
+
+          <!-- direct labels -->
+          <text x="648" y="28" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--series-1)">annotation</text>
+          <text x="648" y="42" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--series-1)">only</text>
+          <line x1="519" y1="168" x2="642" y2="168" stroke="var(--series-2)" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"></line>
+          <text x="648" y="166" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--series-2)">1 fps</text>
+          <text x="648" y="180" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--series-2)">content</text>
+
+          <g id="dots">
+            <circle class="dot" tabindex="0" cx="54" cy="309.8" r="4.5" fill="var(--series-1)" stroke="var(--panel)" stroke-width="2" data-s="Annotation-only" data-x="0.2 s" data-y="0.072"></circle>
+            <circle class="dot" tabindex="0" cx="127" cy="307.4" r="4.5" fill="var(--series-1)" stroke="var(--panel)" stroke-width="2" data-s="Annotation-only" data-x="0.5 s" data-y="0.080"></circle>
+            <circle class="dot" tabindex="0" cx="183" cy="299.0" r="4.5" fill="var(--series-1)" stroke="var(--panel)" stroke-width="2" data-s="Annotation-only" data-x="1 s" data-y="0.107"></circle>
+            <circle class="dot" tabindex="0" cx="239" cy="285.5" r="4.5" fill="var(--series-1)" stroke="var(--panel)" stroke-width="2" data-s="Annotation-only" data-x="2 s" data-y="0.151"></circle>
+            <circle class="dot" tabindex="0" cx="312" cy="223.6" r="4.5" fill="var(--series-1)" stroke="var(--panel)" stroke-width="2" data-s="Annotation-only" data-x="5 s" data-y="0.352"></circle>
+            <circle class="dot" tabindex="0" cx="400" cy="111.8" r="4.5" fill="var(--series-1)" stroke="var(--panel)" stroke-width="2" data-s="Annotation-only" data-x="15 s" data-y="0.715"></circle>
+            <circle class="dot" tabindex="0" cx="511" cy="46.2" r="4.5" fill="var(--series-1)" stroke="var(--panel)" stroke-width="2" data-s="Annotation-only" data-x="60 s" data-y="0.928"></circle>
+            <circle class="dot" tabindex="0" cx="636" cy="24.3" r="4.5" fill="var(--series-1)" stroke="var(--panel)" stroke-width="2" data-s="Annotation-only" data-x="300 s" data-y="0.999"></circle>
+            <circle class="dot" tabindex="0" cx="183" cy="299.3" r="4.5" fill="var(--series-2)" stroke="var(--panel)" stroke-width="2" data-s="1 fps content" data-x="1 s" data-y="0.106"></circle>
+            <circle class="dot" tabindex="0" cx="239" cy="300.3" r="4.5" fill="var(--series-2)" stroke="var(--panel)" stroke-width="2" data-s="1 fps content" data-x="2 s" data-y="0.103"></circle>
+            <circle class="dot" tabindex="0" cx="312" cy="294.4" r="4.5" fill="var(--series-2)" stroke="var(--panel)" stroke-width="2" data-s="1 fps content" data-x="5 s" data-y="0.122"></circle>
+            <circle class="dot" tabindex="0" cx="400" cy="174.9" r="4.5" fill="var(--series-2)" stroke="var(--panel)" stroke-width="2" data-s="1 fps content" data-x="15 s" data-y="0.510"></circle>
+            <circle class="dot" tabindex="0" cx="455" cy="83.4" r="4.5" fill="var(--series-2)" stroke="var(--panel)" stroke-width="2" data-s="1 fps content" data-x="30 s" data-y="0.807"></circle>
+            <circle class="dot" tabindex="0" cx="511" cy="168.4" r="4.5" fill="var(--series-2)" stroke="var(--panel)" stroke-width="2" data-s="1 fps content" data-x="60 s" data-y="0.531"></circle>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        Detection rate against desync size, pooled over seeds, 384 recordings. The
+        annotation-only checks report nothing on clean data, so their floor is the
+        axis. The content check&rsquo;s own floor is 0.107, drawn dashed: between 1
+        and 5 seconds its curve lies on that line, meaning its apparent recall is
+        just its false-positive rate. Its dip at 60&nbsp;s is the &plusmn;30&nbsp;s
+        search window saturating, not a property of the defect.
+      </figcaption>
+    </figure>
+
+    <details class="col">
+      <summary>Chart data as a table</summary>
+      <div class="tablewrap">
+        <table>
+          <caption>Detection rate per check. The content check was swept from 1 to 60&nbsp;s only, so &ldquo;missed&rdquo; outside that range is the annotation-only figure.</caption>
+          <thead>
+            <tr><th scope="col">Desync</th><th scope="col">Annotation-only</th><th scope="col">1 fps content</th><th scope="col">Missed</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0.2 s</td><td>0.072</td><td>&ndash;</td><td class="hl">0.928</td></tr>
+            <tr><td>0.5 s</td><td>0.080</td><td>&ndash;</td><td class="hl">0.920</td></tr>
+            <tr><td>1 s</td><td>0.107</td><td>0.106</td><td class="hl">0.893</td></tr>
+            <tr><td>2 s</td><td>0.151</td><td>0.103</td><td class="hl">0.849</td></tr>
+            <tr><td>5 s</td><td>0.352</td><td>0.122</td><td class="hl">0.648</td></tr>
+            <tr><td>15 s</td><td>0.715</td><td>0.510</td><td>0.285</td></tr>
+            <tr><td>30 s</td><td>0.856</td><td>0.807</td><td>0.144</td></tr>
+            <tr><td>60 s</td><td>0.928</td><td>0.531</td><td>0.072</td></tr>
+            <tr><td>300 s</td><td>0.999</td><td>&ndash;</td><td>0.001</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="col">
+      <p>
+        The content check does not help at any operating point that matters. Where
+        it carries information it is dominated: at 15&nbsp;s it beats the bounds
+        checks on recall and pays a 31% false-positive rate for it; at 60&nbsp;s
+        they beat it outright while reporting nothing on clean data. Its shift
+        estimate carries a 3.5 to 5.0&nbsp;s median absolute error, so it cannot
+        measure the desync either.
+      </p>
+      <div class="note">
+        <p class="kicker">The corollary</p>
+        <p style="margin:0">
+          An offset large enough for the cheap checks to catch is one obvious
+          enough to be caught in review. The cheapest reliable detector of a
+          capture desync is not a smarter check over delivered data &mdash; it is
+          recording the clocks at capture time, so the question never has to be
+          recovered from the delivery.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="finding-head col">
+      <span class="num">03</span>
+      <h2>A real-error channel cannot validate a capture-defect grader</h2>
+    </div>
+    <div class="col">
+      <p>
+        The corpus carries 220 recordings with real human errors across seven tags,
+        which makes it tempting as a validity check on the planted channel: do the
+        graders that catch planted defects also catch real ones?
+      </p>
+    </div>
+
+    <div class="figure-row">
+      <div class="fig">
+        <span class="v">32</span>
+        <span class="k">Fisher exact tests run</span>
+      </div>
+      <div class="fig bad">
+        <span class="v">0</span>
+        <span class="k">significant &mdash; chance alone would give about 1.6</span>
+      </div>
+    </div>
+
+    <div class="tablewrap col">
+      <table>
+        <caption>Flag rate on recordings carrying a real error, against those carrying none.</caption>
+        <thead>
+          <tr><th scope="col">Grader</th><th scope="col">Given an error</th><th scope="col">Given none</th><th scope="col">p</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>step_overlap</td><td>0.623</td><td>0.598</td><td>0.672</td></tr>
+          <tr><td>chronology</td><td>0.173</td><td>0.207</td><td>0.429</td></tr>
+          <tr><td>video_duration_bounds</td><td>0.000</td><td>0.000</td><td>1.000</td></tr>
+          <tr><td>negative_time</td><td>0.000</td><td>0.000</td><td>1.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <p>
+        The reason is a category difference, not a failure. Planted defects are
+        annotation and capture defects: the timestamps are wrong relative to the
+        content. This corpus&rsquo;s real errors are task-execution errors: the
+        timestamps are right and the participant did the wrong thing. A timing
+        grader reads timestamps and cannot see the second kind.
+      </p>
+      <p>
+        Two details kept straight rather than smoothed over.
+        <code>chronology</code> points the <em>wrong way</em>, firing less often on
+        error recordings than clean ones, and its two closest-to-significant cells
+        are both backwards. <code>video_duration_bounds</code> and
+        <code>negative_time</code> are untestable here rather than negative: both
+        flag 0 of 384 pristine recordings, so neither has any variance to test.
+      </p>
+      <p>
+        <strong>The lesson that generalises:</strong> &ldquo;does my grader also
+        catch the real errors in this dataset?&rdquo; is not a well-posed validity
+        check unless the real errors belong to the same category as the planted
+        ones. Nothing in a dataset&rsquo;s documentation prompts that check.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="finding-head col">
+      <span class="num">04</span>
+      <h2>The only check that detects real errors reads the answer key</h2>
+    </div>
+    <div class="col">
+      <p>
+        <code>skipped_step</code> flags an episode containing a step whose time
+        bounds are both &minus;1.0, which is how this corpus records a step the
+        participant skipped. It is kept in the repository and deliberately out of
+        the scored registry.
+      </p>
+    </div>
+
+    <div class="tablewrap col">
+      <table>
+        <caption>A grader that infers nothing, scored against dataset-supplied labels.</caption>
+        <thead>
+          <tr><th scope="col">Label</th><th scope="col">Given the tag</th><th scope="col">Given none</th><th scope="col">p</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Missing Step</td><td class="eq">0.971</td><td>0.020</td><td>&lt;0.0001</td></tr>
+          <tr><td>Technique Error</td><td class="eq">0.704</td><td>0.073</td><td>&lt;0.0001</td></tr>
+          <tr><td>Measurement Error</td><td class="eq">0.701</td><td>0.160</td><td>&lt;0.0001</td></tr>
+          <tr><td>any recorded error</td><td class="eq">0.636</td><td>0.006</td><td>&lt;0.0001</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <p>
+        It discriminates every label, overwhelmingly, while inferring nothing. The
+        Missing Step row is near-identity by construction: the sentinel
+        <em>is</em> the label. The others follow because a recording where someone
+        skipped a step is a recording where things went wrong generally.
+      </p>
+      <p>
+        So every honest grader is flat against real errors, and the one that
+        separates them is reading the answer key. <strong>A benchmark reporting
+        detection rates against dataset-supplied labels without a leakage check
+        ranks the circular grader first and the working one last</strong> &mdash;
+        the same inversion as Finding 01, arrived at from a different direction.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="finding-head col">
+      <span class="num">05</span>
+      <h2>Defects clustered by task, not by operator</h2>
+    </div>
+    <div class="col">
+      <p>
+        An audit bound computed as though clips were drawn independently is
+        narrower than clustered data supports, which reports a delivery as safer
+        than it is. Correcting for that needs an intraclass correlation, and nobody
+        publishes one for this kind of data, so it was measured across 8 operators,
+        10 sites and 24 tasks with a cluster bootstrap.
+      </p>
+    </div>
+
+    <div class="figure-row">
+      <div class="fig">
+        <span class="v">23 / 24</span>
+        <span class="k">intervals that include zero</span>
+      </div>
+      <div class="fig">
+        <span class="v">901</span>
+        <span class="k">clips to audit under task clustering, against 334 if independent</span>
+      </div>
+    </div>
+
+    <div class="tablewrap col">
+      <table>
+        <caption>The two clustering estimates whose intervals clear zero.</caption>
+        <thead>
+          <tr><th scope="col">Outcome</th><th scope="col">By</th><th scope="col">ICC</th><th scope="col">95% CI</th><th scope="col">Design effect</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Timing Error</td><td>task</td><td>0.113</td><td>[0.021, 0.198]</td><td>2.70</td></tr>
+          <tr><td>Temperature Error</td><td>task</td><td>0.107</td><td>[0.039, 0.174]</td><td>2.60</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <p>
+        Clustering by operator is <strong>not detectable</strong> &mdash; every
+        eight-operator interval includes zero, most pinned at [0.000, 0.000]. By
+        site it is not established either, despite point estimates up to 0.054. The
+        plan for this work had asserted that defects cluster by operator and
+        session. On this corpus they cluster by recipe, and only for the two error
+        types a recipe would plausibly induce: a step reading &ldquo;microwave for
+        30 seconds&rdquo; invites a timing error from anyone.
+      </p>
+      <p>
+        With the caveat that these errors were deliberately induced and assigned
+        per recording by the collection protocol, not produced by operator skill or
+        rig state, so a flat operator axis may be an artifact of how they got
+        there.
+      </p>
+    </div>
+  </section>
+
+  <section class="col">
+    <h2>Corrections made during the work</h2>
+    <p>
+      Listed because the method&rsquo;s whole claim is that measurement overturns
+      plausible expectations, including the author&rsquo;s. Each is pinned by a
+      test, so a later change that quietly restores the wrong behaviour fails the
+      suite rather than the reader.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Claimed</th><th scope="col">Measured</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="white-space:normal">Negative offsets are invisible, so recall caps near 0.5</td><td style="white-space:normal;text-align:left">An artifact of the generator, which flipped a negative offset&rsquo;s sign rather than produce a negative timestamp</td></tr>
+          <tr><td style="white-space:normal">Comparing recall to the clean rate catches a grader that fires identically either way</td><td style="white-space:normal;text-align:left">It did not. The denominators differed, so a grader flagging a fixed half scored as informative</td></tr>
+          <tr><td style="white-space:normal">192 videos are downloaded</td><td style="white-space:normal;text-align:left">96. The others are zero-byte completion markers</td></tr>
+          <tr><td style="white-space:normal">35 GB free, so the corpus will not fit</td><td style="white-space:normal;text-align:left">41.77 GB. It fits with 11 GB spare</td></tr>
+          <tr><td style="white-space:normal">No step ends after its video does</td><td style="white-space:normal;text-align:left">9 of 384 overrun by up to 0.0048 s, from a rounded duration column. That slack sets a grader&rsquo;s tolerance floor</td></tr>
+          <tr><td style="white-space:normal">Boundary alignment should peak at zero shift</td><td style="white-space:normal;text-align:left">The aggregate peaks at +2 s, which ruled out the design assuming zero</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="col">
+    <h2>What this cannot answer</h2>
+    <p>
+      The validity check that matters most cannot be run on public data. Comparing
+      planted capture defects against <em>real</em> capture defects needs a corpus
+      carrying real desync, pose dropout, frame loss and duplicate submissions.
+      Public egocentric datasets do not carry these by construction: a dataset
+      released with its sync broken would not have been released. The only corpora
+      that hold them are the internal ones at the organisations doing the
+      collecting.
+    </p>
+    <p>
+      The harness is built, tested and ready to run that comparison. Running it
+      needs data this project does not have.
+    </p>
+  </section>
+
+  <footer>
+    <p style="margin:0 0 0.5rem">
+      CaptainCook4D &middot; 384 recordings &middot; 5,700 annotated steps &middot;
+      2,574 real error annotations &middot; all measurements on one laptop at no
+      compute cost
+    </p>
+    <p style="margin:0">
+      No participant video or frames are republished. The defect injector ships as
+      code that regenerates defects locally.
+    </p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var tip = null;
+    function show(el) {
+      var r = el.getBoundingClientRect();
+      if (!tip) {
+        tip = document.createElement("div");
+        tip.id = "tip";
+        document.body.appendChild(tip);
+      }
+      tip.textContent = el.dataset.s + "  " + el.dataset.x + "  recall " + el.dataset.y;
+      tip.style.left = (r.left + r.width / 2) + "px";
+      tip.style.top = r.top + "px";
+      tip.hidden = false;
+    }
+    function hide() { if (tip) tip.hidden = true; }
+    var dots = document.querySelectorAll(".dot");
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].addEventListener("mouseenter", function (e) { show(e.currentTarget); });
+      dots[i].addEventListener("focus", function (e) { show(e.currentTarget); });
+      dots[i].addEventListener("mouseleave", hide);
+      dots[i].addEventListener("blur", hide);
+    }
+    window.addEventListener("scroll", hide, { passive: true });
+  })();
+</script>
