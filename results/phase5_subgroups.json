@@ -1,0 +1,2754 @@
+{
+  "corpus": "CaptainCook4D",
+  "episodes": 384,
+  "alpha_family": 0.05,
+  "rows": [
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "pooled_rate": 0.6119791666666666,
+      "groups": 8,
+      "label": "5",
+      "flagged": 19,
+      "total": 42,
+      "rate": 0.4523809523809524,
+      "rest_rate": 0.631578947368421,
+      "spread": 0.17919799498746863,
+      "fisher_p": 0.029219304591187198,
+      "alpha": 0.00625,
+      "survives_correction": false
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "pooled_rate": 0.6119791666666666,
+      "groups": 10,
+      "label": "8",
+      "flagged": 3,
+      "total": 13,
+      "rate": 0.23076923076923078,
+      "rest_rate": 0.6253369272237197,
+      "spread": 0.3945676964544889,
+      "fisher_p": 0.006804737747607945,
+      "alpha": 0.005,
+      "survives_correction": false
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "pooled_rate": 0.6119791666666666,
+      "groups": 24,
+      "label": "17",
+      "flagged": 3,
+      "total": 20,
+      "rate": 0.15,
+      "rest_rate": 0.6373626373626373,
+      "spread": 0.4873626373626373,
+      "fisher_p": 1.8631553617805382e-05,
+      "alpha": 0.0020833333333333333,
+      "survives_correction": true
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "pooled_rate": 0.1875,
+      "groups": 8,
+      "label": "8",
+      "flagged": 12,
+      "total": 41,
+      "rate": 0.2926829268292683,
+      "rest_rate": 0.1749271137026239,
+      "spread": 0.11775581312664438,
+      "fisher_p": 0.08811748224971912,
+      "alpha": 0.00625,
+      "survives_correction": false
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "pooled_rate": 0.1875,
+      "groups": 10,
+      "label": "11",
+      "flagged": 4,
+      "total": 9,
+      "rate": 0.4444444444444444,
+      "rest_rate": 0.18133333333333335,
+      "spread": 0.2631111111111111,
+      "fisher_p": 0.06770788330283167,
+      "alpha": 0.005,
+      "survives_correction": false
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "pooled_rate": 0.1875,
+      "groups": 24,
+      "label": "23",
+      "flagged": 7,
+      "total": 16,
+      "rate": 0.4375,
+      "rest_rate": 0.1766304347826087,
+      "spread": 0.2608695652173913,
+      "fisher_p": 0.01681406954893299,
+      "alpha": 0.0020833333333333333,
+      "survives_correction": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "pooled_rate": 0.0,
+      "groups": 8,
+      "label": "3",
+      "flagged": 0,
+      "total": 55,
+      "rate": 0.0,
+      "rest_rate": 0.0,
+      "spread": 0.0,
+      "fisher_p": 1.0,
+      "alpha": 0.00625,
+      "survives_correction": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "pooled_rate": 0.0,
+      "groups": 10,
+      "label": "8",
+      "flagged": 0,
+      "total": 13,
+      "rate": 0.0,
+      "rest_rate": 0.0,
+      "spread": 0.0,
+      "fisher_p": 1.0,
+      "alpha": 0.005,
+      "survives_correction": false
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "pooled_rate": 0.0,
+      "groups": 24,
+      "label": "1",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "rest_rate": 0.0,
+      "spread": 0.0,
+      "fisher_p": 1.0,
+      "alpha": 0.0020833333333333333,
+      "survives_correction": false
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "pooled_rate": 0.0,
+      "groups": 8,
+      "label": "3",
+      "flagged": 0,
+      "total": 55,
+      "rate": 0.0,
+      "rest_rate": 0.0,
+      "spread": 0.0,
+      "fisher_p": 1.0,
+      "alpha": 0.00625,
+      "survives_correction": false
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "pooled_rate": 0.0,
+      "groups": 10,
+      "label": "8",
+      "flagged": 0,
+      "total": 13,
+      "rate": 0.0,
+      "rest_rate": 0.0,
+      "spread": 0.0,
+      "fisher_p": 1.0,
+      "alpha": 0.005,
+      "survives_correction": false
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "pooled_rate": 0.0,
+      "groups": 24,
+      "label": "1",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "rest_rate": 0.0,
+      "spread": 0.0,
+      "fisher_p": 1.0,
+      "alpha": 0.0020833333333333333,
+      "survives_correction": false
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "pooled_rate": 0.10677083333333333,
+      "groups": 8,
+      "label": "2",
+      "flagged": 8,
+      "total": 32,
+      "rate": 0.25,
+      "rest_rate": 0.09375,
+      "spread": 0.15625,
+      "fisher_p": 0.012779511733417957,
+      "alpha": 0.00625,
+      "survives_correction": false
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "pooled_rate": 0.10677083333333333,
+      "groups": 10,
+      "label": "3",
+      "flagged": 0,
+      "total": 11,
+      "rate": 0.0,
+      "rest_rate": 0.10991957104557641,
+      "spread": 0.10991957104557641,
+      "fisher_p": 0.6156367063927964,
+      "alpha": 0.005,
+      "survives_correction": false
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "pooled_rate": 0.10677083333333333,
+      "groups": 24,
+      "label": "12",
+      "flagged": 5,
+      "total": 18,
+      "rate": 0.2777777777777778,
+      "rest_rate": 0.09836065573770492,
+      "spread": 0.17941712204007287,
+      "fisher_p": 0.03252831347712984,
+      "alpha": 0.0020833333333333333,
+      "survives_correction": false
+    }
+  ],
+  "per_group": [
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "label": "6",
+      "flagged": 34,
+      "total": 45,
+      "rate": 0.7555555555555555,
+      "ci": [
+        0.6132661994297965,
+        0.8576452056622828
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "label": "7",
+      "flagged": 31,
+      "total": 43,
+      "rate": 0.7209302325581395,
+      "ci": [
+        0.5730897131812114,
+        0.832533862137625
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "label": "1",
+      "flagged": 45,
+      "total": 64,
+      "rate": 0.703125,
+      "ci": [
+        0.5822979889645709,
+        0.8009484867446021
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "label": "3",
+      "flagged": 32,
+      "total": 55,
+      "rate": 0.5818181818181818,
+      "ci": [
+        0.4503310373523076,
+        0.7026223424648964
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "label": "4",
+      "flagged": 36,
+      "total": 62,
+      "rate": 0.5806451612903226,
+      "ci": [
+        0.4566558474484658,
+        0.6952241409222806
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "label": "2",
+      "flagged": 17,
+      "total": 32,
+      "rate": 0.53125,
+      "ci": [
+        0.3644951711897464,
+        0.6913061289193116
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "label": "8",
+      "flagged": 21,
+      "total": 41,
+      "rate": 0.5121951219512195,
+      "ci": [
+        0.3648450865154381,
+        0.6574557044556734
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "person_id",
+      "label": "5",
+      "flagged": 19,
+      "total": 42,
+      "rate": 0.4523809523809524,
+      "ci": [
+        0.31223393233454466,
+        0.6005088096526652
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "11",
+      "flagged": 8,
+      "total": 9,
+      "rate": 0.8888888888888888,
+      "ci": [
+        0.565000294423344,
+        0.980109112361455
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "6",
+      "flagged": 46,
+      "total": 64,
+      "rate": 0.71875,
+      "ci": [
+        0.5986606971779259,
+        0.8140662766627217
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "9",
+      "flagged": 7,
+      "total": 10,
+      "rate": 0.7,
+      "ci": [
+        0.39677814746114537,
+        0.8922087325936989
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "10",
+      "flagged": 7,
+      "total": 10,
+      "rate": 0.7,
+      "ci": [
+        0.39677814746114537,
+        0.8922087325936989
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "5",
+      "flagged": 49,
+      "total": 74,
+      "rate": 0.6621621621621622,
+      "ci": [
+        0.5487851256985736,
+        0.7595338647674634
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "7",
+      "flagged": 29,
+      "total": 51,
+      "rate": 0.5686274509803921,
+      "ci": [
+        0.43265302109302245,
+        0.6949876389209046
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "2",
+      "flagged": 43,
+      "total": 76,
+      "rate": 0.5657894736842105,
+      "ci": [
+        0.4538575306835998,
+        0.6713906818078296
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "1",
+      "flagged": 37,
+      "total": 66,
+      "rate": 0.5606060606060606,
+      "ci": [
+        0.4408263537999137,
+        0.6737187908045056
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "3",
+      "flagged": 6,
+      "total": 11,
+      "rate": 0.5454545454545454,
+      "ci": [
+        0.280091537409322,
+        0.7872872837754024
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "environment_id",
+      "label": "8",
+      "flagged": 3,
+      "total": 13,
+      "rate": 0.23076923076923078,
+      "ci": [
+        0.08179528718498566,
+        0.502563759467275
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "22",
+      "flagged": 17,
+      "total": 17,
+      "rate": 1.0,
+      "ci": [
+        0.8156818649911483,
+        1.0
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "23",
+      "flagged": 16,
+      "total": 16,
+      "rate": 1.0,
+      "ci": [
+        0.8063923194655637,
+        1.0
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "2",
+      "flagged": 15,
+      "total": 16,
+      "rate": 0.9375,
+      "ci": [
+        0.7167126242970107,
+        0.9888806552353576
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "9",
+      "flagged": 13,
+      "total": 14,
+      "rate": 0.9285714285714286,
+      "ci": [
+        0.6853129557584889,
+        0.9872777847521093
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "10",
+      "flagged": 10,
+      "total": 12,
+      "rate": 0.8333333333333334,
+      "ci": [
+        0.5519691377470267,
+        0.9530348578161462
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "5",
+      "flagged": 12,
+      "total": 15,
+      "rate": 0.8,
+      "ci": [
+        0.5481455128483065,
+        0.9295245065301844
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "21",
+      "flagged": 15,
+      "total": 19,
+      "rate": 0.7894736842105263,
+      "ci": [
+        0.5666572155618583,
+        0.9149232336708375
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "28",
+      "flagged": 14,
+      "total": 18,
+      "rate": 0.7777777777777778,
+      "ci": [
+        0.5478541568378739,
+        0.9099907189139831
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "20",
+      "flagged": 10,
+      "total": 14,
+      "rate": 0.7142857142857143,
+      "ci": [
+        0.4535091567010681,
+        0.8827862135542308
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "15",
+      "flagged": 10,
+      "total": 15,
+      "rate": 0.6666666666666666,
+      "ci": [
+        0.41713547738519774,
+        0.8482367556028526
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "25",
+      "flagged": 10,
+      "total": 15,
+      "rate": 0.6666666666666666,
+      "ci": [
+        0.41713547738519774,
+        0.8482367556028526
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "16",
+      "flagged": 10,
+      "total": 16,
+      "rate": 0.625,
+      "ci": [
+        0.38641040545502714,
+        0.8151876744113636
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "18",
+      "flagged": 9,
+      "total": 15,
+      "rate": 0.6,
+      "ci": [
+        0.357468301206246,
+        0.8017550385865841
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "26",
+      "flagged": 10,
+      "total": 17,
+      "rate": 0.5882352941176471,
+      "ci": [
+        0.36005442642999785,
+        0.7838894320978518
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "8",
+      "flagged": 9,
+      "total": 16,
+      "rate": 0.5625,
+      "ci": [
+        0.331785563988119,
+        0.7690134759450765
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "3",
+      "flagged": 7,
+      "total": 13,
+      "rate": 0.5384615384615384,
+      "ci": [
+        0.29143795714506004,
+        0.7679393219046169
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "13",
+      "flagged": 7,
+      "total": 14,
+      "rate": 0.5,
+      "ci": [
+        0.26799202452413634,
+        0.7320079754758637
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "27",
+      "flagged": 7,
+      "total": 15,
+      "rate": 0.4666666666666667,
+      "ci": [
+        0.24809535365737387,
+        0.698830199745016
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "1",
+      "flagged": 8,
+      "total": 18,
+      "rate": 0.4444444444444444,
+      "ci": [
+        0.24559518127005633,
+        0.6628358435795723
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "7",
+      "flagged": 7,
+      "total": 16,
+      "rate": 0.4375,
+      "ci": [
+        0.23098652405492354,
+        0.6682144360118811
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "4",
+      "flagged": 7,
+      "total": 17,
+      "rate": 0.4117647058823529,
+      "ci": [
+        0.21611056790214814,
+        0.6399455735700021
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "29",
+      "flagged": 5,
+      "total": 18,
+      "rate": 0.2777777777777778,
+      "ci": [
+        0.12499753379553996,
+        0.5087265656029745
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "12",
+      "flagged": 4,
+      "total": 18,
+      "rate": 0.2222222222222222,
+      "ci": [
+        0.09000928108601697,
+        0.4521458431621262
+      ]
+    },
+    {
+      "grader": "step_overlap",
+      "grouped_by": "activity_id",
+      "label": "17",
+      "flagged": 3,
+      "total": 20,
+      "rate": 0.15,
+      "ci": [
+        0.052368745896216595,
+        0.36041886474075696
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "label": "8",
+      "flagged": 12,
+      "total": 41,
+      "rate": 0.2926829268292683,
+      "ci": [
+        0.17609187626113423,
+        0.44479467722997157
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "label": "1",
+      "flagged": 17,
+      "total": 64,
+      "rate": 0.265625,
+      "ci": [
+        0.17296379074222615,
+        0.38482873728565137
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "label": "2",
+      "flagged": 7,
+      "total": 32,
+      "rate": 0.21875,
+      "ci": [
+        0.11023836252604186,
+        0.3875499364924353
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "label": "6",
+      "flagged": 8,
+      "total": 45,
+      "rate": 0.17777777777777778,
+      "ci": [
+        0.09294389514104148,
+        0.3132982462645977
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "label": "3",
+      "flagged": 9,
+      "total": 55,
+      "rate": 0.16363636363636364,
+      "ci": [
+        0.08855420336092283,
+        0.2826374573905716
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "label": "4",
+      "flagged": 9,
+      "total": 62,
+      "rate": 0.14516129032258066,
+      "ci": [
+        0.07829411405317006,
+        0.25343393711554596
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "label": "7",
+      "flagged": 6,
+      "total": 43,
+      "rate": 0.13953488372093023,
+      "ci": [
+        0.06555723427964878,
+        0.2726358796738286
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "person_id",
+      "label": "5",
+      "flagged": 4,
+      "total": 42,
+      "rate": 0.09523809523809523,
+      "ci": [
+        0.03766224880557388,
+        0.22065105808571023
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "11",
+      "flagged": 4,
+      "total": 9,
+      "rate": 0.4444444444444444,
+      "ci": [
+        0.18877852109766458,
+        0.7333487065045069
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "9",
+      "flagged": 3,
+      "total": 10,
+      "rate": 0.3,
+      "ci": [
+        0.10779126740630099,
+        0.6032218525388546
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "3",
+      "flagged": 3,
+      "total": 11,
+      "rate": 0.2727272727272727,
+      "ci": [
+        0.09746059290024889,
+        0.5656453011761291
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "6",
+      "flagged": 13,
+      "total": 64,
+      "rate": 0.203125,
+      "ci": [
+        0.12273417819183653,
+        0.3171363573101416
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "5",
+      "flagged": 15,
+      "total": 74,
+      "rate": 0.20270270270270271,
+      "ci": [
+        0.12687074804092585,
+        0.30787776943800643
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "10",
+      "flagged": 2,
+      "total": 10,
+      "rate": 0.2,
+      "ci": [
+        0.05668215145437519,
+        0.5098375284633583
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "1",
+      "flagged": 13,
+      "total": 66,
+      "rate": 0.19696969696969696,
+      "ci": [
+        0.11888639703610927,
+        0.3083878799417945
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "2",
+      "flagged": 13,
+      "total": 76,
+      "rate": 0.17105263157894737,
+      "ci": [
+        0.10278019055272239,
+        0.27097874699013114
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "7",
+      "flagged": 5,
+      "total": 51,
+      "rate": 0.09803921568627451,
+      "ci": [
+        0.04260807310761862,
+        0.20978234681080865
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "environment_id",
+      "label": "8",
+      "flagged": 1,
+      "total": 13,
+      "rate": 0.07692307692307693,
+      "ci": [
+        0.013710421242556559,
+        0.3331395092109959
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "23",
+      "flagged": 7,
+      "total": 16,
+      "rate": 0.4375,
+      "ci": [
+        0.23098652405492354,
+        0.6682144360118811
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "10",
+      "flagged": 5,
+      "total": 12,
+      "rate": 0.4166666666666667,
+      "ci": [
+        0.19326031365875668,
+        0.6804886874504503
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "5",
+      "flagged": 6,
+      "total": 15,
+      "rate": 0.4,
+      "ci": [
+        0.1982449614134158,
+        0.6425316987937539
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "15",
+      "flagged": 6,
+      "total": 15,
+      "rate": 0.4,
+      "ci": [
+        0.1982449614134158,
+        0.6425316987937539
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "25",
+      "flagged": 6,
+      "total": 15,
+      "rate": 0.4,
+      "ci": [
+        0.1982449614134158,
+        0.6425316987937539
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "18",
+      "flagged": 5,
+      "total": 15,
+      "rate": 0.3333333333333333,
+      "ci": [
+        0.1517632443971473,
+        0.5828645226148023
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "4",
+      "flagged": 5,
+      "total": 17,
+      "rate": 0.29411764705882354,
+      "ci": [
+        0.1327998961029523,
+        0.5313311006653985
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "16",
+      "flagged": 4,
+      "total": 16,
+      "rate": 0.25,
+      "ci": [
+        0.10182067491213048,
+        0.49498316535508774
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "12",
+      "flagged": 4,
+      "total": 18,
+      "rate": 0.2222222222222222,
+      "ci": [
+        0.09000928108601697,
+        0.4521458431621262
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "2",
+      "flagged": 3,
+      "total": 16,
+      "rate": 0.1875,
+      "ci": [
+        0.06591599071428142,
+        0.4300888096197414
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "7",
+      "flagged": 3,
+      "total": 16,
+      "rate": 0.1875,
+      "ci": [
+        0.06591599071428142,
+        0.4300888096197414
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "22",
+      "flagged": 3,
+      "total": 17,
+      "rate": 0.17647058823529413,
+      "ci": [
+        0.06191126637621,
+        0.4102945856883412
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "17",
+      "flagged": 3,
+      "total": 20,
+      "rate": 0.15,
+      "ci": [
+        0.052368745896216595,
+        0.36041886474075696
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "13",
+      "flagged": 2,
+      "total": 14,
+      "rate": 0.14285714285714285,
+      "ci": [
+        0.040093921271464966,
+        0.39941379496970353
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "20",
+      "flagged": 2,
+      "total": 14,
+      "rate": 0.14285714285714285,
+      "ci": [
+        0.040093921271464966,
+        0.39941379496970353
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "8",
+      "flagged": 2,
+      "total": 16,
+      "rate": 0.125,
+      "ci": [
+        0.03497748774324047,
+        0.36022827265758695
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "26",
+      "flagged": 2,
+      "total": 17,
+      "rate": 0.11764705882352941,
+      "ci": [
+        0.0328797737637927,
+        0.3433635059488587
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "21",
+      "flagged": 2,
+      "total": 19,
+      "rate": 0.10526315789473684,
+      "ci": [
+        0.02935856029887013,
+        0.31394082711109006
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "3",
+      "flagged": 1,
+      "total": 13,
+      "rate": 0.07692307692307693,
+      "ci": [
+        0.013710421242556559,
+        0.3331395092109959
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "28",
+      "flagged": 1,
+      "total": 18,
+      "rate": 0.05555555555555555,
+      "ci": [
+        0.009875190978303097,
+        0.25757300781872594
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "1",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "9",
+      "flagged": 0,
+      "total": 14,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.2153108027376358
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "27",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "chronology",
+      "grouped_by": "activity_id",
+      "label": "29",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "label": "3",
+      "flagged": 0,
+      "total": 55,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.06528490111708637
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "label": "6",
+      "flagged": 0,
+      "total": 45,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.07865159873288838
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "label": "1",
+      "flagged": 0,
+      "total": 64,
+      "rate": 0.0,
+      "ci": [
+        3.469446951953614e-18,
+        0.05662405979280534
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "label": "7",
+      "flagged": 0,
+      "total": 43,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.08200980322579117
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "label": "2",
+      "flagged": 0,
+      "total": 32,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1071791982550706
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "label": "8",
+      "flagged": 0,
+      "total": 41,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.08566757018443186
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "label": "4",
+      "flagged": 0,
+      "total": 62,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.058344072101372484
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "person_id",
+      "label": "5",
+      "flagged": 0,
+      "total": 42,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.08379879086570391
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "8",
+      "flagged": 0,
+      "total": 13,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.22809537235419838
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "1",
+      "flagged": 0,
+      "total": 66,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.05500255701354129
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "5",
+      "flagged": 0,
+      "total": 74,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.04934977939638607
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "7",
+      "flagged": 0,
+      "total": 51,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.07004661989853143
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "2",
+      "flagged": 0,
+      "total": 76,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.048113585065137326
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "9",
+      "flagged": 0,
+      "total": 10,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "6",
+      "flagged": 0,
+      "total": 64,
+      "rate": 0.0,
+      "ci": [
+        3.469446951953614e-18,
+        0.05662405979280534
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "10",
+      "flagged": 0,
+      "total": 10,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "3",
+      "flagged": 0,
+      "total": 11,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2588329669680317
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "environment_id",
+      "label": "11",
+      "flagged": 0,
+      "total": 9,
+      "rate": 0.0,
+      "ci": [
+        2.7755575615628914e-17,
+        0.29914504841954404
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "1",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "2",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "3",
+      "flagged": 0,
+      "total": 13,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.22809537235419838
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "4",
+      "flagged": 0,
+      "total": 17,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1843181350088518
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "5",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "7",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "8",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "9",
+      "flagged": 0,
+      "total": 14,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.2153108027376358
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "10",
+      "flagged": 0,
+      "total": 12,
+      "rate": 0.0,
+      "ci": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "12",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "13",
+      "flagged": 0,
+      "total": 14,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.2153108027376358
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "15",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "16",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "17",
+      "flagged": 0,
+      "total": 20,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.16112515805281938
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "18",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "20",
+      "flagged": 0,
+      "total": 14,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.2153108027376358
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "21",
+      "flagged": 0,
+      "total": 19,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.16817922405261626
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "22",
+      "flagged": 0,
+      "total": 17,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1843181350088518
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "23",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "25",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "26",
+      "flagged": 0,
+      "total": 17,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1843181350088518
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "27",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "28",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "video_duration_bounds",
+      "grouped_by": "activity_id",
+      "label": "29",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "label": "3",
+      "flagged": 0,
+      "total": 55,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.06528490111708637
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "label": "6",
+      "flagged": 0,
+      "total": 45,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.07865159873288838
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "label": "1",
+      "flagged": 0,
+      "total": 64,
+      "rate": 0.0,
+      "ci": [
+        3.469446951953614e-18,
+        0.05662405979280534
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "label": "7",
+      "flagged": 0,
+      "total": 43,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.08200980322579117
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "label": "2",
+      "flagged": 0,
+      "total": 32,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1071791982550706
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "label": "8",
+      "flagged": 0,
+      "total": 41,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.08566757018443186
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "label": "4",
+      "flagged": 0,
+      "total": 62,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.058344072101372484
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "person_id",
+      "label": "5",
+      "flagged": 0,
+      "total": 42,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.08379879086570391
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "8",
+      "flagged": 0,
+      "total": 13,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.22809537235419838
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "1",
+      "flagged": 0,
+      "total": 66,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.05500255701354129
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "5",
+      "flagged": 0,
+      "total": 74,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.04934977939638607
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "7",
+      "flagged": 0,
+      "total": 51,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.07004661989853143
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "2",
+      "flagged": 0,
+      "total": 76,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.048113585065137326
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "9",
+      "flagged": 0,
+      "total": 10,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "6",
+      "flagged": 0,
+      "total": 64,
+      "rate": 0.0,
+      "ci": [
+        3.469446951953614e-18,
+        0.05662405979280534
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "10",
+      "flagged": 0,
+      "total": 10,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "3",
+      "flagged": 0,
+      "total": 11,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2588329669680317
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "environment_id",
+      "label": "11",
+      "flagged": 0,
+      "total": 9,
+      "rate": 0.0,
+      "ci": [
+        2.7755575615628914e-17,
+        0.29914504841954404
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "1",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "2",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "3",
+      "flagged": 0,
+      "total": 13,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.22809537235419838
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "4",
+      "flagged": 0,
+      "total": 17,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1843181350088518
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "5",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "7",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "8",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "9",
+      "flagged": 0,
+      "total": 14,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.2153108027376358
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "10",
+      "flagged": 0,
+      "total": 12,
+      "rate": 0.0,
+      "ci": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "12",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "13",
+      "flagged": 0,
+      "total": 14,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.2153108027376358
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "15",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "16",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "17",
+      "flagged": 0,
+      "total": 20,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.16112515805281938
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "18",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "20",
+      "flagged": 0,
+      "total": 14,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.2153108027376358
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "21",
+      "flagged": 0,
+      "total": 19,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.16817922405261626
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "22",
+      "flagged": 0,
+      "total": 17,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1843181350088518
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "23",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "25",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "26",
+      "flagged": 0,
+      "total": 17,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1843181350088518
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "27",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "28",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "negative_time",
+      "grouped_by": "activity_id",
+      "label": "29",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "label": "2",
+      "flagged": 8,
+      "total": 32,
+      "rate": 0.25,
+      "ci": [
+        0.1325240091850904,
+        0.4210655899424448
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "label": "6",
+      "flagged": 8,
+      "total": 45,
+      "rate": 0.17777777777777778,
+      "ci": [
+        0.09294389514104148,
+        0.3132982462645977
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "label": "3",
+      "flagged": 7,
+      "total": 55,
+      "rate": 0.12727272727272726,
+      "ci": [
+        0.06304210427364634,
+        0.24017027655909076
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "label": "7",
+      "flagged": 5,
+      "total": 43,
+      "rate": 0.11627906976744186,
+      "ci": [
+        0.05070427739804166,
+        0.24479161810082128
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "label": "5",
+      "flagged": 4,
+      "total": 42,
+      "rate": 0.09523809523809523,
+      "ci": [
+        0.03766224880557388,
+        0.22065105808571023
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "label": "4",
+      "flagged": 5,
+      "total": 62,
+      "rate": 0.08064516129032258,
+      "ci": [
+        0.03493834698599271,
+        0.17528571348612612
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "label": "8",
+      "flagged": 3,
+      "total": 41,
+      "rate": 0.07317073170731707,
+      "ci": [
+        0.02519783063390993,
+        0.19427448537719041
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "person_id",
+      "label": "1",
+      "flagged": 1,
+      "total": 64,
+      "rate": 0.015625,
+      "ci": [
+        0.002763541923337505,
+        0.08334101600094265
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "10",
+      "flagged": 2,
+      "total": 10,
+      "rate": 0.2,
+      "ci": [
+        0.05668215145437519,
+        0.5098375284633583
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "5",
+      "flagged": 11,
+      "total": 74,
+      "rate": 0.14864864864864866,
+      "ci": [
+        0.085080595484994,
+        0.246894925171926
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "1",
+      "flagged": 8,
+      "total": 66,
+      "rate": 0.12121212121212122,
+      "ci": [
+        0.06271845599597657,
+        0.22137439022640315
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "11",
+      "flagged": 1,
+      "total": 9,
+      "rate": 0.1111111111111111,
+      "ci": [
+        0.019890887638544935,
+        0.434999705576656
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "7",
+      "flagged": 5,
+      "total": 51,
+      "rate": 0.09803921568627451,
+      "ci": [
+        0.04260807310761862,
+        0.20978234681080865
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "6",
+      "flagged": 6,
+      "total": 64,
+      "rate": 0.09375,
+      "ci": [
+        0.04367825258519838,
+        0.18982879599645597
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "2",
+      "flagged": 7,
+      "total": 76,
+      "rate": 0.09210526315789473,
+      "ci": [
+        0.04533400406377608,
+        0.17812707848936227
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "8",
+      "flagged": 1,
+      "total": 13,
+      "rate": 0.07692307692307693,
+      "ci": [
+        0.013710421242556559,
+        0.3331395092109959
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "9",
+      "flagged": 0,
+      "total": 10,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "environment_id",
+      "label": "3",
+      "flagged": 0,
+      "total": 11,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.2588329669680317
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "12",
+      "flagged": 5,
+      "total": 18,
+      "rate": 0.2777777777777778,
+      "ci": [
+        0.12499753379553996,
+        0.5087265656029745
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "5",
+      "flagged": 4,
+      "total": 15,
+      "rate": 0.26666666666666666,
+      "ci": [
+        0.10897453325692374,
+        0.5195043405598057
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "10",
+      "flagged": 3,
+      "total": 12,
+      "rate": 0.25,
+      "ci": [
+        0.08894166839405476,
+        0.5323053349335656
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "22",
+      "flagged": 3,
+      "total": 17,
+      "rate": 0.17647058823529413,
+      "ci": [
+        0.06191126637621,
+        0.4102945856883412
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "1",
+      "flagged": 3,
+      "total": 18,
+      "rate": 0.16666666666666666,
+      "ci": [
+        0.05836576805861446,
+        0.39222038103915724
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "21",
+      "flagged": 3,
+      "total": 19,
+      "rate": 0.15789473684210525,
+      "ci": [
+        0.05520471638534141,
+        0.37565475270329074
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "17",
+      "flagged": 3,
+      "total": 20,
+      "rate": 0.15,
+      "ci": [
+        0.052368745896216595,
+        0.36041886474075696
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "9",
+      "flagged": 2,
+      "total": 14,
+      "rate": 0.14285714285714285,
+      "ci": [
+        0.040093921271464966,
+        0.39941379496970353
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "13",
+      "flagged": 2,
+      "total": 14,
+      "rate": 0.14285714285714285,
+      "ci": [
+        0.040093921271464966,
+        0.39941379496970353
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "27",
+      "flagged": 2,
+      "total": 15,
+      "rate": 0.13333333333333333,
+      "ci": [
+        0.03736125910306537,
+        0.37881982832322364
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "2",
+      "flagged": 2,
+      "total": 16,
+      "rate": 0.125,
+      "ci": [
+        0.03497748774324047,
+        0.36022827265758695
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "8",
+      "flagged": 2,
+      "total": 16,
+      "rate": 0.125,
+      "ci": [
+        0.03497748774324047,
+        0.36022827265758695
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "29",
+      "flagged": 2,
+      "total": 18,
+      "rate": 0.1111111111111111,
+      "ci": [
+        0.03101952264561239,
+        0.32799765130178804
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "3",
+      "flagged": 1,
+      "total": 13,
+      "rate": 0.07692307692307693,
+      "ci": [
+        0.013710421242556559,
+        0.3331395092109959
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "20",
+      "flagged": 1,
+      "total": 14,
+      "rate": 0.07142857142857142,
+      "ci": [
+        0.012722215247890939,
+        0.31468704424151117
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "18",
+      "flagged": 1,
+      "total": 15,
+      "rate": 0.06666666666666667,
+      "ci": [
+        0.011866895493268553,
+        0.2981652987378003
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "25",
+      "flagged": 1,
+      "total": 15,
+      "rate": 0.06666666666666667,
+      "ci": [
+        0.011866895493268553,
+        0.2981652987378003
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "4",
+      "flagged": 1,
+      "total": 17,
+      "rate": 0.058823529411764705,
+      "ci": [
+        0.01046040098499762,
+        0.269820306375754
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "7",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "15",
+      "flagged": 0,
+      "total": 15,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.20388330103584862
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "16",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "23",
+      "flagged": 0,
+      "total": 16,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "26",
+      "flagged": 0,
+      "total": 17,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.1843181350088518
+      ]
+    },
+    {
+      "grader": "boundary_alignment",
+      "grouped_by": "activity_id",
+      "label": "28",
+      "flagged": 0,
+      "total": 18,
+      "rate": 0.0,
+      "ci": [
+        1.3877787807814457e-17,
+        0.17587922364665765
+      ]
+    }
+  ]
+}
