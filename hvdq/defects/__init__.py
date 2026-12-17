@@ -8,13 +8,17 @@ build rather than quietly skewing a grader score.
 
 from __future__ import annotations
 
+from hvdq.defects.annotator_drift import AnnotatorDrift
 from hvdq.defects.base import Defect
 from hvdq.defects.boundary_shift import StepBoundaryShift
+from hvdq.defects.near_duplicate import NearDuplicate
 from hvdq.defects.time_offset import GlobalTimeOffset
 
 REGISTRY: dict[str, type[Defect]] = {
     StepBoundaryShift.name: StepBoundaryShift,
     GlobalTimeOffset.name: GlobalTimeOffset,
+    NearDuplicate.name: NearDuplicate,
+    AnnotatorDrift.name: AnnotatorDrift,
 }
 
 
@@ -30,7 +34,9 @@ def get_defect(name: str) -> Defect:
 
 __all__ = [
     "Defect",
+    "AnnotatorDrift",
     "GlobalTimeOffset",
+    "NearDuplicate",
     "REGISTRY",
     "StepBoundaryShift",
     "get_defect",

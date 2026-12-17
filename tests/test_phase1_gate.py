@@ -26,8 +26,10 @@ def corpus(size: int = 24, steps: int = 7) -> tuple[Episode, ...]:
                 Step(
                     step_id=s,
                     description=f"step {s}",
-                    start=float(s * 12),
-                    end=float(s * 12 + 7),
+                    # Distinct timings per episode: a corpus of identical
+                    # annotations cannot carry a duplication defect.
+                    start=float(i * 2 + s * 12),
+                    end=float(i * 2 + s * 12 + 7),
                 )
                 for s in range(steps)
             ),
@@ -58,6 +60,9 @@ def test_injection_is_clean_across_seeds(name: str, rate: float):
     clean = corpus()
     before = corpus_fingerprint(clean)
     defect = get_defect(name)
+
+    if rate > defect.max_rate:
+        pytest.skip(f"{name} caps its rate at {defect.max_rate}")
 
     for seed in SEEDS:
         dirty, truth = defect.plant(clean, rate=rate, seed=seed)

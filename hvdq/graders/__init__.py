@@ -7,6 +7,7 @@ without registration is one no result table reports.
 from __future__ import annotations
 
 from hvdq.graders.base import Grader
+from hvdq.graders.duplication import DuplicateAnnotationGrader
 from hvdq.graders.timing import (
     ChronologyGrader,
     NegativeTimeGrader,
@@ -19,6 +20,7 @@ GRADERS: dict[str, type[Grader]] = {
     ChronologyGrader.name: ChronologyGrader,
     VideoDurationBoundsGrader.name: VideoDurationBoundsGrader,
     NegativeTimeGrader.name: NegativeTimeGrader,
+    DuplicateAnnotationGrader.name: DuplicateAnnotationGrader,
 }
 
 
@@ -34,6 +36,7 @@ def get_grader(name: str) -> Grader:
 
 __all__ = [
     "ChronologyGrader",
+    "DuplicateAnnotationGrader",
     "GRADERS",
     "Grader",
     "NegativeTimeGrader",

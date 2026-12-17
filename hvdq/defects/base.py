@@ -27,6 +27,13 @@ class Defect(ABC):
     #: Stable identifier used in truth files, result tables and report columns.
     name: str
 
+    #: The highest rate this defect can actually honour. Most defects can
+    #: affect the whole corpus; a defect that needs an unaffected episode for
+    #: every affected one cannot exceed one half, and saying so here is what
+    #: keeps the Phase 1 gate from asking for something impossible and what
+    #: stops a generator from planting fewer than requested in silence.
+    max_rate: float = 1.0
+
     @abstractmethod
     def plant(
         self, episodes: tuple[Episode, ...], rate: float, seed: int, **params: object
