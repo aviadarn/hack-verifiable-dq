@@ -119,3 +119,52 @@ def test_loading_only_the_local_subset_returns_exactly_those(corpus):
 def test_a_missing_release_is_reported_by_path():
     with pytest.raises(FileNotFoundError, match="nowhere"):
         load_corpus(Path("/nowhere/at/all"))
+
+
+def test_every_recording_has_a_video_duration(corpus):
+    assert all(e.duration_seconds is not None for e in corpus)
+
+    by_id = {e.recording_id: e for e in corpus}
+    assert by_id["1_20"].duration_seconds == pytest.approx(681.15)
+    assert by_id["12_43"].duration_seconds == pytest.approx(200.37)
+
+
+def test_steps_end_within_their_video_only_up_to_csv_rounding(corpus):
+    # This near-invariant is the only thing that makes a global time offset
+    # detectable without reading pixels, so its exact slack sets the tolerance
+    # any duration-bounds grader must use. The release's duration column is
+    # rounded to two decimals, and 9 of 384 recordings overrun it by at most
+    # 0.0048 s as a result. A grader with a tighter tolerance would report
+    # those 9 clean recordings as defective.
+    overruns = []
+    for episode in corpus:
+        live = [s for s in episode.steps if not s.is_skipped]
+        if not live or episode.duration_seconds is None:
+            continue
+        overshoot = max(s.end for s in live) - episode.duration_seconds
+        if overshoot > 0.0:
+            overruns.append(overshoot)
+
+    assert len(overruns) == 9
+    assert max(overruns) < 0.005
+
+
+def test_most_recordings_leave_real_headroom_after_their_last_step(corpus):
+    # Recall of a duration-bounds grader is capped by this headroom: an offset
+    # smaller than an episode's slack can never push a step past the end.
+    headroom = sorted(
+        episode.duration_seconds - max(s.end for s in episode.steps if not s.is_skipped)
+        for episode in corpus
+        if episode.duration_seconds is not None
+        and any(not s.is_skipped for s in episode.steps)
+    )
+    median = headroom[len(headroom) // 2]
+    assert median == pytest.approx(7.97, abs=0.05)
+
+
+def test_reading_the_metadata_csv_does_not_override_person_id(corpus):
+    # The CSV carries a person_id column that disagrees on 19 recordings. The
+    # loader takes durations from it and nothing else.
+    by_id = {e.recording_id: e for e in corpus}
+    assert by_id["1_42"].person_id == "1"
+    assert by_id["20_26"].person_id == "1"

@@ -25,6 +25,7 @@ project.
 
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 
@@ -35,8 +36,32 @@ DEFAULT_ROOT = Path.home() / "Documents/cook-assist/data"
 
 _ERRORS = "annotations/annotation_json/error_annotations.json"
 _COMPLETE = "annotations/annotation_json/complete_step_annotations.json"
+_METADATA = "annotations/metadata/video_information.csv"
 _VIDEO_DIR = "video"
 _VIDEO_SUFFIX = "_360p.mp4"
+
+
+def video_durations(root: Path = DEFAULT_ROOT) -> dict[str, float]:
+    """Recording length in seconds, from the release's own metadata.
+
+    Only the duration column is read. The same file carries a person_id column
+    that disagrees with complete_step_annotations.json on 19 recordings, and
+    the release's own person split shows the CSV's version is the wrong one.
+
+    The file holds 383 rows for 384 recordings, so one recording has no
+    duration and callers must handle its absence.
+    """
+    path = Path(root) / _METADATA
+    if not path.is_file():
+        return {}
+    durations: dict[str, float] = {}
+    with path.open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            recording_id = (row.get("recording_id") or "").strip()
+            raw = (row.get("duration(sec)") or "").strip()
+            if recording_id and raw:
+                durations[recording_id] = float(raw)
+    return durations
 
 
 def local_recording_ids(root: Path = DEFAULT_ROOT) -> set[str]:
@@ -74,6 +99,7 @@ def load_corpus(
     complete = json.loads(complete_path.read_text())
 
     keep = local_recording_ids(root) if local_video_only else None
+    durations = video_durations(root)
 
     episodes: list[Episode] = []
     for record in errors:
@@ -108,6 +134,7 @@ def load_corpus(
                 steps=steps,
                 person_id=str(meta["person_id"]),
                 environment_id=str(meta["environment"]),
+                duration_seconds=durations.get(recording_id),
             )
         )
 

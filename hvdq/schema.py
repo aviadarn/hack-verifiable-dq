@@ -84,6 +84,7 @@ class Episode:
     environment_id: str | None = None
     frame_count: int | None = None
     fps: float | None = None
+    duration_seconds: float | None = None
 
     def with_steps(self, steps: tuple[Step, ...]) -> Episode:
         """A copy carrying different steps. The original is untouched."""
@@ -103,6 +104,7 @@ class Episode:
             "environment_id": self.environment_id,
             "frame_count": self.frame_count,
             "fps": self.fps,
+            "duration_seconds": self.duration_seconds,
             "steps": [step.to_json() for step in self.steps],
         }
 
@@ -117,6 +119,7 @@ class Episode:
             environment_id=payload.get("environment_id"),
             frame_count=payload.get("frame_count"),
             fps=payload.get("fps"),
+            duration_seconds=payload.get("duration_seconds"),
         )
 
 
