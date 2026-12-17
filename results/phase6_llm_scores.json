@@ -1,0 +1,105 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "spend_usd": 2.5785,
+  "verdicts": 1894,
+  "unparsed": 0,
+  "coverage_of_clean_corpus": 1.0,
+  "clean_flagged": 139,
+  "clean_total": 384,
+  "clean_rate": 0.3619791666666667,
+  "clean_rate_ci": [
+    0.3154989136182297,
+    0.4111935335422332
+  ],
+  "rows": [
+    {
+      "defect": "annotator_drift",
+      "rate": 0.5,
+      "per_seed_recall": [
+        0.6770833333333334,
+        0.6770833333333334
+      ],
+      "recall": 0.6770833333333334,
+      "recall_ci": [
+        0.6287605225019173,
+        0.7218982245374888
+      ],
+      "precision": 0.654911838790932,
+      "baseline_recall": 0.3671875,
+      "baseline_recall_ci": [
+        0.3205113228728398,
+        0.4164946168476056
+      ],
+      "beats_its_own_baseline": true,
+      "best_cheap_grader": "video_duration_bounds",
+      "best_cheap_recall": 0.5364583333333334
+    },
+    {
+      "defect": "global_time_offset",
+      "rate": 0.5,
+      "per_seed_recall": [
+        0.3958333333333333,
+        0.4166666666666667
+      ],
+      "recall": 0.40625,
+      "recall_ci": [
+        0.35829106708029,
+        0.4560660668400244
+      ],
+      "precision": 0.5324232081911263,
+      "baseline_recall": 0.3671875,
+      "baseline_recall_ci": [
+        0.3205113228728398,
+        0.4164946168476056
+      ],
+      "beats_its_own_baseline": false,
+      "best_cheap_grader": "negative_time",
+      "best_cheap_recall": 0.09635416666666667
+    },
+    {
+      "defect": "near_duplicate",
+      "rate": 0.5,
+      "per_seed_recall": [
+        0.671875,
+        0.6197916666666666
+      ],
+      "recall": 0.6458333333333334,
+      "recall_ci": [
+        0.59676938486356,
+        0.6920084068159509
+      ],
+      "precision": 0.6441558441558441,
+      "baseline_recall": 0.3671875,
+      "baseline_recall_ci": [
+        0.3205113228728398,
+        0.4164946168476056
+      ],
+      "beats_its_own_baseline": true,
+      "best_cheap_grader": "duplicate_annotation",
+      "best_cheap_recall": 1.0
+    },
+    {
+      "defect": "step_boundary_shift",
+      "rate": 0.5,
+      "per_seed_recall": [
+        0.3020833333333333,
+        0.3177083333333333
+      ],
+      "recall": 0.3098958333333333,
+      "recall_ci": [
+        0.26571606846878637,
+        0.3578414530918511
+      ],
+      "precision": 0.46484375,
+      "baseline_recall": 0.3671875,
+      "baseline_recall_ci": [
+        0.3205113228728398,
+        0.4164946168476056
+      ],
+      "beats_its_own_baseline": false,
+      "best_cheap_grader": null,
+      "best_cheap_recall": null
+    }
+  ]
+}
