@@ -64,35 +64,57 @@ failure: the recall interval [0.029, 0.131] overlaps the baseline interval
 The exact opposite profile to `step_overlap`, and invisible to anyone ranking
 graders by recall.
 
-## 3. Recall against difficulty, and a structural blind spot
+## 3. Recall against difficulty, at both ends of the clip
 
-Offset magnitude swept with the rate held at 1.0, so recall is measured over
-all 384 recordings, split by the sign of the offset:
+> **Corrected 2026-12-17.** The first version of this section reported that
+> negative offsets are caught at a rate of exactly 0.000 at every magnitude, and
+> concluded that pooled recall caps near 0.5 however large the defect. That was
+> an artefact of the generator, not a property of the defect: the generator
+> flipped a negative offset's sign rather than produce a negative timestamp, so
+> negative offsets were never really tested. A clock that disagrees does not
+> politely change sign. The generator now allows timestamps below zero by
+> default and records in the truth file which regime was used. The numbers below
+> replace the earlier ones.
 
-| Offset | Recall, positive offset | 95% CI | Recall, negative offset |
-|---|---|---|---|
-| 0.2 s | 0.042 | [0.032, 0.056] | **0.000** |
-| 0.5 s | 0.053 | [0.041, 0.068] | **0.000** |
-| 1 s | 0.073 | [0.059, 0.090] | **0.000** |
-| 2 s | 0.114 | [0.097, 0.134] | **0.000** |
-| 5 s | 0.318 | [0.293, 0.343] | **0.000** |
-| 15 s | 0.751 | [0.729, 0.771] | **0.000** |
-| 60 s | 0.930 | [0.918, 0.941] | **0.000** |
-| 300 s | 1.000 | [0.998, 1.000] | **0.000** |
+Detectability is governed symmetrically by the slack at each end of the clip.
+A positive offset shows up once it exceeds the **trailing slack**, which
+`video_duration_bounds` sees. A negative one shows up once it exceeds the
+**lead-in** and drives a timestamp below zero, which `negative_time` sees. In
+this release the median trailing slack is 7.97 s and the median lead-in 7.11 s.
 
-Two readings.
+Offsets swept with the rate held at 1.0, so recall is over all 384 recordings:
 
-**The curve is the headroom distribution.** An offset only shows up when it
-pushes the last step past the end of the video, so recall at offset *m* is the
-share of recordings whose headroom is under *m*. The median headroom is 7.97 s,
-and recall crosses one half between 5 s and 15 s. A detector of this kind cannot
-beat the slack the camera was left running for.
+| Offset | duration_bounds, + | negative_time, − | Either, + | Either, − | **Missed overall** |
+|---|---|---|---|---|---|
+| 0.2 s | 0.035 | 0.109 | 0.035 | 0.109 | **0.928** |
+| 0.5 s | 0.046 | 0.113 | 0.046 | 0.113 | **0.920** |
+| 1 s | 0.065 | 0.148 | 0.065 | 0.148 | **0.893** |
+| 2 s | 0.100 | 0.201 | 0.100 | 0.201 | **0.849** |
+| 5 s | 0.291 | 0.413 | 0.291 | 0.413 | **0.648** |
+| 15 s | 0.731 | 0.698 | 0.731 | 0.698 | **0.285** |
+| 60 s | 0.921 | 0.936 | 0.921 | 0.936 | **0.072** |
+| 300 s | 1.000 | 0.999 | 1.000 | 0.999 | **0.001** |
 
-**Negative offsets are invisible, at every magnitude, by construction.** Moving
-every step earlier can never push one past the end. A five-minute desync in the
-wrong direction is undetectable by this check. Pooled over both signs, recall
-therefore caps near 0.5 however large the defect — which is the kind of ceiling
-a pooled AUROC would hide completely.
+Each grader is caught at exactly 0.000 on the opposite sign — `duration_bounds`
+never sees a negative offset and `negative_time` never sees a positive one. They
+are complements, and a pipeline needs both.
+
+Three readings.
+
+**The curve is the slack distribution, not the grader's skill.** Recall at
+offset *m* is the share of recordings whose slack at the relevant end is under
+*m*. No bounds check can beat the slack the camera was left running for.
+
+**Small negative offsets are easier than small positive ones.** 0.109 against
+0.035 at 0.2 s, because 38 of 384 recordings have a first step starting at
+exactly 0.000 — any negative offset at all pushes those below zero. The lead-in
+distribution has more mass at zero than the trailing one does.
+
+**The number that matters to a QC pipeline is the last column.** A sub-second
+desync is missed 93% of the time by every bounds check in the suite, and a
+five-second desync is missed 65% of the time. Detecting a desync small enough to
+matter needs a check that compares the annotation against the content, which
+nothing in this suite does yet.
 
 ## 4. What this says about the method
 

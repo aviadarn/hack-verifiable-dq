@@ -89,23 +89,23 @@
       "clean_rate": 0.0,
       "per_seed_recall": [
         0.05263157894736842,
-        0.10526315789473684,
+        0.05263157894736842,
         0.10526315789473684,
         0.0,
-        0.05263157894736842
+        0.0
       ],
-      "true_positives": 6,
+      "true_positives": 4,
       "false_positives": 0,
-      "false_negatives": 89,
+      "false_negatives": 91,
       "precision": 1.0,
-      "recall": 0.06315789473684211,
+      "recall": 0.042105263157894736,
       "precision_ci": [
-        0.6096657120978346,
+        0.5101091635454027,
         1.0
       ],
       "recall_ci": [
-        0.02926488835484705,
-        0.1310065100006925
+        0.016493772862549917,
+        0.10330877722096743
       ],
       "baseline_recall": 0.0,
       "baseline_recall_ci": [
@@ -122,30 +122,30 @@
       "clean_rate": 0.0,
       "per_seed_recall": [
         0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0.10526315789473684,
+        0.05263157894736842,
+        0.15789473684210525,
+        0.21052631578947367
       ],
-      "true_positives": 0,
+      "true_positives": 10,
       "false_positives": 0,
-      "false_negatives": 95,
-      "precision": null,
-      "recall": 0.0,
+      "false_negatives": 85,
+      "precision": 1.0,
+      "recall": 0.10526315789473684,
       "precision_ci": [
-        0.0,
-        1.0
+        0.7224672001371107,
+        0.9999999999999999
       ],
       "recall_ci": [
-        0.0,
-        0.038864853539472964
+        0.05818852425158532,
+        0.1830205706479986
       ],
       "baseline_recall": 0.0,
       "baseline_recall_ci": [
         0.0,
         0.038864853539472964
       ],
-      "beats_its_own_baseline": false
+      "beats_its_own_baseline": true
     },
     {
       "defect": "global_time_offset",
@@ -223,21 +223,21 @@
         0.05263157894736842,
         0.05263157894736842,
         0.07894736842105263,
-        0.18421052631578946,
+        0.10526315789473684,
         0.02631578947368421
       ],
-      "true_positives": 15,
+      "true_positives": 12,
       "false_positives": 0,
-      "false_negatives": 175,
+      "false_negatives": 178,
       "precision": 1.0,
-      "recall": 0.07894736842105263,
+      "recall": 0.06315789473684211,
       "precision_ci": [
-        0.7961166989641515,
+        0.7575059933447592,
         1.0
       ],
       "recall_ci": [
-        0.04842449218117986,
-        0.1261586905217419
+        0.03649465189670734,
+        0.10713540015757397
       ],
       "baseline_recall": 0.0,
       "baseline_recall_ci": [
@@ -253,31 +253,31 @@
       "seeds": 5,
       "clean_rate": 0.0,
       "per_seed_recall": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0.10526315789473684,
+        0.07894736842105263,
+        0.10526315789473684,
+        0.10526315789473684,
+        0.13157894736842105
       ],
-      "true_positives": 0,
+      "true_positives": 20,
       "false_positives": 0,
-      "false_negatives": 190,
-      "precision": null,
-      "recall": 0.0,
+      "false_negatives": 170,
+      "precision": 1.0,
+      "recall": 0.10526315789473684,
       "precision_ci": [
-        0.0,
+        0.8388748419471806,
         1.0
       ],
       "recall_ci": [
-        0.0,
-        0.01981752945971958
+        0.0691806770541209,
+        0.15699105672986824
       ],
       "baseline_recall": 0.0,
       "baseline_recall_ci": [
         0.0,
         0.01981752945971958
       ],
-      "beats_its_own_baseline": false
+      "beats_its_own_baseline": true
     },
     {
       "defect": "global_time_offset",
@@ -352,24 +352,24 @@
       "seeds": 5,
       "clean_rate": 0.0,
       "per_seed_recall": [
-        0.09375,
-        0.10416666666666667,
-        0.13541666666666666,
         0.07291666666666667,
-        0.07291666666666667
+        0.08333333333333333,
+        0.08333333333333333,
+        0.0625,
+        0.041666666666666664
       ],
-      "true_positives": 46,
+      "true_positives": 33,
       "false_positives": 0,
-      "false_negatives": 434,
+      "false_negatives": 447,
       "precision": 1.0,
-      "recall": 0.09583333333333334,
+      "recall": 0.06875,
       "precision_ci": [
-        0.9229264369144198,
+        0.895730002457548,
         1.0
       ],
       "recall_ci": [
-        0.07261781263406998,
-        0.12546661579481305
+        0.0493695853494876,
+        0.09497823261328964
       ],
       "baseline_recall": 0.0,
       "baseline_recall_ci": [
@@ -385,31 +385,31 @@
       "seeds": 5,
       "clean_rate": 0.0,
       "per_seed_recall": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0.14583333333333334,
+        0.125,
+        0.11458333333333333,
+        0.07291666666666667,
+        0.21875
       ],
-      "true_positives": 0,
+      "true_positives": 65,
       "false_positives": 0,
-      "false_negatives": 480,
-      "precision": null,
-      "recall": 0.0,
+      "false_negatives": 415,
+      "precision": 1.0,
+      "recall": 0.13541666666666666,
       "precision_ci": [
-        0.0,
+        0.9441984686771432,
         1.0
       ],
       "recall_ci": [
-        0.0,
-        0.007939499087277936
+        0.10768567661253628,
+        0.1689368748052705
       ],
       "baseline_recall": 0.0,
       "baseline_recall_ci": [
         0.0,
         0.007939499087277936
       ],
-      "beats_its_own_baseline": false
+      "beats_its_own_baseline": true
     },
     {
       "defect": "global_time_offset",
@@ -484,24 +484,24 @@
       "seeds": 5,
       "clean_rate": 0.0,
       "per_seed_recall": [
-        0.06770833333333333,
-        0.08333333333333333,
-        0.11458333333333333,
-        0.11458333333333333,
-        0.052083333333333336
+        0.052083333333333336,
+        0.07291666666666667,
+        0.09375,
+        0.09895833333333333,
+        0.036458333333333336
       ],
-      "true_positives": 83,
+      "true_positives": 68,
       "false_positives": 0,
-      "false_negatives": 877,
+      "false_negatives": 892,
       "precision": 1.0,
-      "recall": 0.08645833333333333,
+      "recall": 0.07083333333333333,
       "precision_ci": [
-        0.9557646903580262,
+        0.9465286634799296,
         1.0
       ],
       "recall_ci": [
-        0.07028772021646114,
-        0.10592534601592858
+        0.05625761811883971,
+        0.08882999721552949
       ],
       "baseline_recall": 0.0,
       "baseline_recall_ci": [
@@ -517,31 +517,31 @@
       "seeds": 5,
       "clean_rate": 0.0,
       "per_seed_recall": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0.11458333333333333,
+        0.078125,
+        0.0625,
+        0.09375,
+        0.09895833333333333
       ],
-      "true_positives": 0,
+      "true_positives": 86,
       "false_positives": 0,
-      "false_negatives": 960,
-      "precision": null,
-      "recall": 0.0,
+      "false_negatives": 874,
+      "precision": 1.0,
+      "recall": 0.08958333333333333,
       "precision_ci": [
-        0.0,
-        1.0
+        0.9572418027142576,
+        0.9999999999999999
       ],
       "recall_ci": [
-        0.0,
-        0.003985571263342763
+        0.07311572163964566,
+        0.10932243477234818
       ],
       "baseline_recall": 0.0,
       "baseline_recall_ci": [
         0.0,
         0.003985571263342763
       ],
-      "beats_its_own_baseline": false
+      "beats_its_own_baseline": true
     },
     {
       "defect": "step_boundary_shift",
@@ -1075,138 +1075,362 @@
   "magnitude_sweep": [
     {
       "offset_seconds": 0.2,
-      "positive_caught": 45,
-      "positive_total": 1061,
-      "positive_recall": 0.04241281809613572,
-      "positive_recall_ci": [
-        0.03184713561762545,
-        0.05628002927002179
+      "video_duration_bounds_positive_caught": 33,
+      "video_duration_bounds_positive_total": 956,
+      "video_duration_bounds_positive_recall": 0.034518828451882845,
+      "video_duration_bounds_positive_recall_ci": [
+        0.024683378001392885,
+        0.04808015828771948
       ],
-      "negative_caught": 0,
-      "negative_total": 859,
-      "negative_recall": 0.0,
-      "negative_recall_ci": [
+      "video_duration_bounds_negative_caught": 0,
+      "video_duration_bounds_negative_total": 964,
+      "video_duration_bounds_negative_recall": 0.0,
+      "video_duration_bounds_negative_recall_ci": [
         0.0,
-        0.004452102737326179
+        0.003969099262781021
+      ],
+      "negative_time_positive_caught": 0,
+      "negative_time_positive_total": 956,
+      "negative_time_positive_recall": 0.0,
+      "negative_time_positive_recall_ci": [
+        0.0,
+        0.004002180553248783
+      ],
+      "negative_time_negative_caught": 105,
+      "negative_time_negative_total": 964,
+      "negative_time_negative_recall": 0.10892116182572614,
+      "negative_time_negative_recall_ci": [
+        0.09078482617318426,
+        0.13016195893484156
+      ],
+      "either_positive_caught": 33,
+      "either_positive_total": 956,
+      "either_positive_recall": 0.034518828451882845,
+      "either_positive_recall_ci": [
+        0.024683378001392885,
+        0.04808015828771948
+      ],
+      "either_negative_caught": 105,
+      "either_negative_total": 964,
+      "either_negative_recall": 0.10892116182572614,
+      "either_negative_recall_ci": [
+        0.09078482617318426,
+        0.13016195893484156
       ]
     },
     {
       "offset_seconds": 0.5,
-      "positive_caught": 56,
-      "positive_total": 1065,
-      "positive_recall": 0.05258215962441314,
-      "positive_recall_ci": [
-        0.04071314032671665,
-        0.06766725403832581
+      "video_duration_bounds_positive_caught": 44,
+      "video_duration_bounds_positive_total": 956,
+      "video_duration_bounds_positive_recall": 0.04602510460251046,
+      "video_duration_bounds_positive_recall_ci": [
+        0.034462008826010866,
+        0.06122197937505602
       ],
-      "negative_caught": 0,
-      "negative_total": 855,
-      "negative_recall": 0.0,
-      "negative_recall_ci": [
+      "video_duration_bounds_negative_caught": 0,
+      "video_duration_bounds_negative_total": 964,
+      "video_duration_bounds_negative_recall": 0.0,
+      "video_duration_bounds_negative_recall_ci": [
         0.0,
-        0.0044728381254078835
+        0.003969099262781021
+      ],
+      "negative_time_positive_caught": 0,
+      "negative_time_positive_total": 956,
+      "negative_time_positive_recall": 0.0,
+      "negative_time_positive_recall_ci": [
+        0.0,
+        0.004002180553248783
+      ],
+      "negative_time_negative_caught": 109,
+      "negative_time_negative_total": 964,
+      "negative_time_negative_recall": 0.11307053941908714,
+      "negative_time_negative_recall_ci": [
+        0.09459625251537891,
+        0.13461634919627524
+      ],
+      "either_positive_caught": 44,
+      "either_positive_total": 956,
+      "either_positive_recall": 0.04602510460251046,
+      "either_positive_recall_ci": [
+        0.034462008826010866,
+        0.06122197937505602
+      ],
+      "either_negative_caught": 109,
+      "either_negative_total": 964,
+      "either_negative_recall": 0.11307053941908714,
+      "either_negative_recall_ci": [
+        0.09459625251537891,
+        0.13461634919627524
       ]
     },
     {
       "offset_seconds": 1.0,
-      "positive_caught": 80,
-      "positive_total": 1099,
-      "positive_recall": 0.07279344858962693,
-      "positive_recall_ci": [
-        0.05887651375287036,
-        0.08968650726004598
+      "video_duration_bounds_positive_caught": 62,
+      "video_duration_bounds_positive_total": 956,
+      "video_duration_bounds_positive_recall": 0.06485355648535565,
+      "video_duration_bounds_positive_recall_ci": [
+        0.05091850096307686,
+        0.0822716812757338
       ],
-      "negative_caught": 0,
-      "negative_total": 821,
-      "negative_recall": 0.0,
-      "negative_recall_ci": [
+      "video_duration_bounds_negative_caught": 0,
+      "video_duration_bounds_negative_total": 964,
+      "video_duration_bounds_negative_recall": 0.0,
+      "video_duration_bounds_negative_recall_ci": [
         0.0,
-        0.004657208703095985
+        0.003969099262781021
+      ],
+      "negative_time_positive_caught": 0,
+      "negative_time_positive_total": 956,
+      "negative_time_positive_recall": 0.0,
+      "negative_time_positive_recall_ci": [
+        0.0,
+        0.004002180553248783
+      ],
+      "negative_time_negative_caught": 143,
+      "negative_time_negative_total": 964,
+      "negative_time_negative_recall": 0.1483402489626556,
+      "negative_time_negative_recall_ci": [
+        0.12729975610907626,
+        0.17217228673341908
+      ],
+      "either_positive_caught": 62,
+      "either_positive_total": 956,
+      "either_positive_recall": 0.06485355648535565,
+      "either_positive_recall_ci": [
+        0.05091850096307686,
+        0.0822716812757338
+      ],
+      "either_negative_caught": 143,
+      "either_negative_total": 964,
+      "either_negative_recall": 0.1483402489626556,
+      "either_negative_recall_ci": [
+        0.12729975610907626,
+        0.17217228673341908
       ]
     },
     {
       "offset_seconds": 2.0,
-      "positive_caught": 131,
-      "positive_total": 1150,
-      "positive_recall": 0.11391304347826087,
-      "positive_recall_ci": [
-        0.09682184344191526,
-        0.13357502502596116
+      "video_duration_bounds_positive_caught": 96,
+      "video_duration_bounds_positive_total": 956,
+      "video_duration_bounds_positive_recall": 0.100418410041841,
+      "video_duration_bounds_positive_recall_ci": [
+        0.08293639641905773,
+        0.1210988190021578
       ],
-      "negative_caught": 0,
-      "negative_total": 770,
-      "negative_recall": 0.0,
-      "negative_recall_ci": [
+      "video_duration_bounds_negative_caught": 0,
+      "video_duration_bounds_negative_total": 964,
+      "video_duration_bounds_negative_recall": 0.0,
+      "video_duration_bounds_negative_recall_ci": [
         0.0,
-        0.004964141914221508
+        0.003969099262781021
+      ],
+      "negative_time_positive_caught": 0,
+      "negative_time_positive_total": 956,
+      "negative_time_positive_recall": 0.0,
+      "negative_time_positive_recall_ci": [
+        0.0,
+        0.004002180553248783
+      ],
+      "negative_time_negative_caught": 194,
+      "negative_time_negative_total": 964,
+      "negative_time_negative_recall": 0.2012448132780083,
+      "negative_time_negative_recall_ci": [
+        0.17714384091689203,
+        0.22771736362186504
+      ],
+      "either_positive_caught": 96,
+      "either_positive_total": 956,
+      "either_positive_recall": 0.100418410041841,
+      "either_positive_recall_ci": [
+        0.08293639641905773,
+        0.1210988190021578
+      ],
+      "either_negative_caught": 194,
+      "either_negative_total": 964,
+      "either_negative_recall": 0.2012448132780083,
+      "either_negative_recall_ci": [
+        0.17714384091689203,
+        0.22771736362186504
       ]
     },
     {
       "offset_seconds": 5.0,
-      "positive_caught": 430,
-      "positive_total": 1354,
-      "positive_recall": 0.3175775480059084,
-      "positive_recall_ci": [
-        0.29332686526602053,
-        0.34286041065568656
+      "video_duration_bounds_positive_caught": 278,
+      "video_duration_bounds_positive_total": 956,
+      "video_duration_bounds_positive_recall": 0.2907949790794979,
+      "video_duration_bounds_positive_recall_ci": [
+        0.26289058227285006,
+        0.32037392841888573
       ],
-      "negative_caught": 0,
-      "negative_total": 566,
-      "negative_recall": 0.0,
-      "negative_recall_ci": [
+      "video_duration_bounds_negative_caught": 0,
+      "video_duration_bounds_negative_total": 964,
+      "video_duration_bounds_negative_recall": 0.0,
+      "video_duration_bounds_negative_recall_ci": [
         0.0,
-        0.0067412764747657224
+        0.003969099262781021
+      ],
+      "negative_time_positive_caught": 0,
+      "negative_time_positive_total": 956,
+      "negative_time_positive_recall": 0.0,
+      "negative_time_positive_recall_ci": [
+        0.0,
+        0.004002180553248783
+      ],
+      "negative_time_negative_caught": 398,
+      "negative_time_negative_total": 964,
+      "negative_time_negative_recall": 0.41286307053941906,
+      "negative_time_negative_recall_ci": [
+        0.38218864716460893,
+        0.44422920415919503
+      ],
+      "either_positive_caught": 278,
+      "either_positive_total": 956,
+      "either_positive_recall": 0.2907949790794979,
+      "either_positive_recall_ci": [
+        0.26289058227285006,
+        0.32037392841888573
+      ],
+      "either_negative_caught": 398,
+      "either_negative_total": 964,
+      "either_negative_recall": 0.41286307053941906,
+      "either_negative_recall_ci": [
+        0.38218864716460893,
+        0.44422920415919503
       ]
     },
     {
       "offset_seconds": 15.0,
-      "positive_caught": 1223,
-      "positive_total": 1629,
-      "positive_recall": 0.7507673419275629,
-      "positive_recall_ci": [
-        0.7291878439909256,
-        0.7711669183079635
+      "video_duration_bounds_positive_caught": 699,
+      "video_duration_bounds_positive_total": 956,
+      "video_duration_bounds_positive_recall": 0.7311715481171548,
+      "video_duration_bounds_positive_recall_ci": [
+        0.7021835096742128,
+        0.7583092060114189
       ],
-      "negative_caught": 0,
-      "negative_total": 291,
-      "negative_recall": 0.0,
-      "negative_recall_ci": [
-        8.673617379884035e-19,
-        0.01302889639760697
+      "video_duration_bounds_negative_caught": 0,
+      "video_duration_bounds_negative_total": 964,
+      "video_duration_bounds_negative_recall": 0.0,
+      "video_duration_bounds_negative_recall_ci": [
+        0.0,
+        0.003969099262781021
+      ],
+      "negative_time_positive_caught": 0,
+      "negative_time_positive_total": 956,
+      "negative_time_positive_recall": 0.0,
+      "negative_time_positive_recall_ci": [
+        0.0,
+        0.004002180553248783
+      ],
+      "negative_time_negative_caught": 673,
+      "negative_time_negative_total": 964,
+      "negative_time_negative_recall": 0.6981327800829875,
+      "negative_time_negative_recall_ci": [
+        0.6684140379772897,
+        0.726278704845965
+      ],
+      "either_positive_caught": 699,
+      "either_positive_total": 956,
+      "either_positive_recall": 0.7311715481171548,
+      "either_positive_recall_ci": [
+        0.7021835096742128,
+        0.7583092060114189
+      ],
+      "either_negative_caught": 673,
+      "either_negative_total": 964,
+      "either_negative_recall": 0.6981327800829875,
+      "either_negative_recall_ci": [
+        0.6684140379772897,
+        0.726278704845965
       ]
     },
     {
       "offset_seconds": 60.0,
-      "positive_caught": 1728,
-      "positive_total": 1858,
-      "positive_recall": 0.930032292787944,
-      "positive_recall_ci": [
-        0.9175240089943806,
-        0.9407660416591193
+      "video_duration_bounds_positive_caught": 880,
+      "video_duration_bounds_positive_total": 956,
+      "video_duration_bounds_positive_recall": 0.9205020920502092,
+      "video_duration_bounds_positive_recall_ci": [
+        0.901623127432316,
+        0.9360152060772947
       ],
-      "negative_caught": 0,
-      "negative_total": 62,
-      "negative_recall": 0.0,
-      "negative_recall_ci": [
+      "video_duration_bounds_negative_caught": 0,
+      "video_duration_bounds_negative_total": 964,
+      "video_duration_bounds_negative_recall": 0.0,
+      "video_duration_bounds_negative_recall_ci": [
         0.0,
-        0.058344072101372484
+        0.003969099262781021
+      ],
+      "negative_time_positive_caught": 0,
+      "negative_time_positive_total": 956,
+      "negative_time_positive_recall": 0.0,
+      "negative_time_positive_recall_ci": [
+        0.0,
+        0.004002180553248783
+      ],
+      "negative_time_negative_caught": 902,
+      "negative_time_negative_total": 964,
+      "negative_time_negative_recall": 0.9356846473029046,
+      "negative_time_negative_recall_ci": [
+        0.9184039609971018,
+        0.9495067823838774
+      ],
+      "either_positive_caught": 880,
+      "either_positive_total": 956,
+      "either_positive_recall": 0.9205020920502092,
+      "either_positive_recall_ci": [
+        0.901623127432316,
+        0.9360152060772947
+      ],
+      "either_negative_caught": 902,
+      "either_negative_total": 964,
+      "either_negative_recall": 0.9356846473029046,
+      "either_negative_recall_ci": [
+        0.9184039609971018,
+        0.9495067823838774
       ]
     },
     {
       "offset_seconds": 300.0,
-      "positive_caught": 1919,
-      "positive_total": 1919,
-      "positive_recall": 1.0,
-      "positive_recall_ci": [
-        0.9980021967993916,
+      "video_duration_bounds_positive_caught": 956,
+      "video_duration_bounds_positive_total": 956,
+      "video_duration_bounds_positive_recall": 1.0,
+      "video_duration_bounds_positive_recall_ci": [
+        0.995997819446751,
         0.9999999999999999
       ],
-      "negative_caught": 0,
-      "negative_total": 1,
-      "negative_recall": 0.0,
-      "negative_recall_ci": [
+      "video_duration_bounds_negative_caught": 0,
+      "video_duration_bounds_negative_total": 964,
+      "video_duration_bounds_negative_recall": 0.0,
+      "video_duration_bounds_negative_recall_ci": [
         0.0,
-        0.7934506856227626
+        0.003969099262781021
+      ],
+      "negative_time_positive_caught": 0,
+      "negative_time_positive_total": 956,
+      "negative_time_positive_recall": 0.0,
+      "negative_time_positive_recall_ci": [
+        0.0,
+        0.004002180553248783
+      ],
+      "negative_time_negative_caught": 963,
+      "negative_time_negative_total": 964,
+      "negative_time_negative_recall": 0.9989626556016598,
+      "negative_time_negative_recall_ci": [
+        0.9941475868202664,
+        0.9998168597660454
+      ],
+      "either_positive_caught": 956,
+      "either_positive_total": 956,
+      "either_positive_recall": 1.0,
+      "either_positive_recall_ci": [
+        0.995997819446751,
+        0.9999999999999999
+      ],
+      "either_negative_caught": 963,
+      "either_negative_total": 964,
+      "either_negative_recall": 0.9989626556016598,
+      "either_negative_recall_ci": [
+        0.9941475868202664,
+        0.9998168597660454
       ]
     }
   ]

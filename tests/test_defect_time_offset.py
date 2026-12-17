@@ -138,3 +138,90 @@ def test_an_episode_scoped_defect_verifies_when_some_claimed_steps_cannot_move()
     report = verify(episodes, dirty, truth)
     assert report.is_clean_injection
     assert report.recovered == len(truth.planted)
+
+
+def test_by_default_a_negative_offset_is_allowed_to_go_below_zero():
+    # A clock that disagrees does not politely change sign to keep timestamps
+    # positive. Suppressing that made negative offsets undetectable by
+    # construction, which was an artefact of the generator rather than a
+    # property of the defect.
+    episodes = tuple(
+        Episode(
+            recording_id=f"8_{i}",
+            activity_id=8,
+            has_recorded_error=False,
+            steps=(Step(0, "a", 1.0, 11.0), Step(1, "b", 20.0, 30.0)),
+        )
+        for i in range(40)
+    )
+    _, truth = GlobalTimeOffset().plant(episodes, rate=1.0, seed=1, offsets=(5.0,))
+    signs = {d.params["offset_seconds"] for d in truth.planted}
+    assert -5.0 in signs, "no negative offset was produced at all"
+    assert 5.0 in signs
+
+
+def test_a_negative_offset_below_zero_shows_up_as_a_negative_timestamp():
+    episodes = tuple(
+        Episode(
+            recording_id=f"9_{i}",
+            activity_id=9,
+            has_recorded_error=False,
+            steps=(Step(0, "a", 1.0, 11.0),),
+        )
+        for i in range(40)
+    )
+    dirty, truth = GlobalTimeOffset().plant(episodes, rate=1.0, seed=2, offsets=(5.0,))
+    by_id = {e.recording_id: e for e in dirty}
+    negatives = [d for d in truth.planted if d.params["offset_seconds"] < 0]
+    assert negatives
+    for defect in negatives:
+        assert by_id[defect.recording_id].steps[0].start < 0.0
+
+
+def test_a_shifted_step_never_lands_exactly_on_the_skipped_sentinel():
+    # start == end == -1.0 means "did not happen". A shift that produced it
+    # would turn a real step into a skipped one and break the oracle.
+    episodes = tuple(
+        Episode(
+            recording_id=f"11_{i}",
+            activity_id=11,
+            has_recorded_error=False,
+            steps=(Step(0, "a", 1.0, 1.0 + 0.0),),
+        )
+        for i in range(20)
+    )
+    dirty, _ = GlobalTimeOffset().plant(episodes, rate=1.0, seed=3, offsets=(2.0,))
+    for episode in dirty:
+        for step in episode.steps:
+            assert not (step.start == -1.0 and step.end == -1.0)
+
+
+def test_clamping_can_be_asked_for_explicitly():
+    episodes = tuple(
+        Episode(
+            recording_id=f"12_{i}",
+            activity_id=12,
+            has_recorded_error=False,
+            steps=(Step(0, "a", 1.0, 11.0),),
+        )
+        for i in range(40)
+    )
+    _, truth = GlobalTimeOffset().plant(
+        episodes, rate=1.0, seed=4, offsets=(5.0,), clamp_to_zero=True
+    )
+    assert all(d.params["offset_seconds"] > 0 for d in truth.planted)
+    assert all(d.params["clamped"] for d in truth.planted)
+
+
+def test_the_truth_file_records_whether_clamping_was_used():
+    episodes = tuple(
+        Episode(
+            recording_id=f"13_{i}",
+            activity_id=13,
+            has_recorded_error=False,
+            steps=(Step(0, "a", 50.0, 60.0),),
+        )
+        for i in range(10)
+    )
+    _, truth = GlobalTimeOffset().plant(episodes, rate=1.0, seed=5, offsets=(5.0,))
+    assert all(d.params["clamped"] is False for d in truth.planted)

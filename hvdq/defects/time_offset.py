@@ -9,6 +9,18 @@ check that compares the annotation against the content it annotates can see it.
 Steps the participant skipped keep the -1.0 sentinel. Sliding that would turn
 "did not happen" into "happened at a nonsense time", which is a different
 defect and one a trivial range check would catch.
+
+Negative offsets are allowed to push timestamps below zero, because that is
+what a clock disagreement actually does. An earlier version flipped the sign
+rather than produce a negative time, which made negative offsets undetectable
+by construction -- an artefact of the generator reported as a property of the
+defect. Detectability is now governed symmetrically by the slack at each end:
+a positive offset shows up when it exceeds the trailing slack (median 7.97 s in
+this release) and a negative one when it exceeds the lead-in (median 7.11 s).
+
+clamp_to_zero restores the old behaviour for anyone who needs non-negative
+timestamps, and the truth file records which was used, so a result can never be
+read without knowing which regime produced it.
 """
 
 from __future__ import annotations
@@ -32,6 +44,7 @@ class GlobalTimeOffset(Defect):
         rate: float,
         seed: int,
         offsets: tuple[float, ...] = DEFAULT_OFFSETS,
+        clamp_to_zero: bool = False,
         **_: object,
     ) -> tuple[tuple[Episode, ...], Truth]:
         if any(offset <= 0.0 for offset in offsets):
@@ -60,19 +73,13 @@ class GlobalTimeOffset(Defect):
             offset = magnitude * sign
 
             earliest = min(episode.steps[i].start for i in live)
-            if earliest + offset < 0.0:
+            if clamp_to_zero and earliest + offset < 0.0:
                 offset = -offset
 
             steps = tuple(
                 step
                 if step.is_skipped
-                else Step(
-                    step_id=step.step_id,
-                    description=step.description,
-                    start=step.start + offset,
-                    end=step.end + offset,
-                    error_tags=step.error_tags,
-                )
+                else _moved(step, offset)
                 for step in episode.steps
             )
             output[index] = episode.with_steps(steps)
@@ -82,7 +89,7 @@ class GlobalTimeOffset(Defect):
                     recording_id=episode.recording_id,
                     defect_type=self.name,
                     locus={"scope": EPISODE_SCOPE},
-                    params={"offset_seconds": offset},
+                    params={"offset_seconds": offset, "clamped": clamp_to_zero},
                 )
             )
 
@@ -101,3 +108,22 @@ class GlobalTimeOffset(Defect):
         return tuple(
             index for index, step in enumerate(episode.steps) if not step.is_skipped
         )
+
+
+def _moved(step: Step, offset: float) -> Step:
+    """One step slid by ``offset``, never landing on the skipped sentinel.
+
+    A real step whose bounds both became -1.0 would read as skipped, which
+    would hide the defect from the oracle and from every grader.
+    """
+    start = step.start + offset
+    end = step.end + offset
+    if start == -1.0 and end == -1.0:
+        start = end = -1.0 - 1e-6
+    return Step(
+        step_id=step.step_id,
+        description=step.description,
+        start=start,
+        end=end,
+        error_tags=step.error_tags,
+    )

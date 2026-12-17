@@ -113,18 +113,25 @@ def rate_sweep(corpus: tuple[Episode, ...]) -> list[dict[str, object]]:
 
 
 def magnitude_sweep(corpus: tuple[Episode, ...]) -> list[dict[str, object]]:
-    """Recall of the duration-bounds grader against offset size and sign.
+    """Recall against offset size and sign, for the two bounds graders.
 
-    A negative offset moves every step earlier, so no step can run past the end
-    of the video. This grader is blind to half of this defect by construction,
-    and the breakdown makes that visible rather than hiding it in a pooled
-    recall of roughly half the catchable rate.
+    Detectability of a global offset is governed by the slack at each end. A
+    positive offset shows up once it exceeds an episode's trailing slack, which
+    video_duration_bounds sees. A negative one shows up once it exceeds the
+    lead-in and pushes a timestamp below zero, which negative_time sees. The
+    two are reported separately and as a union, because a QC pipeline runs both
+    and the interesting number is what neither catches.
     """
-    grader = get_grader("video_duration_bounds")
+    graders = {
+        "video_duration_bounds": get_grader("video_duration_bounds"),
+        "negative_time": get_grader("negative_time"),
+    }
     rows: list[dict[str, object]] = []
 
     for magnitude in MAGNITUDES:
-        caught = {"positive": 0, "negative": 0}
+        caught: dict[str, dict[str, int]] = {
+            name: {"positive": 0, "negative": 0} for name in (*graders, "either")
+        }
         total = {"positive": 0, "negative": 0}
 
         for seed in SEEDS:
@@ -134,21 +141,25 @@ def magnitude_sweep(corpus: tuple[Episode, ...]) -> list[dict[str, object]]:
             report = verify(corpus, dirty, truth)
             if not report.is_clean_injection:
                 raise RuntimeError(f"offset={magnitude} seed={seed}: injection not clean")
-            flagged = grader.flag(dirty)
+            flags = {name: grader.flag(dirty) for name, grader in graders.items()}
+            union = set().union(*flags.values())
             for defect in truth.planted:
                 sign = "positive" if defect.params["offset_seconds"] > 0 else "negative"
                 total[sign] += 1
-                if defect.recording_id in flagged:
-                    caught[sign] += 1
+                for name, flagged in flags.items():
+                    if defect.recording_id in flagged:
+                        caught[name][sign] += 1
+                if defect.recording_id in union:
+                    caught["either"][sign] += 1
 
         row: dict[str, object] = {"offset_seconds": magnitude}
-        for sign in ("positive", "negative"):
-            row[f"{sign}_caught"] = caught[sign]
-            row[f"{sign}_total"] = total[sign]
-            row[f"{sign}_recall"] = (
-                caught[sign] / total[sign] if total[sign] else None
-            )
-            row[f"{sign}_recall_ci"] = list(wilson(caught[sign], total[sign]))
+        for name in (*graders, "either"):
+            for sign in ("positive", "negative"):
+                hits, n = caught[name][sign], total[sign]
+                row[f"{name}_{sign}_caught"] = hits
+                row[f"{name}_{sign}_total"] = n
+                row[f"{name}_{sign}_recall"] = hits / n if n else None
+                row[f"{name}_{sign}_recall_ci"] = list(wilson(hits, n))
         rows.append(row)
     return rows
 
@@ -189,18 +200,33 @@ def main() -> None:
             f"{('YES' if row['beats_its_own_baseline'] else 'no'):>6}"
         )
 
-    print("\nglobal_time_offset against video_duration_bounds, by offset size")
-    head2 = f"{'offset s':>10}{'+ recall':>12}{'+ 95% CI':>18}{'- recall':>12}"
+    print("\nglobal_time_offset: recall by offset size and sign")
+    print("  duration = video_duration_bounds, negative = negative_time")
+    head2 = (
+        f"{'offset s':>9}{'dur +':>8}{'dur -':>8}{'neg +':>8}{'neg -':>8}"
+        f"{'either +':>10}{'either -':>10}{'missed':>9}"
+    )
     print(head2)
     print("-" * len(head2))
     for row in report["magnitude_sweep"]:
-        pos, neg = row["positive_recall"], row["negative_recall"]
-        ci = row["positive_recall_ci"]
+        def r(name: str, sign: str) -> str:
+            value = row[f"{name}_{sign}_recall"]
+            return f"{value:.3f}" if value is not None else "  -  "
+
+        pos = row["either_positive_recall"] or 0.0
+        neg = row["either_negative_recall"] or 0.0
+        npos = row["either_positive_total"]
+        nneg = row["either_negative_total"]
+        missed = 1.0 - (pos * npos + neg * nneg) / (npos + nneg)
         print(
-            f"{row['offset_seconds']:>10.1f}"
-            f"{(f'{pos:.3f}' if pos is not None else '  -  '):>12}"
-            f"{f'[{ci[0]:.3f}, {ci[1]:.3f}]':>18}"
-            f"{(f'{neg:.3f}' if neg is not None else '  -  '):>12}"
+            f"{row['offset_seconds']:>9.1f}"
+            f"{r('video_duration_bounds', 'positive'):>8}"
+            f"{r('video_duration_bounds', 'negative'):>8}"
+            f"{r('negative_time', 'positive'):>8}"
+            f"{r('negative_time', 'negative'):>8}"
+            f"{r('either', 'positive'):>10}"
+            f"{r('either', 'negative'):>10}"
+            f"{missed:>9.3f}"
         )
 
     print(f"\nwritten: {out}")
