@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from hvdq.graders import GRADERS, get_grader
+from hvdq.graders.leakage import SkippedStepGrader
 from hvdq.graders.timing import (
     ChronologyGrader,
     NegativeTimeGrader,
@@ -142,3 +143,35 @@ def test_the_measured_false_positive_rate_on_the_pristine_release():
     assert len(VideoDurationBoundsGrader().flag(corpus)) == 0
     assert len(VideoDurationBoundsGrader(tolerance=0.0).flag(corpus)) == 9
     assert len(NegativeTimeGrader().flag(corpus)) == 0
+
+
+def test_the_sentinel_grader_fires_on_a_skipped_step():
+    with_skip = (
+        Step(0, "a", 0.0, 10.0),
+        Step(1, "skipped", -1.0, -1.0),
+    )
+    assert SkippedStepGrader().flag((episode(with_skip),)) == {"1_1"}
+    assert SkippedStepGrader().flag((episode(ORDERLY),)) == set()
+
+
+def test_the_sentinel_grader_is_not_in_the_scored_registry():
+    # It reads the label out of the input rather than inferring anything. Were
+    # it registered, every sweep would report a near-perfect grader.
+    assert "skipped_step" not in GRADERS
+
+
+@needs_release
+def test_the_sentinel_grader_all_but_reproduces_the_missing_step_label():
+    # The point of this grader: the annotation encodes this error directly, so
+    # a check reading the sentinel scores near-perfectly without inferring
+    # anything. 141 recordings carry a sentinel, 140 carry the tag, 136 both.
+    corpus = load_corpus(ROOT)
+    flagged = SkippedStepGrader().flag(corpus)
+    tagged = {
+        e.recording_id
+        for e in corpus
+        if any("Missing Step" in s.error_tags for s in e.steps)
+    }
+    assert len(flagged) == 141
+    assert len(tagged) == 140
+    assert len(flagged & tagged) == 136

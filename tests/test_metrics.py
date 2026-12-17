@@ -7,7 +7,7 @@ real upper bound. Every reported defect rate depends on that difference.
 
 import pytest
 
-from hvdq.metrics import precision_recall, wilson
+from hvdq.metrics import fisher_exact, precision_recall, wilson
 
 
 def test_wilson_gives_a_real_upper_bound_for_zero_successes():
@@ -51,3 +51,37 @@ def test_precision_and_recall_on_a_worked_example():
     assert scores.precision == pytest.approx(0.8)
     assert scores.recall == pytest.approx(8 / 12)
     assert scores.f1 == pytest.approx(2 * 0.8 * (8 / 12) / (0.8 + 8 / 12))
+
+
+def test_fisher_reproduces_the_lady_tasting_tea():
+    # Fisher's own example: 3 of 4 correct against 1 of 4. The canonical
+    # two-sided p is 0.4857.
+    assert fisher_exact(3, 4, 1, 4) == pytest.approx(0.4857, abs=5e-4)
+
+
+def test_fisher_finds_a_complete_separation_significant():
+    assert fisher_exact(0, 33, 10, 33) < 0.01
+
+
+def test_fisher_gives_one_for_identical_groups():
+    assert fisher_exact(5, 10, 5, 10) == pytest.approx(1.0)
+
+
+def test_fisher_gives_one_when_a_group_is_empty():
+    # Nothing to compare. Returning a small p here would invent a finding.
+    assert fisher_exact(0, 0, 3, 10) == pytest.approx(1.0)
+
+
+def test_fisher_is_symmetric_in_its_two_groups():
+    assert fisher_exact(2, 10, 7, 12) == pytest.approx(fisher_exact(7, 12, 2, 10))
+
+
+def test_fisher_never_exceeds_one():
+    for a in range(5):
+        for c in range(5):
+            assert fisher_exact(a, 4, c, 4) <= 1.0 + 1e-12
+
+
+def test_fisher_rejects_more_successes_than_trials():
+    with pytest.raises(ValueError):
+        fisher_exact(5, 4, 1, 4)

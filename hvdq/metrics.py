@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from math import comb
 
 # Two-sided 95% normal quantile.
 Z95 = 1.959963984540054
@@ -82,3 +83,51 @@ def precision_recall(
         false_positives=false_positives,
         false_negatives=false_negatives,
     )
+
+
+def fisher_exact(
+    successes_a: int, trials_a: int, successes_b: int, trials_b: int
+) -> float:
+    """Two-sided Fisher exact p for two proportions.
+
+    Exact rather than chi-squared because the interesting cells here are small:
+    a grader that fires on 2 of 19 affected episodes cannot be tested with an
+    approximation that assumes large counts.
+
+    Two-sided by summing every table at least as improbable as the observed one
+    under the hypergeometric null, which is the conventional definition and the
+    one that matches Fisher's own tea-tasting figure.
+    """
+    for successes, trials, label in (
+        (successes_a, trials_a, "a"),
+        (successes_b, trials_b, "b"),
+    ):
+        if successes < 0 or trials < 0:
+            raise ValueError(f"negative counts in group {label}")
+        if successes > trials:
+            raise ValueError(
+                f"group {label}: {successes} successes in only {trials} trials"
+            )
+
+    total = trials_a + trials_b
+    successes = successes_a + successes_b
+    if trials_a == 0 or trials_b == 0 or successes == 0 or successes == total:
+        # One group empty, or no variation to explain. Nothing to test.
+        return 1.0
+
+    def probability(x: int) -> float:
+        return (
+            comb(trials_a, x)
+            * comb(trials_b, successes - x)
+            / comb(total, successes)
+        )
+
+    observed = probability(successes_a)
+    low = max(0, successes - trials_b)
+    high = min(successes, trials_a)
+    tail = sum(
+        probability(x)
+        for x in range(low, high + 1)
+        if probability(x) <= observed * (1.0 + 1e-9)
+    )
+    return min(1.0, tail)
