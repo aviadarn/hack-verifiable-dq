@@ -293,6 +293,46 @@ quality suite is not a set of checks each contributing a little signal. It is a
 set of narrow instruments, and the coverage of the suite is the union of the
 questions they answer, never a blended score.
 
+## Finding 7: a language model wins on one defect and loses on price
+
+Claude Sonnet 5.5 at effort `low`, shown exactly what the deterministic checks
+read — the step list and the length of the video, and nothing else. 1,894
+distinct prompts, all parsed, **$2.63** including the pilot.
+
+| Defect | Model recall | 95% CI | Its baseline | Informative | Best cheap check |
+|---|---|---|---|---|---|
+| annotator_drift | **0.677** | [0.629, 0.722] | 0.367 | yes | video_duration_bounds 0.536 |
+| near_duplicate | 0.646 | [0.597, 0.692] | 0.367 | yes | **duplicate_annotation 1.000** |
+| global_time_offset | 0.406 | [0.358, 0.456] | 0.367 | no | negative_time 0.096 |
+| step_boundary_shift | 0.310 | [0.266, 0.358] | 0.367 | no | none informative |
+
+It flags **36.2%** of the pristine corpus — 139 of 384 untouched recordings.
+
+On drift it genuinely beats every deterministic check, 0.677 against 0.536. Then
+the comparison that settles it: that 14-point gain costs 139 sound recordings
+sent to human review, to catch 27 more defective ones, where the cheap check
+reports nothing on clean data. And the model returns a verdict rather than a
+score, so there is no operating curve to tune — 0.362 is not a setting, it is
+the grader.
+
+Two predictions written before the run held exactly. A uniform offset and a
+single-step shift leave every internal relationship intact, so with no external
+reference in the prompt there is nothing to notice. `step_boundary_shift` came
+in at 0.310, *below* its own baseline — Finding 1's negative-information
+pathology, now inside the model. **Given the same inputs as a two-line check, it
+inherits the same blind spots.**
+
+One prediction was wrong, and the mechanism is the finding. `near_duplicate` was
+predicted at zero, since the model sees one episode at a time. It scored 0.646,
+but it is not detecting duplication: it is finding the same side channel
+`video_duration_bounds` does, because borrowed timings sit wrongly inside the
+borrower's clip. The specific check still wins outright at 1.000 and zero false
+positives, being the only grader that compares episodes against each other.
+
+**Spend on the information the grader sees, not on the grader.** The model's
+advantage appears only where what it needs is already in the prompt, and where
+it is, a cheap check usually has it too.
+
 ## Corrections made during the work
 
 Listed because the method's whole claim is that measurement overturns plausible
@@ -306,6 +346,7 @@ expectations, including the author's.
 | 35 GB of disk is free, so the full corpus will not fit | 41.77 GB. It fits with 11 GB to spare. |
 | No step ends after its video does | 9 of 384 overrun by up to 0.0048 s, because the duration column is rounded to two decimals. That slack sets the grader's tolerance floor. |
 | Boundary alignment should peak at zero shift | The aggregate peaks at +2 s, which ruled out the design that assumed zero. |
+| Near-duplicate is invisible to a model shown one episode at a time | It scored 0.646, via a side channel: borrowed timings sit wrongly inside the borrower's clip. |
 | Any defect can be planted at any rate | Not duplication: every overwritten episode needs a donor that is not itself overwritten, so the rate caps at one half. The Phase 1 gate caught the generator planting fewer than requested in silence. |
 
 Each correction is pinned by a test, so a later change that quietly restores the

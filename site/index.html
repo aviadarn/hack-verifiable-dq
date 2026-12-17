@@ -302,7 +302,7 @@
       <span><b>Steps</b> 5,700 annotated</span>
       <span><b>Groups</b> 8 participants, 10 sites, 24 tasks</span>
       <span><b>Matrix</b> 5 checks &times; 4 defects, 6 cells carry signal</span>
-      <span><b>Compute</b> one laptop, $0</span>
+      <span><b>Compute</b> one laptop, $2.63 of model calls</span>
     </div>
   </header>
 
@@ -863,6 +863,85 @@
     </div>
   </section>
 
+  <section>
+    <div class="finding-head col">
+      <span class="num">07</span>
+      <h2>A language model wins on one defect and loses on price</h2>
+    </div>
+    <div class="col">
+      <p>
+        Claude Sonnet 5.5 shown exactly what the deterministic checks read
+        &mdash; the step list and the length of the video, no recording id, no
+        participant, no recipe. 1,894 prompts, all parsed, <strong>$2.63</strong>.
+      </p>
+      <p>
+        Against annotator drift it genuinely beats every cheap check. Then the
+        comparison that decides it.
+      </p>
+    </div>
+
+    <div class="figure-row">
+      <div class="fig">
+        <span class="v">0.677</span>
+        <span class="k">model recall on drift, against 0.536 for the best cheap check</span>
+      </div>
+      <div class="fig bad">
+        <span class="v">0.362</span>
+        <span class="k">of pristine recordings it calls defective &mdash; the cheap check calls none</span>
+      </div>
+      <div class="fig bad">
+        <span class="v">139</span>
+        <span class="k">sound clips sent to review, to catch 27 more defective ones</span>
+      </div>
+    </div>
+
+    <div class="tablewrap col">
+      <table>
+        <caption>Informative means the recall interval cleared the model&rsquo;s own matched baseline of 0.367.</caption>
+        <thead>
+          <tr><th scope="col">Defect</th><th scope="col">Model recall</th><th scope="col">Informative</th><th scope="col">Best cheap check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>annotator drift</td><td class="eq">0.677</td><td>yes</td><td>duration 0.536</td></tr>
+          <tr><td>near duplicate</td><td>0.646</td><td>yes</td><td class="eq">duplicate 1.000</td></tr>
+          <tr><td>global time offset</td><td class="hl">0.406</td><td>no</td><td>negative time 0.096</td></tr>
+          <tr><td>step boundary shift</td><td class="hl">0.310</td><td>no</td><td>none informative</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <p>
+        Two predictions written down before the run held exactly. The offset and
+        the single-step shift leave every internal relationship intact, so with
+        no external reference in the prompt there is nothing to notice.
+        <code>step_boundary_shift</code> came in at 0.310, <em>below</em> its own
+        0.367 baseline &mdash; the same negative-information pathology as Finding
+        01, now inside the model. <strong>Given the same inputs as a two-line
+        check, it inherits the same blind spots.</strong>
+      </p>
+      <p>
+        One prediction was wrong, and the mechanism is the point. Near-duplicate
+        was predicted at zero, since the model sees one episode at a time and
+        cannot compare recordings. It scored 0.646 &mdash; but it is not
+        detecting duplication. It is finding the same side channel the duration
+        check finds, because borrowed timings sit wrongly inside the
+        borrower&rsquo;s clip. The specific check still wins outright at 1.000
+        and no false positives.
+      </p>
+      <div class="note">
+        <p class="kicker">What it buys</p>
+        <p style="margin:0">
+          The model&rsquo;s advantage appears only where the information it needs
+          is already in the prompt, and where it is, a cheap check usually has it
+          too. It also returns a verdict rather than a score, so there is no
+          operating curve: 0.362 is not a setting, it is the grader. Spend on the
+          information the grader sees, not on the grader.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="col">
     <h2>Corrections made during the work</h2>
     <p>
@@ -882,6 +961,7 @@
           <tr><td style="white-space:normal">192 videos are downloaded</td><td style="white-space:normal;text-align:left">96. The others are zero-byte completion markers</td></tr>
           <tr><td style="white-space:normal">35 GB free, so the corpus will not fit</td><td style="white-space:normal;text-align:left">41.77 GB. It fits with 11 GB spare</td></tr>
           <tr><td style="white-space:normal">No step ends after its video does</td><td style="white-space:normal;text-align:left">9 of 384 overrun by up to 0.0048 s, from a rounded duration column. That slack sets a grader&rsquo;s tolerance floor</td></tr>
+          <tr><td style="white-space:normal">Near-duplicate is invisible to a model that sees one episode at a time</td><td style="white-space:normal;text-align:left">It scored 0.646 &mdash; via a side channel, because borrowed timings sit wrongly inside the borrower&rsquo;s clip</td></tr>
           <tr><td style="white-space:normal">Boundary alignment should peak at zero shift</td><td style="white-space:normal;text-align:left">The aggregate peaks at +2 s, which ruled out the design assuming zero</td></tr>
         </tbody>
       </table>
