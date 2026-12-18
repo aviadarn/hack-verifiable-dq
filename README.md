@@ -11,8 +11,9 @@ training data: you cannot claim a quality grader is hard to fool until you have
 tried to fool it, so this plants defects of known type, rate and location, then
 measures what each grader and each audit plan actually catches.
 
-Status: Phases 0 through 3 complete. Nothing is published, and the repository
-has no remote.
+Status: Phases 0 through 7 complete. Seven findings, five of them negative,
+each found by a different instrument. No dataset file, participant video or
+model checkpoint is in this repository.
 
 ## Why these four things and not the obvious one
 
@@ -41,10 +42,14 @@ On real egocentric human video, not a simulator.
 | `hvdq.sampling` | ICC, cluster bootstrap, design effect, cluster-widened Wilson, audit plans |
 | `hvdq.subgroups` | Grouping by operator, site or task |
 | `hvdq.sources.captaincook4d` | Loads the corpus without repairing it |
+| `hvdq.label_scoring` | Scores a grader against the corpus's own real-error labels |
+| `hvdq.disaggregate` | Worst-group rates with a Bonferroni correction per group |
+| `hvdq.graders.llm` | A language-model grader, scored on the same footing as the cheap ones |
 
-Two defects so far: `step_boundary_shift` (one step's bounds move, duration
-preserved) and `global_time_offset` (the whole annotation track slides, so
-order, durations and gaps all survive).
+Four defects: `step_boundary_shift` (one step's bounds move, duration
+preserved), `global_time_offset` (the whole annotation track slides, so order,
+durations and gaps all survive), `near_duplicate` (a victim takes a donor's
+timing) and `annotator_drift` (error grows with position in the episode).
 
 ## The oracle, and why it comes first
 
@@ -190,6 +195,64 @@ channel and, eventually, a real vendor corpus are still needed.
 What stands regardless: where clustering is real, ignoring it under-samples an
 audit badly. Bounding the Timing Error rate to within five points needs 901
 clips under task clustering against 334 if the draws were independent.
+
+### Phase 5: a score that passes on average and fails for one recipe
+
+Written up in [docs/phase5-findings.md](docs/phase5-findings.md).
+
+`step_overlap` flags 61.2% of the corpus. Disaggregated by task, that single
+number hides a **0.150 to 1.000 range**: two recipes are flagged in full (17/17
+and 16/16), Cucumber Raita 3 of 20. p < 0.0001 against a Bonferroni threshold of
+0.0021.
+
+An aggregate data-quality score is an average over groups that do not behave
+alike, and the delivery that passes it can still be unusable for one site, one
+operator or one recipe. Nothing about the aggregate reveals this; only the
+disaggregation does.
+
+### Phase 6: a language model on the same information, and what it costs
+
+Written up in [docs/phase6-findings.md](docs/phase6-findings.md), verdicts in
+[`results/phase6_llm_scores.json`](results/phase6_llm_scores.json).
+
+The LLM grader sees exactly what the cheap checks see -- the video length and the
+step list, with recording id, person, environment and activity withheld -- so the
+comparison is like for like. 1,894 deduplicated prompts, $2.63.
+
+It wins on exactly one defect and loses on price. On `annotator_drift` it reaches
+0.677 recall against a 0.536 matched baseline, the one place it beats a cheap
+check -- but at a 36.2% false-positive rate on pristine data, where
+`video_duration_bounds` reports nothing. On `step_boundary_shift` it scores
+**below** its own matched baseline. Its apparent 0.646 on `near_duplicate` comes
+from the duration side channel, not from noticing duplication.
+
+### Phase 7: the exchange rate is not measurable on this corpus
+
+Written up in [docs/phase7-findings.md](docs/phase7-findings.md), numbers in
+[`results/phase7_act_rollout.json`](results/phase7_act_rollout.json).
+
+The question Phase 7 asks -- what does a defect at a known rate cost a trained
+policy? -- needs a clean baseline a defect can measurably lower. This measured
+the baseline and found none.
+
+An ACT policy trained from scratch on a simulated manipulation corpus scores
+**8/450 = 1.8%** on held-out layouts, 95% CI [0.9%, 3.5%], against a scripted
+expert at 92-100% per step on the same simulator and success monitors. It is not
+significantly better than the SmolVLA baseline (Fisher p = 0.22) and matches an
+independently trained ACT on separate hardware (p = 0.81), so neither the policy
+class nor the training budget is the cause.
+
+A defect that halved policy competence would move 8/450 to about 4/450, which
+this eval cannot separate from noise (p = 0.38). **Injecting defects against a
+1.8% baseline would produce a null caused by the floor, not by the defect** --
+the same matched-baseline confound Phase 2 exists to catch. The phase is blocked
+on the corpus, not on effort or compute.
+
+One method note worth carrying: the checkpoint was selected by held-out reach
+rather than step count, and held-out reach peaked at 80k while the trained split
+kept improving. It still scored 1.8%. **Reach correlation is not a cheap proxy
+for task success**, and a policy that looks trained by that measure can be on
+the floor.
 
 ## Data
 
