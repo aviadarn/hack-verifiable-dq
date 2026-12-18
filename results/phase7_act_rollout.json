@@ -1,0 +1,52 @@
+{
+ "policy": "act_mac1 checkpoint 080000 (selected by held-out reach, not by step count)",
+ "trained_on": "Mac 1, 100k steps, batch 8, seed 1000, 1440 of 1800 episodes (360 held out)",
+ "harness": "so101-cook scripts/eval_policy.run_policy_episode, unmodified; step id fed as observation.environment_state one-hot (ACT has no text input)",
+ "device": "mps",
+ "lanes_seconds": {
+  "recipe": 2246,
+  "steps_a": 5689,
+  "steps_b": 7052
+ },
+ "wall_seconds": 7052,
+ "tests": {
+  "place_cucumber": {
+   "successes": 2,
+   "episodes": 50
+  },
+  "place_tomato": {
+   "successes": 1,
+   "episodes": 50
+  },
+  "place_onion": {
+   "successes": 0,
+   "episodes": 50
+  },
+  "pour_parsley": {
+   "successes": 0,
+   "episodes": 50
+  },
+  "pour_olive_oil": {
+   "successes": 2,
+   "episodes": 50
+  },
+  "pour_lemon_juice": {
+   "successes": 0,
+   "episodes": 50
+  },
+  "add_salt": {
+   "successes": 1,
+   "episodes": 50
+  },
+  "stir": {
+   "successes": 2,
+   "episodes": 50
+  },
+  "recipe": {
+   "successes": 0,
+   "episodes": 50
+  }
+ },
+ "total_successes": 8,
+ "total_episodes": 450
+}
