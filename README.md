@@ -1,33 +1,119 @@
 # Hack-verifiable data quality
 
-Planted-defect benchmarks for egocentric manipulation data, and the statistics
-needed to audit a delivery honestly.
+**Can you tell whether the training data you just bought is any good?**
+This repository tries to answer that honestly, by breaking data on purpose and
+measuring what the automated checks actually catch.
+
+Status: Phases 0 through 7 complete. Seven findings, five of them negative, each
+found by a different instrument. No dataset file, participant video or model
+checkpoint is in this repository.
+
+---
+
+## The problem, in plain terms
+
+Teams training robots and video models buy recorded human activity: someone
+wearing a head camera makes a salad, and the delivery comes with *annotations* —
+a list of steps with a start and end time for each ("add cucumber, 14.2s to
+19.8s").
+
+Those annotations can be wrong in boring ways. Every timestamp slides two
+seconds late. One step's boundaries drift. Two recordings are accidentally the
+same clip. The video looks fine, so nobody notices, and the model trains on
+video that does not match its labels.
+
+So teams write automated **checks** that scan a delivery and flag suspicious
+recordings. The question nobody answers: *do those checks work?* You cannot
+find out from a real delivery, because you do not know which recordings are
+actually broken — that is the thing you were trying to learn.
+
+## The idea
+
+Break the data yourself, in ways you record exactly.
+
+You do not test a smoke detector by waiting for a fire. You light a candle under
+it, because you know there is smoke, you know how much, and you know precisely
+when. Same move here: take a clean corpus, plant defects of a known **type**, at
+a known **rate**, in known **locations**, write all of that to a truth file, then
+score each check against it. Now "this check catches 60% of time-offset defects"
+is a measurement, not an opinion.
 
 The method is borrowed from
 [Hack-Verifiable Environments](https://arxiv.org/abs/2605.20744), which plants
 detectable reward hacks *into* RL environments so gaming can be checked
 deterministically instead of eyeballed after the fact. The same move applies to
-training data: you cannot claim a quality grader is hard to fool until you have
-tried to fool it, so this plants defects of known type, rate and location, then
-measures what each grader and each audit plan actually catches.
+training data: you cannot claim a quality check is hard to fool until you have
+tried to fool it.
 
-Status: Phases 0 through 7 complete. Seven findings, five of them negative,
-each found by a different instrument. No dataset file, participant video or
-model checkpoint is in this repository.
+## The one trick that makes the numbers mean anything
 
-## Why these four things and not the obvious one
+A check that flags 61% of *everything* will look like it catches 61% of your
+planted defects. It caught nothing — it just flags a lot.
 
-"Inject defects into robot data and score graders" is taken — see
+So every score here is compared against its **matched baseline**: what that same
+check flagged on *those same recordings* before they were corrupted. If recall
+equals the matched baseline, the check learned nothing from the defect, however
+impressive the raw number. This single comparison is what turns five of the
+seven findings negative, and it is the thing most easily left out.
+
+## What the seven findings say
+
+| # | In plain terms | The number |
+|---|---|---|
+| 1 | The check almost everyone writes first — "do two steps overlap?" — has the **highest catch rate in the sweep and carries no information at all**. Sliding every timestamp by the same amount cannot create an overlap. | recall 0.60–0.74, equal to its matched baseline to three decimals at every rate |
+| 2 | The misalignment size that actually hurts a trained model is **the one nothing detects**. Big, obvious offsets are caught; the small ones that silently corrupt training are not. | 93% missed at 0.2s, 85% at 2s, 7% at 60s |
+| 3 | "Does my check also catch the real errors in this dataset?" is **not a valid test** unless the real errors are the same kind as the planted ones. Here they were not: planted = wrong timestamps, real = the person did the wrong thing. | 32 statistical tests, 0 significant (chance alone ≈ 1.6) |
+| 4 | One check scored near-perfectly by **reading the answer key out of its own input**. Left unscreened, a benchmark ranks the circular check first and the working one last. | 0.971 vs 0.020 on Missing Step |
+| 5 | A quality score that **passes on average can fail completely for one subgroup**. The 61% corpus-wide flag rate hides a per-recipe range of 15% to 100%. | two recipes flagged in full (17/17, 16/16); another 3/20; p < 0.0001 |
+| 6 | A language model given the same information as the cheap checks **beats them on one defect out of four and is worse on another**, while costing money the cheap checks do not. Its best-looking score came from a side channel, not from detecting the defect it was credited with. | $2.63; wins on drift 0.677 vs 0.536 baseline, but 36% false alarms on clean data, and scores *below* baseline on boundary shift |
+| 7 | The headline question — *what does a defect cost a trained robot policy?* — turned out **unmeasurable on this corpus**, because a policy trained on the clean version barely works at all. Reporting a defect's cost against that floor would be reporting noise. | clean baseline 8/450 = 1.8%, while the scripted expert scores 92–100% |
+
+Five of these are negative results. That is the point: each one is a check,
+a benchmark design, or a validity argument that looks reasonable and does not
+survive measurement.
+
+## Terms, briefly
+
+Enough to read the rest without a statistics background.
+
+| Term | Means |
+|---|---|
+| **corpus** | the set of recordings in a delivery |
+| **episode / recording** | one video plus its list of annotated steps |
+| **defect** | something wrong with the annotation (timestamps shifted, a step's bounds moved, a duplicated clip) |
+| **grader / check** | an automated test that reads a recording and flags it as suspicious or not |
+| **recall** | of the recordings that really were broken, the fraction the check flagged |
+| **precision** | of the recordings the check flagged, the fraction that really were broken |
+| **false-positive rate** | how often the check flags clean, untouched data — its cry-wolf rate |
+| **matched baseline** | what the check flagged on those same recordings *before* they were broken; the control recall must beat |
+| **confidence interval** | the range the true rate plausibly sits in, given how few samples there are |
+| **clustering (ICC)** | whether defects bunch up — all from one camera operator, one site, one recipe — rather than scattering at random. If they bunch, a random spot-check audit needs far more samples than the textbook formula says |
+| **oracle** | a step that verifies the corruption did exactly what the truth file claims, before any check is scored |
+| **policy** | a trained robot controller; Phase 7 asks what a data defect costs one |
+
+---
+
+## What is new here
+
+Everything below this line is the detail: what is in the repository, how to run
+it, and the full numbers behind each finding.
+
+Injecting defects into robot data and scoring checks against them is not a new
+idea — see
 [docs/prior-art.md](docs/prior-art.md), chiefly arXiv 2606.05588. What is not
 taken, and what this leads with:
 
-1. A **defect-rate sweep**. Existing injection studies fix one rate.
-2. **Per-defect precision and recall**, with intervals. Existing work reports
-   AUROC or a top-k rate at no stated operating point.
-3. **Audit sampling under clustered defects.** The published acceptance-sampling
-   work for annotation audits assumes independent draws.
-4. **Subgroup disaggregation of a data-quality score** — a bar that passes on
-   average and fails for one operator or one site.
+1. A **defect-rate sweep.** Existing studies corrupt one fixed fraction of the
+   data. Rate changes the answer, so this sweeps it.
+2. **Precision and recall per defect type, with confidence intervals.** Existing
+   work reports a single summary score (AUROC) that hides which operating point
+   you would actually ship at, and hides ceilings — such as a defect that is
+   never caught when it points one direction.
+3. **Audit sampling when defects cluster.** The textbook formula for "how many
+   clips must I spot-check?" assumes defects scatter at random. They do not, and
+   the correction is large: 901 clips instead of 334 for one outcome here.
+4. **Subgroup breakdown of a quality score** — a bar that passes on average and
+   fails completely for one operator, one site or one recipe.
 
 On real egocentric human video, not a simulator.
 
@@ -53,6 +139,13 @@ timing) and `annotator_drift` (error grows with position in the episode).
 
 ## The oracle, and why it comes first
 
+*Plainly: before scoring any check, prove the corruption actually happened the
+way the truth file says. If the truth file claims a defect that is not in the
+data, every check gets blamed for missing it. If the data changed in a way no
+planted defect accounts for, a check can fire on that free signal and be
+credited with catching something else. Both inflate or deflate every number
+downstream, so this runs first.*
+
 A grader score is only as good as the ground truth it is scored against. Before
 any grader runs, `hvdq.oracle` compares the clean corpus, the corrupted corpus
 and the truth file, and reports two failure classes separately:
@@ -77,9 +170,47 @@ uv venv --python 3.13 && uv pip install -e '.[dev]'
 Tests that need the CaptainCook4D release skip without it. Point them elsewhere
 with `HVDQ_CC4D_ROOT`.
 
-## Results so far
+## The findings in full
+
+Each section states the measurement and what it rules out. The one-line versions
+are in the table near the top.
+
+### Phase 2: the check most people write first carries no information
+
+*Plainly: the most natural check — "do any two steps overlap in time?" — has the
+best catch rate in the sweep and tells you nothing, because the defect it is
+being credited with catching cannot produce an overlap. The matched baseline is
+what exposes this.*
+
+Full table in [`results/phase2_graders.json`](results/phase2_graders.json),
+written up in [docs/phase2-findings.md](docs/phase2-findings.md).
+
+`step_overlap` has the **highest recall in the sweep**, 0.60 to 0.74, and
+carries **exactly zero information** on a global time offset: recall equals its
+matched baseline to three decimals at every rate, because sliding every step by
+one delta cannot create or remove an overlap. Its precision tracks the
+injection rate and nothing else -- 0.054 at a 5% rate, 0.494 at 50% -- the
+signature of a check firing at a fixed 61.2% whatever the data says.
+`chronology` behaves identically.
+
+`video_duration_bounds` has **precision 1.000 at every rate** and a 0.000
+false-positive rate on pristine data, with recall 0.063 to 0.096. The exact
+opposite profile, and invisible to anyone ranking graders by recall.
+
+Its recall against offset size is the headroom distribution: 0.042 at 0.2 s,
+0.318 at 5 s, 0.751 at 15 s, 1.000 at 300 s -- crossing one half between 5 and
+15 seconds, against a median headroom of 7.97 s. And **negative offsets are
+caught at a rate of exactly 0.000 at every magnitude**, since moving every step
+earlier can never push one past the end of the video. Pooled over both signs,
+recall caps near 0.5 however large the defect, a ceiling a pooled AUROC would
+hide entirely.
 
 ### Phase 2b: nothing cheap detects the desync band that matters
+
+*Plainly: comparing the annotation against the video itself, rather than against
+its own internal consistency, should be the stronger test. It is not — the
+misalignments small enough to hurt a model are smaller than the resolution of
+the signal available to check them.*
 
 Written up in [docs/phase2b-findings.md](docs/phase2b-findings.md).
 
@@ -96,7 +227,8 @@ does carry information it is dominated: at 15 s it has more recall than the
 bounds checks and pays a 31% false-positive rate for it, and at 60 s the bounds
 checks beat it outright while reporting nothing on clean data.
 
-Putting Phases 2 and 2b together, for an annotation-to-video time offset:
+Putting Phases 2 and 2b together — how much of a given time offset each family
+of check actually catches:
 
 | Offset | Annotation-only checks | 1-fps content check |
 |---|---|---|
@@ -138,32 +270,12 @@ against 0.020 — while inferring nothing, because the sentinel *is* the label.
 Scored without a leakage check, this corpus ranks the circular grader first and
 the working one last.
 
-### Phase 2: the check most people write first carries no information
-
-Full table in [`results/phase2_graders.json`](results/phase2_graders.json),
-written up in [docs/phase2-findings.md](docs/phase2-findings.md).
-
-`step_overlap` has the **highest recall in the sweep**, 0.60 to 0.74, and
-carries **exactly zero information** on a global time offset: recall equals its
-matched baseline to three decimals at every rate, because sliding every step by
-one delta cannot create or remove an overlap. Its precision tracks the
-injection rate and nothing else -- 0.054 at a 5% rate, 0.494 at 50% -- the
-signature of a check firing at a fixed 61.2% whatever the data says.
-`chronology` behaves identically.
-
-`video_duration_bounds` has **precision 1.000 at every rate** and a 0.000
-false-positive rate on pristine data, with recall 0.063 to 0.096. The exact
-opposite profile, and invisible to anyone ranking graders by recall.
-
-Its recall against offset size is the headroom distribution: 0.042 at 0.2 s,
-0.318 at 5 s, 0.751 at 15 s, 1.000 at 300 s -- crossing one half between 5 and
-15 seconds, against a median headroom of 7.97 s. And **negative offsets are
-caught at a rate of exactly 0.000 at every magnitude**, since moving every step
-earlier can never push one past the end of the video. Pooled over both signs,
-recall caps near 0.5 however large the defect, a ceiling a pooled AUROC would
-hide entirely.
-
 ### Phase 4 preview: how strongly real defects cluster
+
+*Plainly: if bad recordings bunch together — all from one operator, one site,
+one recipe — then a random spot-check audit sees far fewer independent pieces of
+evidence than it thinks, and needs to be much bigger. This measures whether they
+bunch, and the expected answer was wrong.*
 
 [`results/icc_captaincook4d.json`](results/icc_captaincook4d.json) — how
 strongly the corpus's real, human-made errors cluster, by operator, site and
