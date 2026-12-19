@@ -56,7 +56,7 @@ equals the matched baseline, the check learned nothing from the defect, however
 impressive the raw number. This single comparison is what turns five of the
 seven findings negative, and it is the thing most easily left out.
 
-## What the seven findings say
+## What the eight findings say
 
 | # | In plain terms | The number |
 |---|---|---|
@@ -67,10 +67,12 @@ seven findings negative, and it is the thing most easily left out.
 | 5 | A quality score that **passes on average can fail completely for one subgroup**. The 61% corpus-wide flag rate hides a per-recipe range of 15% to 100%. | two recipes flagged in full (17/17, 16/16); another 3/20; p < 0.0001 |
 | 6 | A language model given the same information as the cheap checks **beats them on one defect out of four and is worse on another**, while costing money the cheap checks do not. Its best-looking score came from a side channel, not from detecting the defect it was credited with. | $2.63; wins on drift 0.677 vs 0.536 baseline, but 36% false alarms on clean data, and scores *below* baseline on boundary shift |
 | 7 | The headline question — *what does a defect cost a trained robot policy?* — turned out **unmeasurable on this corpus**, because a policy trained on the clean version barely works at all. Reporting a defect's cost against that floor would be reporting noise. | clean baseline 8/450 = 1.8%, while the scripted expert scores 92–100% |
+| 8 | Moved to a corpus with room to fall, the headline question **has an answer**: a half-second timing error costs a linear, measurable amount of robot competence — and at a realistic 10% corruption rate that cost is still **smaller than the noise between two training runs**. So the defect nothing detects is not harmless; it is just cheap enough, at low rates, to hide inside the measurement. | −0.136 coverage per unit defect rate, 95% CI [−0.233, −0.038], p = 0.014 across 8 trained policies |
 
 Five of these are negative results. That is the point: each one is a check,
 a benchmark design, or a validity argument that looks reasonable and does not
-survive measurement.
+survive measurement. The eighth is the positive one the other seven were
+clearing the ground for.
 
 ## Terms, briefly
 
@@ -365,6 +367,44 @@ rather than step count, and held-out reach peaked at 80k while the trained split
 kept improving. It still scored 1.8%. **Reach correlation is not a cheap proxy
 for task success**, and a policy that looks trained by that measure can be on
 the floor.
+
+### Phase 8: the exchange rate, measured
+
+Written up in [docs/phase8-findings.md](docs/phase8-findings.md), numbers in
+[`results/phase8_analysis.json`](results/phase8_analysis.json) and the
+per-arm files beside it.
+
+![Phase 8 dose-response](assets/phase8-dose-response.png)
+
+Phase 7's question, asked again on PushT -- 206 episodes with a *graded* outcome
+(how much of the target area the block covers) instead of a binary success that
+floors out. Eight ACT policies, 20,000 steps each, 500 evaluation episodes each,
+19 hours on one laptop, $0.
+
+The defect is the same sub-second action/observation desync Phase 2b proved
+invisible to every cheap check: the action track slid 5 frames (0.5 s) against
+its own observations, planted in 10%, 25% or 50% of episodes, with observations
+left bit-identical and every corpus oracle-verified before training.
+
+**The cost is linear and measurable: −0.136 coverage per unit defect rate**, 95%
+CI [−0.233, −0.038], p = 0.014 -- computed across the 8 trained policies, which
+is the honest unit, not across the 4,000 individual rollouts.
+
+The caveat is the interesting part. At a 10% defect rate the measured effect is
+−0.011 and the two replicates straddle zero (+0.022 and −0.044), because *which*
+episodes got corrupted moves the result more than the corruption rate does. Two
+clean arms trained with different seeds landed 0.002 apart, so that spread is
+not training noise. **For this defect at this rate, neither the cheap checks nor
+the trained policy's own outcome can see it** -- the cost only becomes legible
+at 25-50%.
+
+Two measurement bugs were found and fixed before any of this was believed, both
+of which would have produced a confident wrong answer. The larger one: ACT's
+default `n_action_steps = 100` makes the policy drive a third of every episode
+open-loop, which alone was the difference between **0/200 and 20/200 successes
+on identical weights**. The first headroom gate failed because of it, and
+[docs/phase7-findings.md](docs/phase7-findings.md) now carries a correction
+notice, because that phase's evaluation used the same default.
 
 ## Data
 

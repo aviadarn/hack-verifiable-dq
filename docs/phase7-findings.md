@@ -4,6 +4,17 @@ Phase 7 asks what a data defect costs a trained policy: inject a defect at a kno
 retrain, and read the drop in task success. That requires a clean baseline with headroom.
 This phase measured the baseline and found there is none. No defect was injected.
 
+> **Correction pending re-measurement (2026-12-19).** Phase 8 found that ACT's default
+> `n_action_steps = 100` makes the policy execute 100 actions open-loop per forward pass, and
+> that on PushT this alone was the difference between 0/200 and 20/200 successes *on identical
+> weights* (see `phase8-findings.md`, "Two measurement bugs"). The 450-episode evaluation
+> below used that default. The 8/450 figure is therefore a lower bound on what this
+> checkpoint can do, and the conclusion that the corpus has no headroom may be an artifact of
+> the inference setting rather than a property of the corpus or the policy. The 80,000-step
+> checkpoint is still on disk; re-evaluating it at a shorter re-plan interval would settle
+> this, and has not been run. Nothing else in this document has been retracted: the
+> checkpoint-selection result and the two measurement notes stand on their own.
+
 ## What was measured
 
 An ACT policy trained from scratch on the so101-cook salad corpus (1,800 episodes,

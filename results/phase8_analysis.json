@@ -1,0 +1,2080 @@
+{
+ "arms": {
+  "clean_s1000": {
+   "arm": "clean_s1000",
+   "requested_rate": 0.0,
+   "shift_frames": 0,
+   "inject_seed": 0,
+   "train_seed": 1000,
+   "steps": 20000,
+   "n_action_steps": 20,
+   "eval_seed": 9000,
+   "n_episodes": 500,
+   "n_success": 48,
+   "pc_success": 9.6,
+   "pc_success_ci95": [
+    7.317350466541904,
+    12.49869624275152
+   ],
+   "avg_max_reward": 0.6411215696590953,
+   "max_reward_sem": 0.01450849536772348,
+   "median_max_reward": 0.7040635645389557,
+   "n_above_0.8": 228,
+   "truth": null
+  },
+  "r10_s1": {
+   "arm": "r10_s1",
+   "requested_rate": 0.1,
+   "shift_frames": 5,
+   "inject_seed": 1,
+   "train_seed": 1000,
+   "steps": 20000,
+   "n_action_steps": 20,
+   "eval_seed": 9000,
+   "n_episodes": 500,
+   "n_success": 51,
+   "pc_success": 10.2,
+   "pc_success_ci95": [
+    7.8434352103169545,
+    13.163462290422606
+   ],
+   "avg_max_reward": 0.6632379042308312,
+   "max_reward_sem": 0.01490882930765955,
+   "median_max_reward": 0.7775698602199554,
+   "n_above_0.8": 247,
+   "truth": {
+    "defect_type": "action_time_desync",
+    "shift_frames": 5,
+    "requested_rate": 0.1,
+    "seed": 1,
+    "corpus_episodes": 206,
+    "corpus_fingerprint": "bf5b9faca07ca449",
+    "affected_episodes": 21,
+    "achieved_rate": 0.101942,
+    "rows_changed": 2551,
+    "total_rows": 25650,
+    "planted": [
+     {
+      "episode_index": 5,
+      "frames": 157,
+      "rows_changed": 156
+     },
+     {
+      "episode_index": 6,
+      "frames": 69,
+      "rows_changed": 68
+     },
+     {
+      "episode_index": 17,
+      "frames": 102,
+      "rows_changed": 101
+     },
+     {
+      "episode_index": 27,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 48,
+      "frames": 138,
+      "rows_changed": 137
+     },
+     {
+      "episode_index": 51,
+      "frames": 73,
+      "rows_changed": 72
+     },
+     {
+      "episode_index": 54,
+      "frames": 205,
+      "rows_changed": 204
+     },
+     {
+      "episode_index": 60,
+      "frames": 60,
+      "rows_changed": 59
+     },
+     {
+      "episode_index": 82,
+      "frames": 94,
+      "rows_changed": 93
+     },
+     {
+      "episode_index": 83,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 88,
+      "frames": 81,
+      "rows_changed": 80
+     },
+     {
+      "episode_index": 95,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 111,
+      "frames": 98,
+      "rows_changed": 97
+     },
+     {
+      "episode_index": 130,
+      "frames": 152,
+      "rows_changed": 151
+     },
+     {
+      "episode_index": 141,
+      "frames": 186,
+      "rows_changed": 185
+     },
+     {
+      "episode_index": 158,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 164,
+      "frames": 126,
+      "rows_changed": 125
+     },
+     {
+      "episode_index": 170,
+      "frames": 130,
+      "rows_changed": 129
+     },
+     {
+      "episode_index": 178,
+      "frames": 148,
+      "rows_changed": 147
+     },
+     {
+      "episode_index": 179,
+      "frames": 155,
+      "rows_changed": 150
+     },
+     {
+      "episode_index": 183,
+      "frames": 139,
+      "rows_changed": 138
+     }
+    ]
+   }
+  },
+  "r25_s1": {
+   "arm": "r25_s1",
+   "requested_rate": 0.25,
+   "shift_frames": 5,
+   "inject_seed": 1,
+   "train_seed": 1000,
+   "steps": 20000,
+   "n_action_steps": 20,
+   "eval_seed": 9000,
+   "n_episodes": 500,
+   "n_success": 38,
+   "pc_success": 7.6,
+   "pc_success_ci95": [
+    5.586902703742783,
+    10.25964136739685
+   ],
+   "avg_max_reward": 0.589355071856624,
+   "max_reward_sem": 0.015253206378240318,
+   "median_max_reward": 0.6311106979846954,
+   "n_above_0.8": 187,
+   "truth": {
+    "defect_type": "action_time_desync",
+    "shift_frames": 5,
+    "requested_rate": 0.25,
+    "seed": 1,
+    "corpus_episodes": 206,
+    "corpus_fingerprint": "bf5b9faca07ca449",
+    "affected_episodes": 52,
+    "achieved_rate": 0.252427,
+    "rows_changed": 6304,
+    "total_rows": 25650,
+    "planted": [
+     {
+      "episode_index": 3,
+      "frames": 159,
+      "rows_changed": 158
+     },
+     {
+      "episode_index": 4,
+      "frames": 159,
+      "rows_changed": 158
+     },
+     {
+      "episode_index": 5,
+      "frames": 157,
+      "rows_changed": 156
+     },
+     {
+      "episode_index": 12,
+      "frames": 140,
+      "rows_changed": 139
+     },
+     {
+      "episode_index": 14,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 18,
+      "frames": 86,
+      "rows_changed": 85
+     },
+     {
+      "episode_index": 22,
+      "frames": 109,
+      "rows_changed": 108
+     },
+     {
+      "episode_index": 23,
+      "frames": 110,
+      "rows_changed": 109
+     },
+     {
+      "episode_index": 25,
+      "frames": 133,
+      "rows_changed": 132
+     },
+     {
+      "episode_index": 39,
+      "frames": 99,
+      "rows_changed": 98
+     },
+     {
+      "episode_index": 40,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 43,
+      "frames": 118,
+      "rows_changed": 117
+     },
+     {
+      "episode_index": 45,
+      "frames": 152,
+      "rows_changed": 151
+     },
+     {
+      "episode_index": 50,
+      "frames": 69,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 51,
+      "frames": 73,
+      "rows_changed": 72
+     },
+     {
+      "episode_index": 55,
+      "frames": 106,
+      "rows_changed": 105
+     },
+     {
+      "episode_index": 59,
+      "frames": 122,
+      "rows_changed": 121
+     },
+     {
+      "episode_index": 69,
+      "frames": 150,
+      "rows_changed": 149
+     },
+     {
+      "episode_index": 70,
+      "frames": 186,
+      "rows_changed": 185
+     },
+     {
+      "episode_index": 72,
+      "frames": 148,
+      "rows_changed": 147
+     },
+     {
+      "episode_index": 73,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 76,
+      "frames": 89,
+      "rows_changed": 88
+     },
+     {
+      "episode_index": 79,
+      "frames": 70,
+      "rows_changed": 69
+     },
+     {
+      "episode_index": 81,
+      "frames": 113,
+      "rows_changed": 112
+     },
+     {
+      "episode_index": 84,
+      "frames": 80,
+      "rows_changed": 79
+     },
+     {
+      "episode_index": 94,
+      "frames": 67,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 95,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 96,
+      "frames": 190,
+      "rows_changed": 189
+     },
+     {
+      "episode_index": 97,
+      "frames": 111,
+      "rows_changed": 110
+     },
+     {
+      "episode_index": 99,
+      "frames": 82,
+      "rows_changed": 81
+     },
+     {
+      "episode_index": 110,
+      "frames": 131,
+      "rows_changed": 130
+     },
+     {
+      "episode_index": 118,
+      "frames": 102,
+      "rows_changed": 101
+     },
+     {
+      "episode_index": 132,
+      "frames": 155,
+      "rows_changed": 154
+     },
+     {
+      "episode_index": 139,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 143,
+      "frames": 146,
+      "rows_changed": 145
+     },
+     {
+      "episode_index": 146,
+      "frames": 103,
+      "rows_changed": 102
+     },
+     {
+      "episode_index": 147,
+      "frames": 162,
+      "rows_changed": 161
+     },
+     {
+      "episode_index": 148,
+      "frames": 78,
+      "rows_changed": 77
+     },
+     {
+      "episode_index": 149,
+      "frames": 137,
+      "rows_changed": 136
+     },
+     {
+      "episode_index": 150,
+      "frames": 113,
+      "rows_changed": 112
+     },
+     {
+      "episode_index": 151,
+      "frames": 152,
+      "rows_changed": 151
+     },
+     {
+      "episode_index": 152,
+      "frames": 154,
+      "rows_changed": 153
+     },
+     {
+      "episode_index": 153,
+      "frames": 97,
+      "rows_changed": 96
+     },
+     {
+      "episode_index": 172,
+      "frames": 78,
+      "rows_changed": 77
+     },
+     {
+      "episode_index": 175,
+      "frames": 146,
+      "rows_changed": 145
+     },
+     {
+      "episode_index": 181,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 182,
+      "frames": 56,
+      "rows_changed": 55
+     },
+     {
+      "episode_index": 184,
+      "frames": 229,
+      "rows_changed": 228
+     },
+     {
+      "episode_index": 196,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 197,
+      "frames": 167,
+      "rows_changed": 166
+     },
+     {
+      "episode_index": 198,
+      "frames": 125,
+      "rows_changed": 124
+     },
+     {
+      "episode_index": 200,
+      "frames": 167,
+      "rows_changed": 166
+     }
+    ]
+   }
+  },
+  "r50_s1": {
+   "arm": "r50_s1",
+   "requested_rate": 0.5,
+   "shift_frames": 5,
+   "inject_seed": 1,
+   "train_seed": 1000,
+   "steps": 20000,
+   "n_action_steps": 20,
+   "eval_seed": 9000,
+   "n_episodes": 500,
+   "n_success": 34,
+   "pc_success": 6.800000000000001,
+   "pc_success_ci95": [
+    4.906650742490686,
+    9.352092273387427
+   ],
+   "avg_max_reward": 0.5883020276025928,
+   "max_reward_sem": 0.015597645117224376,
+   "median_max_reward": 0.6328870952129364,
+   "n_above_0.8": 195,
+   "truth": {
+    "defect_type": "action_time_desync",
+    "shift_frames": 5,
+    "requested_rate": 0.5,
+    "seed": 1,
+    "corpus_episodes": 206,
+    "corpus_fingerprint": "bf5b9faca07ca449",
+    "affected_episodes": 103,
+    "achieved_rate": 0.5,
+    "rows_changed": 12923,
+    "total_rows": 25650,
+    "planted": [
+     {
+      "episode_index": 2,
+      "frames": 141,
+      "rows_changed": 140
+     },
+     {
+      "episode_index": 3,
+      "frames": 159,
+      "rows_changed": 158
+     },
+     {
+      "episode_index": 7,
+      "frames": 169,
+      "rows_changed": 168
+     },
+     {
+      "episode_index": 9,
+      "frames": 134,
+      "rows_changed": 133
+     },
+     {
+      "episode_index": 10,
+      "frames": 188,
+      "rows_changed": 187
+     },
+     {
+      "episode_index": 11,
+      "frames": 149,
+      "rows_changed": 148
+     },
+     {
+      "episode_index": 14,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 15,
+      "frames": 153,
+      "rows_changed": 152
+     },
+     {
+      "episode_index": 16,
+      "frames": 126,
+      "rows_changed": 125
+     },
+     {
+      "episode_index": 17,
+      "frames": 102,
+      "rows_changed": 101
+     },
+     {
+      "episode_index": 18,
+      "frames": 86,
+      "rows_changed": 85
+     },
+     {
+      "episode_index": 19,
+      "frames": 75,
+      "rows_changed": 74
+     },
+     {
+      "episode_index": 25,
+      "frames": 133,
+      "rows_changed": 132
+     },
+     {
+      "episode_index": 27,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 28,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 29,
+      "frames": 115,
+      "rows_changed": 114
+     },
+     {
+      "episode_index": 30,
+      "frames": 84,
+      "rows_changed": 83
+     },
+     {
+      "episode_index": 31,
+      "frames": 95,
+      "rows_changed": 94
+     },
+     {
+      "episode_index": 35,
+      "frames": 143,
+      "rows_changed": 142
+     },
+     {
+      "episode_index": 37,
+      "frames": 121,
+      "rows_changed": 120
+     },
+     {
+      "episode_index": 40,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 41,
+      "frames": 73,
+      "rows_changed": 72
+     },
+     {
+      "episode_index": 42,
+      "frames": 136,
+      "rows_changed": 135
+     },
+     {
+      "episode_index": 44,
+      "frames": 127,
+      "rows_changed": 126
+     },
+     {
+      "episode_index": 45,
+      "frames": 152,
+      "rows_changed": 151
+     },
+     {
+      "episode_index": 48,
+      "frames": 138,
+      "rows_changed": 137
+     },
+     {
+      "episode_index": 49,
+      "frames": 83,
+      "rows_changed": 82
+     },
+     {
+      "episode_index": 52,
+      "frames": 136,
+      "rows_changed": 135
+     },
+     {
+      "episode_index": 53,
+      "frames": 173,
+      "rows_changed": 172
+     },
+     {
+      "episode_index": 56,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 58,
+      "frames": 118,
+      "rows_changed": 117
+     },
+     {
+      "episode_index": 61,
+      "frames": 150,
+      "rows_changed": 149
+     },
+     {
+      "episode_index": 62,
+      "frames": 67,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 66,
+      "frames": 67,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 68,
+      "frames": 90,
+      "rows_changed": 89
+     },
+     {
+      "episode_index": 69,
+      "frames": 150,
+      "rows_changed": 149
+     },
+     {
+      "episode_index": 71,
+      "frames": 134,
+      "rows_changed": 133
+     },
+     {
+      "episode_index": 72,
+      "frames": 148,
+      "rows_changed": 147
+     },
+     {
+      "episode_index": 73,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 75,
+      "frames": 98,
+      "rows_changed": 97
+     },
+     {
+      "episode_index": 77,
+      "frames": 122,
+      "rows_changed": 121
+     },
+     {
+      "episode_index": 80,
+      "frames": 117,
+      "rows_changed": 116
+     },
+     {
+      "episode_index": 83,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 84,
+      "frames": 80,
+      "rows_changed": 79
+     },
+     {
+      "episode_index": 85,
+      "frames": 111,
+      "rows_changed": 110
+     },
+     {
+      "episode_index": 90,
+      "frames": 109,
+      "rows_changed": 108
+     },
+     {
+      "episode_index": 94,
+      "frames": 67,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 96,
+      "frames": 190,
+      "rows_changed": 189
+     },
+     {
+      "episode_index": 99,
+      "frames": 82,
+      "rows_changed": 81
+     },
+     {
+      "episode_index": 100,
+      "frames": 117,
+      "rows_changed": 116
+     },
+     {
+      "episode_index": 101,
+      "frames": 92,
+      "rows_changed": 91
+     },
+     {
+      "episode_index": 103,
+      "frames": 141,
+      "rows_changed": 140
+     },
+     {
+      "episode_index": 104,
+      "frames": 137,
+      "rows_changed": 136
+     },
+     {
+      "episode_index": 105,
+      "frames": 75,
+      "rows_changed": 74
+     },
+     {
+      "episode_index": 106,
+      "frames": 126,
+      "rows_changed": 125
+     },
+     {
+      "episode_index": 107,
+      "frames": 197,
+      "rows_changed": 196
+     },
+     {
+      "episode_index": 108,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 110,
+      "frames": 131,
+      "rows_changed": 130
+     },
+     {
+      "episode_index": 112,
+      "frames": 71,
+      "rows_changed": 70
+     },
+     {
+      "episode_index": 113,
+      "frames": 149,
+      "rows_changed": 148
+     },
+     {
+      "episode_index": 116,
+      "frames": 178,
+      "rows_changed": 176
+     },
+     {
+      "episode_index": 118,
+      "frames": 102,
+      "rows_changed": 101
+     },
+     {
+      "episode_index": 122,
+      "frames": 119,
+      "rows_changed": 118
+     },
+     {
+      "episode_index": 125,
+      "frames": 159,
+      "rows_changed": 158
+     },
+     {
+      "episode_index": 126,
+      "frames": 171,
+      "rows_changed": 170
+     },
+     {
+      "episode_index": 127,
+      "frames": 141,
+      "rows_changed": 140
+     },
+     {
+      "episode_index": 132,
+      "frames": 155,
+      "rows_changed": 154
+     },
+     {
+      "episode_index": 133,
+      "frames": 131,
+      "rows_changed": 130
+     },
+     {
+      "episode_index": 134,
+      "frames": 123,
+      "rows_changed": 122
+     },
+     {
+      "episode_index": 140,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 143,
+      "frames": 146,
+      "rows_changed": 145
+     },
+     {
+      "episode_index": 146,
+      "frames": 103,
+      "rows_changed": 102
+     },
+     {
+      "episode_index": 147,
+      "frames": 162,
+      "rows_changed": 161
+     },
+     {
+      "episode_index": 148,
+      "frames": 78,
+      "rows_changed": 77
+     },
+     {
+      "episode_index": 149,
+      "frames": 137,
+      "rows_changed": 136
+     },
+     {
+      "episode_index": 152,
+      "frames": 154,
+      "rows_changed": 153
+     },
+     {
+      "episode_index": 156,
+      "frames": 90,
+      "rows_changed": 89
+     },
+     {
+      "episode_index": 158,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 159,
+      "frames": 94,
+      "rows_changed": 93
+     },
+     {
+      "episode_index": 160,
+      "frames": 147,
+      "rows_changed": 146
+     },
+     {
+      "episode_index": 161,
+      "frames": 137,
+      "rows_changed": 136
+     },
+     {
+      "episode_index": 162,
+      "frames": 161,
+      "rows_changed": 160
+     },
+     {
+      "episode_index": 165,
+      "frames": 193,
+      "rows_changed": 192
+     },
+     {
+      "episode_index": 166,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 167,
+      "frames": 140,
+      "rows_changed": 139
+     },
+     {
+      "episode_index": 168,
+      "frames": 85,
+      "rows_changed": 84
+     },
+     {
+      "episode_index": 169,
+      "frames": 134,
+      "rows_changed": 133
+     },
+     {
+      "episode_index": 170,
+      "frames": 130,
+      "rows_changed": 129
+     },
+     {
+      "episode_index": 178,
+      "frames": 148,
+      "rows_changed": 147
+     },
+     {
+      "episode_index": 181,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 183,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 184,
+      "frames": 229,
+      "rows_changed": 228
+     },
+     {
+      "episode_index": 187,
+      "frames": 145,
+      "rows_changed": 144
+     },
+     {
+      "episode_index": 188,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 190,
+      "frames": 204,
+      "rows_changed": 203
+     },
+     {
+      "episode_index": 191,
+      "frames": 159,
+      "rows_changed": 158
+     },
+     {
+      "episode_index": 193,
+      "frames": 125,
+      "rows_changed": 124
+     },
+     {
+      "episode_index": 194,
+      "frames": 95,
+      "rows_changed": 94
+     },
+     {
+      "episode_index": 195,
+      "frames": 100,
+      "rows_changed": 99
+     },
+     {
+      "episode_index": 197,
+      "frames": 167,
+      "rows_changed": 166
+     },
+     {
+      "episode_index": 199,
+      "frames": 153,
+      "rows_changed": 152
+     },
+     {
+      "episode_index": 203,
+      "frames": 150,
+      "rows_changed": 149
+     },
+     {
+      "episode_index": 205,
+      "frames": 49,
+      "rows_changed": 48
+     }
+    ]
+   }
+  },
+  "clean_s1001": {
+   "arm": "clean_s1001",
+   "requested_rate": 0.0,
+   "shift_frames": 0,
+   "inject_seed": 0,
+   "train_seed": 1001,
+   "steps": 20000,
+   "n_action_steps": 20,
+   "eval_seed": 9000,
+   "n_episodes": 500,
+   "n_success": 49,
+   "pc_success": 9.8,
+   "pc_success_ci95": [
+    7.492391886460623,
+    12.72060508664818
+   ],
+   "avg_max_reward": 0.64287250780873,
+   "max_reward_sem": 0.014985250307238617,
+   "median_max_reward": 0.7091859877109528,
+   "n_above_0.8": 231,
+   "truth": null
+  },
+  "r10_s2": {
+   "arm": "r10_s2",
+   "requested_rate": 0.1,
+   "shift_frames": 5,
+   "inject_seed": 2,
+   "train_seed": 1001,
+   "steps": 20000,
+   "n_action_steps": 20,
+   "eval_seed": 9000,
+   "n_episodes": 500,
+   "n_success": 36,
+   "pc_success": 7.199999999999999,
+   "pc_success_ci95": [
+    5.24580314181262,
+    9.806840401696252
+   ],
+   "avg_max_reward": 0.5993293307499261,
+   "max_reward_sem": 0.015344539391477993,
+   "median_max_reward": 0.6538044810295105,
+   "n_above_0.8": 196,
+   "truth": {
+    "defect_type": "action_time_desync",
+    "shift_frames": 5,
+    "requested_rate": 0.1,
+    "seed": 2,
+    "corpus_episodes": 206,
+    "corpus_fingerprint": "bf5b9faca07ca449",
+    "affected_episodes": 21,
+    "achieved_rate": 0.101942,
+    "rows_changed": 2407,
+    "total_rows": 25650,
+    "planted": [
+     {
+      "episode_index": 11,
+      "frames": 149,
+      "rows_changed": 148
+     },
+     {
+      "episode_index": 17,
+      "frames": 102,
+      "rows_changed": 101
+     },
+     {
+      "episode_index": 20,
+      "frames": 142,
+      "rows_changed": 141
+     },
+     {
+      "episode_index": 37,
+      "frames": 121,
+      "rows_changed": 120
+     },
+     {
+      "episode_index": 41,
+      "frames": 73,
+      "rows_changed": 72
+     },
+     {
+      "episode_index": 48,
+      "frames": 138,
+      "rows_changed": 137
+     },
+     {
+      "episode_index": 55,
+      "frames": 106,
+      "rows_changed": 105
+     },
+     {
+      "episode_index": 56,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 62,
+      "frames": 67,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 64,
+      "frames": 103,
+      "rows_changed": 102
+     },
+     {
+      "episode_index": 78,
+      "frames": 176,
+      "rows_changed": 175
+     },
+     {
+      "episode_index": 86,
+      "frames": 104,
+      "rows_changed": 103
+     },
+     {
+      "episode_index": 112,
+      "frames": 71,
+      "rows_changed": 70
+     },
+     {
+      "episode_index": 117,
+      "frames": 116,
+      "rows_changed": 115
+     },
+     {
+      "episode_index": 134,
+      "frames": 123,
+      "rows_changed": 122
+     },
+     {
+      "episode_index": 143,
+      "frames": 146,
+      "rows_changed": 145
+     },
+     {
+      "episode_index": 155,
+      "frames": 94,
+      "rows_changed": 93
+     },
+     {
+      "episode_index": 159,
+      "frames": 94,
+      "rows_changed": 93
+     },
+     {
+      "episode_index": 176,
+      "frames": 89,
+      "rows_changed": 88
+     },
+     {
+      "episode_index": 190,
+      "frames": 204,
+      "rows_changed": 203
+     },
+     {
+      "episode_index": 196,
+      "frames": 105,
+      "rows_changed": 104
+     }
+    ]
+   }
+  },
+  "r25_s2": {
+   "arm": "r25_s2",
+   "requested_rate": 0.25,
+   "shift_frames": 5,
+   "inject_seed": 2,
+   "train_seed": 1001,
+   "steps": 20000,
+   "n_action_steps": 20,
+   "eval_seed": 9000,
+   "n_episodes": 500,
+   "n_success": 37,
+   "pc_success": 7.3999999999999995,
+   "pc_success_ci95": [
+    5.4161184751011975,
+    10.033475332223055
+   ],
+   "avg_max_reward": 0.6095659400639124,
+   "max_reward_sem": 0.014838715606907603,
+   "median_max_reward": 0.6409183144569397,
+   "n_above_0.8": 201,
+   "truth": {
+    "defect_type": "action_time_desync",
+    "shift_frames": 5,
+    "requested_rate": 0.25,
+    "seed": 2,
+    "corpus_episodes": 206,
+    "corpus_fingerprint": "bf5b9faca07ca449",
+    "affected_episodes": 52,
+    "achieved_rate": 0.252427,
+    "rows_changed": 6660,
+    "total_rows": 25650,
+    "planted": [
+     {
+      "episode_index": 7,
+      "frames": 169,
+      "rows_changed": 168
+     },
+     {
+      "episode_index": 9,
+      "frames": 134,
+      "rows_changed": 133
+     },
+     {
+      "episode_index": 14,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 17,
+      "frames": 102,
+      "rows_changed": 101
+     },
+     {
+      "episode_index": 26,
+      "frames": 158,
+      "rows_changed": 157
+     },
+     {
+      "episode_index": 31,
+      "frames": 95,
+      "rows_changed": 94
+     },
+     {
+      "episode_index": 34,
+      "frames": 142,
+      "rows_changed": 141
+     },
+     {
+      "episode_index": 36,
+      "frames": 142,
+      "rows_changed": 141
+     },
+     {
+      "episode_index": 40,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 46,
+      "frames": 83,
+      "rows_changed": 82
+     },
+     {
+      "episode_index": 47,
+      "frames": 109,
+      "rows_changed": 108
+     },
+     {
+      "episode_index": 53,
+      "frames": 173,
+      "rows_changed": 172
+     },
+     {
+      "episode_index": 54,
+      "frames": 205,
+      "rows_changed": 204
+     },
+     {
+      "episode_index": 64,
+      "frames": 103,
+      "rows_changed": 102
+     },
+     {
+      "episode_index": 65,
+      "frames": 166,
+      "rows_changed": 165
+     },
+     {
+      "episode_index": 67,
+      "frames": 104,
+      "rows_changed": 103
+     },
+     {
+      "episode_index": 72,
+      "frames": 148,
+      "rows_changed": 147
+     },
+     {
+      "episode_index": 75,
+      "frames": 98,
+      "rows_changed": 97
+     },
+     {
+      "episode_index": 77,
+      "frames": 122,
+      "rows_changed": 121
+     },
+     {
+      "episode_index": 95,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 98,
+      "frames": 68,
+      "rows_changed": 67
+     },
+     {
+      "episode_index": 101,
+      "frames": 92,
+      "rows_changed": 91
+     },
+     {
+      "episode_index": 114,
+      "frames": 165,
+      "rows_changed": 164
+     },
+     {
+      "episode_index": 117,
+      "frames": 116,
+      "rows_changed": 115
+     },
+     {
+      "episode_index": 120,
+      "frames": 65,
+      "rows_changed": 63
+     },
+     {
+      "episode_index": 121,
+      "frames": 137,
+      "rows_changed": 136
+     },
+     {
+      "episode_index": 122,
+      "frames": 119,
+      "rows_changed": 118
+     },
+     {
+      "episode_index": 129,
+      "frames": 156,
+      "rows_changed": 155
+     },
+     {
+      "episode_index": 130,
+      "frames": 152,
+      "rows_changed": 151
+     },
+     {
+      "episode_index": 134,
+      "frames": 123,
+      "rows_changed": 122
+     },
+     {
+      "episode_index": 137,
+      "frames": 92,
+      "rows_changed": 91
+     },
+     {
+      "episode_index": 148,
+      "frames": 78,
+      "rows_changed": 77
+     },
+     {
+      "episode_index": 156,
+      "frames": 90,
+      "rows_changed": 89
+     },
+     {
+      "episode_index": 164,
+      "frames": 126,
+      "rows_changed": 125
+     },
+     {
+      "episode_index": 165,
+      "frames": 193,
+      "rows_changed": 192
+     },
+     {
+      "episode_index": 171,
+      "frames": 115,
+      "rows_changed": 114
+     },
+     {
+      "episode_index": 172,
+      "frames": 78,
+      "rows_changed": 77
+     },
+     {
+      "episode_index": 174,
+      "frames": 246,
+      "rows_changed": 245
+     },
+     {
+      "episode_index": 175,
+      "frames": 146,
+      "rows_changed": 145
+     },
+     {
+      "episode_index": 176,
+      "frames": 89,
+      "rows_changed": 88
+     },
+     {
+      "episode_index": 178,
+      "frames": 148,
+      "rows_changed": 147
+     },
+     {
+      "episode_index": 181,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 183,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 184,
+      "frames": 229,
+      "rows_changed": 228
+     },
+     {
+      "episode_index": 186,
+      "frames": 92,
+      "rows_changed": 91
+     },
+     {
+      "episode_index": 189,
+      "frames": 160,
+      "rows_changed": 159
+     },
+     {
+      "episode_index": 190,
+      "frames": 204,
+      "rows_changed": 203
+     },
+     {
+      "episode_index": 196,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 198,
+      "frames": 125,
+      "rows_changed": 124
+     },
+     {
+      "episode_index": 199,
+      "frames": 153,
+      "rows_changed": 152
+     },
+     {
+      "episode_index": 203,
+      "frames": 150,
+      "rows_changed": 149
+     },
+     {
+      "episode_index": 205,
+      "frames": 49,
+      "rows_changed": 48
+     }
+    ]
+   }
+  },
+  "r50_s2": {
+   "arm": "r50_s2",
+   "requested_rate": 0.5,
+   "shift_frames": 5,
+   "inject_seed": 2,
+   "train_seed": 1001,
+   "steps": 20000,
+   "n_action_steps": 20,
+   "eval_seed": 9000,
+   "n_episodes": 500,
+   "n_success": 20,
+   "pc_success": 4.0,
+   "pc_success_ci95": [
+    2.6040797389777266,
+    6.097359583485079
+   ],
+   "avg_max_reward": 0.5644998102439568,
+   "max_reward_sem": 0.01500698155269857,
+   "median_max_reward": 0.6136164367198944,
+   "n_above_0.8": 167,
+   "truth": {
+    "defect_type": "action_time_desync",
+    "shift_frames": 5,
+    "requested_rate": 0.5,
+    "seed": 2,
+    "corpus_episodes": 206,
+    "corpus_fingerprint": "bf5b9faca07ca449",
+    "affected_episodes": 103,
+    "achieved_rate": 0.5,
+    "rows_changed": 12654,
+    "total_rows": 25650,
+    "planted": [
+     {
+      "episode_index": 5,
+      "frames": 157,
+      "rows_changed": 156
+     },
+     {
+      "episode_index": 6,
+      "frames": 69,
+      "rows_changed": 68
+     },
+     {
+      "episode_index": 7,
+      "frames": 169,
+      "rows_changed": 168
+     },
+     {
+      "episode_index": 10,
+      "frames": 188,
+      "rows_changed": 187
+     },
+     {
+      "episode_index": 11,
+      "frames": 149,
+      "rows_changed": 148
+     },
+     {
+      "episode_index": 14,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 17,
+      "frames": 102,
+      "rows_changed": 101
+     },
+     {
+      "episode_index": 18,
+      "frames": 86,
+      "rows_changed": 85
+     },
+     {
+      "episode_index": 19,
+      "frames": 75,
+      "rows_changed": 74
+     },
+     {
+      "episode_index": 20,
+      "frames": 142,
+      "rows_changed": 141
+     },
+     {
+      "episode_index": 21,
+      "frames": 115,
+      "rows_changed": 114
+     },
+     {
+      "episode_index": 24,
+      "frames": 98,
+      "rows_changed": 97
+     },
+     {
+      "episode_index": 26,
+      "frames": 158,
+      "rows_changed": 157
+     },
+     {
+      "episode_index": 27,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 29,
+      "frames": 115,
+      "rows_changed": 114
+     },
+     {
+      "episode_index": 31,
+      "frames": 95,
+      "rows_changed": 94
+     },
+     {
+      "episode_index": 32,
+      "frames": 148,
+      "rows_changed": 147
+     },
+     {
+      "episode_index": 33,
+      "frames": 120,
+      "rows_changed": 119
+     },
+     {
+      "episode_index": 34,
+      "frames": 142,
+      "rows_changed": 141
+     },
+     {
+      "episode_index": 37,
+      "frames": 121,
+      "rows_changed": 120
+     },
+     {
+      "episode_index": 38,
+      "frames": 186,
+      "rows_changed": 185
+     },
+     {
+      "episode_index": 43,
+      "frames": 118,
+      "rows_changed": 117
+     },
+     {
+      "episode_index": 44,
+      "frames": 127,
+      "rows_changed": 126
+     },
+     {
+      "episode_index": 47,
+      "frames": 109,
+      "rows_changed": 108
+     },
+     {
+      "episode_index": 48,
+      "frames": 138,
+      "rows_changed": 137
+     },
+     {
+      "episode_index": 49,
+      "frames": 83,
+      "rows_changed": 82
+     },
+     {
+      "episode_index": 50,
+      "frames": 69,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 51,
+      "frames": 73,
+      "rows_changed": 72
+     },
+     {
+      "episode_index": 53,
+      "frames": 173,
+      "rows_changed": 172
+     },
+     {
+      "episode_index": 55,
+      "frames": 106,
+      "rows_changed": 105
+     },
+     {
+      "episode_index": 56,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 66,
+      "frames": 67,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 67,
+      "frames": 104,
+      "rows_changed": 103
+     },
+     {
+      "episode_index": 70,
+      "frames": 186,
+      "rows_changed": 185
+     },
+     {
+      "episode_index": 71,
+      "frames": 134,
+      "rows_changed": 133
+     },
+     {
+      "episode_index": 73,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 74,
+      "frames": 118,
+      "rows_changed": 117
+     },
+     {
+      "episode_index": 75,
+      "frames": 98,
+      "rows_changed": 97
+     },
+     {
+      "episode_index": 77,
+      "frames": 122,
+      "rows_changed": 121
+     },
+     {
+      "episode_index": 78,
+      "frames": 176,
+      "rows_changed": 175
+     },
+     {
+      "episode_index": 80,
+      "frames": 117,
+      "rows_changed": 116
+     },
+     {
+      "episode_index": 81,
+      "frames": 113,
+      "rows_changed": 112
+     },
+     {
+      "episode_index": 83,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 84,
+      "frames": 80,
+      "rows_changed": 79
+     },
+     {
+      "episode_index": 85,
+      "frames": 111,
+      "rows_changed": 110
+     },
+     {
+      "episode_index": 87,
+      "frames": 115,
+      "rows_changed": 114
+     },
+     {
+      "episode_index": 88,
+      "frames": 81,
+      "rows_changed": 80
+     },
+     {
+      "episode_index": 89,
+      "frames": 138,
+      "rows_changed": 137
+     },
+     {
+      "episode_index": 91,
+      "frames": 101,
+      "rows_changed": 100
+     },
+     {
+      "episode_index": 92,
+      "frames": 78,
+      "rows_changed": 77
+     },
+     {
+      "episode_index": 94,
+      "frames": 67,
+      "rows_changed": 66
+     },
+     {
+      "episode_index": 95,
+      "frames": 107,
+      "rows_changed": 106
+     },
+     {
+      "episode_index": 101,
+      "frames": 92,
+      "rows_changed": 91
+     },
+     {
+      "episode_index": 102,
+      "frames": 114,
+      "rows_changed": 113
+     },
+     {
+      "episode_index": 103,
+      "frames": 141,
+      "rows_changed": 140
+     },
+     {
+      "episode_index": 104,
+      "frames": 137,
+      "rows_changed": 136
+     },
+     {
+      "episode_index": 106,
+      "frames": 126,
+      "rows_changed": 125
+     },
+     {
+      "episode_index": 110,
+      "frames": 131,
+      "rows_changed": 130
+     },
+     {
+      "episode_index": 111,
+      "frames": 98,
+      "rows_changed": 97
+     },
+     {
+      "episode_index": 112,
+      "frames": 71,
+      "rows_changed": 70
+     },
+     {
+      "episode_index": 114,
+      "frames": 165,
+      "rows_changed": 164
+     },
+     {
+      "episode_index": 115,
+      "frames": 97,
+      "rows_changed": 96
+     },
+     {
+      "episode_index": 117,
+      "frames": 116,
+      "rows_changed": 115
+     },
+     {
+      "episode_index": 119,
+      "frames": 121,
+      "rows_changed": 120
+     },
+     {
+      "episode_index": 122,
+      "frames": 119,
+      "rows_changed": 118
+     },
+     {
+      "episode_index": 123,
+      "frames": 205,
+      "rows_changed": 204
+     },
+     {
+      "episode_index": 124,
+      "frames": 148,
+      "rows_changed": 147
+     },
+     {
+      "episode_index": 127,
+      "frames": 141,
+      "rows_changed": 140
+     },
+     {
+      "episode_index": 129,
+      "frames": 156,
+      "rows_changed": 155
+     },
+     {
+      "episode_index": 130,
+      "frames": 152,
+      "rows_changed": 151
+     },
+     {
+      "episode_index": 131,
+      "frames": 183,
+      "rows_changed": 182
+     },
+     {
+      "episode_index": 132,
+      "frames": 155,
+      "rows_changed": 154
+     },
+     {
+      "episode_index": 133,
+      "frames": 131,
+      "rows_changed": 130
+     },
+     {
+      "episode_index": 139,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 140,
+      "frames": 112,
+      "rows_changed": 111
+     },
+     {
+      "episode_index": 143,
+      "frames": 146,
+      "rows_changed": 145
+     },
+     {
+      "episode_index": 145,
+      "frames": 167,
+      "rows_changed": 166
+     },
+     {
+      "episode_index": 147,
+      "frames": 162,
+      "rows_changed": 161
+     },
+     {
+      "episode_index": 148,
+      "frames": 78,
+      "rows_changed": 77
+     },
+     {
+      "episode_index": 150,
+      "frames": 113,
+      "rows_changed": 112
+     },
+     {
+      "episode_index": 151,
+      "frames": 152,
+      "rows_changed": 151
+     },
+     {
+      "episode_index": 156,
+      "frames": 90,
+      "rows_changed": 89
+     },
+     {
+      "episode_index": 157,
+      "frames": 114,
+      "rows_changed": 113
+     },
+     {
+      "episode_index": 162,
+      "frames": 161,
+      "rows_changed": 160
+     },
+     {
+      "episode_index": 164,
+      "frames": 126,
+      "rows_changed": 125
+     },
+     {
+      "episode_index": 165,
+      "frames": 193,
+      "rows_changed": 192
+     },
+     {
+      "episode_index": 167,
+      "frames": 140,
+      "rows_changed": 139
+     },
+     {
+      "episode_index": 169,
+      "frames": 134,
+      "rows_changed": 133
+     },
+     {
+      "episode_index": 171,
+      "frames": 115,
+      "rows_changed": 114
+     },
+     {
+      "episode_index": 177,
+      "frames": 127,
+      "rows_changed": 126
+     },
+     {
+      "episode_index": 179,
+      "frames": 155,
+      "rows_changed": 150
+     },
+     {
+      "episode_index": 182,
+      "frames": 56,
+      "rows_changed": 55
+     },
+     {
+      "episode_index": 183,
+      "frames": 139,
+      "rows_changed": 138
+     },
+     {
+      "episode_index": 186,
+      "frames": 92,
+      "rows_changed": 91
+     },
+     {
+      "episode_index": 188,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 189,
+      "frames": 160,
+      "rows_changed": 159
+     },
+     {
+      "episode_index": 190,
+      "frames": 204,
+      "rows_changed": 203
+     },
+     {
+      "episode_index": 194,
+      "frames": 95,
+      "rows_changed": 94
+     },
+     {
+      "episode_index": 196,
+      "frames": 105,
+      "rows_changed": 104
+     },
+     {
+      "episode_index": 197,
+      "frames": 167,
+      "rows_changed": 166
+     },
+     {
+      "episode_index": 203,
+      "frames": 150,
+      "rows_changed": 149
+     },
+     {
+      "episode_index": 204,
+      "frames": 133,
+      "rows_changed": 132
+     },
+     {
+      "episode_index": 205,
+      "frames": 49,
+      "rows_changed": 48
+     }
+    ]
+   }
+  }
+ },
+ "matched_pairs": {
+  "0.1": [
+   0.022116334571735896,
+   -0.04354317705880384
+  ],
+  "0.25": [
+   -0.051766497802471334,
+   -0.03330656774481755
+  ],
+  "0.5": [
+   -0.05281954205650252,
+   -0.07837269756477316
+  ]
+ },
+ "clean_vs_clean_spread": 0.0017509381496346732,
+ "episode_level": {
+  "0.1": {
+   "avg_max_reward": 0.6312836174903786,
+   "diff": -0.010713421243534027,
+   "se": 0.01496646277647284,
+   "t": -0.7158285430259071,
+   "p_welch": 0.4741809426866271,
+   "p_fisher_success": 0.48633214572820976,
+   "n_success": 87,
+   "n_episodes": 1000
+  },
+  "0.25": {
+   "avg_max_reward": 0.5994605059602681,
+   "diff": -0.04253653277364455,
+   "se": 0.014894840687967491,
+   "t": -2.855789710326131,
+   "p_welch": 0.004337357512931204,
+   "p_fisher_success": 0.09371870920554992,
+   "n_success": 75,
+   "n_episodes": 1000
+  },
+  "0.5": {
+   "avg_max_reward": 0.5764009189232747,
+   "diff": -0.06559611981063795,
+   "se": 0.01502677543587684,
+   "t": -4.365282497935346,
+   "p_welch": 1.3345148833538117e-05,
+   "p_fisher_success": 0.00035046584126123564,
+   "n_success": 54,
+   "n_episodes": 1000
+  }
+ },
+ "icc": 0.007919360337985069,
+ "design_effect": 4.95176080865455,
+ "arm_level_slope": {
+  "slope": -0.1356739702884404,
+  "se": 0.03982241213444076,
+  "t": -3.4069751935268022,
+  "df": 6,
+  "p": 0.014372012626019861,
+  "intercept": 0.6411162389632522,
+  "ci95": [
+   -0.23311941278141693,
+   -0.038228527795463846
+  ]
+ },
+ "arm_level_permutation_p_clean_vs_r50": 0.3333333333333333
+}
