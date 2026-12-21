@@ -66,10 +66,10 @@ seven findings negative, and it is the thing most easily left out.
 | 4 | One check scored near-perfectly by **reading the answer key out of its own input**. Left unscreened, a benchmark ranks the circular check first and the working one last. | 0.971 vs 0.020 on Missing Step |
 | 5 | A quality score that **passes on average can fail completely for one subgroup**. The 61% corpus-wide flag rate hides a per-recipe range of 15% to 100%. | two recipes flagged in full (17/17, 16/16); another 3/20; p < 0.0001 |
 | 6 | A language model given the same information as the cheap checks **beats them on one defect out of four and is worse on another**, while costing money the cheap checks do not. Its best-looking score came from a side channel, not from detecting the defect it was credited with. | $2.63; wins on drift 0.677 vs 0.536 baseline, but 36% false alarms on clean data, and scores *below* baseline on boundary shift |
-| 7 | The headline question — *what does a defect cost a trained robot policy?* — turned out **unmeasurable on this corpus**, because a policy trained on the clean version barely works at all. Reporting a defect's cost against that floor would be reporting noise. | clean baseline 8/450 = 1.8%, while the scripted expert scores 92–100% |
+| 7 | A policy can **look trained by a cheap proxy and be on the floor at the real task**. Held-out reach correlation peaked at 80k steps and chose the checkpoint; that checkpoint still scored under 2% on rollouts. This ran on a **private** corpus and used the re-plan interval that finding 8 later showed to matter, so the rollout number is a lower bound — the proxy gap is not. | held-out reach 0.839 at the selected checkpoint, rollout success 8/450 = 1.8% |
 | 8 | Moved to a corpus with room to fall, the headline question **has an answer**: a half-second timing error costs a linear, measurable amount of robot competence — and at a realistic 10% corruption rate that cost is still **smaller than the noise between two training runs**. So the defect nothing detects is not harmless; it is just cheap enough, at low rates, to hide inside the measurement. | −0.136 coverage per unit defect rate, 95% CI [−0.233, −0.038], p = 0.014 across 8 trained policies |
 
-Five of these are negative results. That is the point: each one is a check,
+Six of these are negative results. That is the point: each one is a check,
 a benchmark design, or a validity argument that looks reasonable and does not
 survive measurement. The eighth is the positive one the other seven were
 clearing the ground for.
@@ -340,33 +340,40 @@ check -- but at a 36.2% false-positive rate on pristine data, where
 **below** its own matched baseline. Its apparent 0.646 on `near_duplicate` comes
 from the duration side channel, not from noticing duplication.
 
-### Phase 7: the exchange rate is not measurable on this corpus
+### Phase 7: a baseline on a private corpus, and why the question moved
 
 Written up in [docs/phase7-findings.md](docs/phase7-findings.md), numbers in
 [`results/phase7_act_rollout.json`](results/phase7_act_rollout.json).
 
-The question Phase 7 asks -- what does a defect at a known rate cost a trained
-policy? -- needs a clean baseline a defect can measurably lower. This measured
-the baseline and found none.
+**Read this one knowing it cannot be checked.** The corpus behind it is a private
+simulated cooking dataset, not a public release, so every number here is an
+observation you are asked to take on trust. Phase 8 runs on `lerobot/pusht` at a
+pinned snapshot with its scripts in this repository, and can be reproduced end to
+end. Where the two disagree, prefer Phase 8.
 
-An ACT policy trained from scratch on a simulated manipulation corpus scores
-**8/450 = 1.8%** on held-out layouts, 95% CI [0.9%, 3.5%], against a scripted
-expert at 92-100% per step on the same simulator and success monitors. It is not
-significantly better than the SmolVLA baseline (Fisher p = 0.22) and matches an
-independently trained ACT on separate hardware (p = 0.81), so neither the policy
-class nor the training budget is the cause.
+The durable finding is about a proxy. The checkpoint was selected by held-out
+reach correlation rather than step count; held-out reach peaked at 80k steps while
+the trained split kept improving, and a second machine's independently trained run
+peaked at the same step. That checkpoint still scored **8/450 = 1.8%** on held-out
+rollouts, against a scripted expert at 92-100% per step on the same simulator and
+success monitors. **Reach correlation is not a cheap proxy for task success**, and a
+policy that looks trained by that measure can be on the floor. The reach probes
+never touched the re-plan interval, so this part is unaffected by the correction
+below.
 
-A defect that halved policy competence would move 8/450 to about 4/450, which
-this eval cannot separate from noise (p = 0.38). **Injecting defects against a
-1.8% baseline would produce a null caused by the floor, not by the defect** --
-the same matched-baseline confound Phase 2 exists to catch. The phase is blocked
-on the corpus, not on effort or compute.
+That 1.8% was also the basis for closing the phase -- a defect that halved
+competence would move 8/450 to about 4/450, inseparable from noise (p = 0.38) --
+and that basis is now partly in question: the evaluation used ACT's default
+`n_action_steps = 100`, which Phase 8 showed was worth 0/200 versus 20/200 on
+identical weights. The figure is a lower bound. The phase's *other* reason for
+moving corpora is not affected: success here is all-or-nothing, and Phase 8's
+write-up is explicit that switching to a **graded** endpoint is what made the
+effect measurable at all.
 
-One method note worth carrying: the checkpoint was selected by held-out reach
-rather than step count, and held-out reach peaked at 80k while the trained split
-kept improving. It still scored 1.8%. **Reach correlation is not a cheap proxy
-for task success**, and a policy that looks trained by that measure can be on
-the floor.
+The lasting lesson is the one Phase 8 learned again: on this kind of work, most
+apparent findings are measurement bugs until proven otherwise. Phase 7 caught two
+-- a harness that would have scored a blind policy, and a timing estimate wrong by
+47x -- and shipped with a third.
 
 ### Phase 8: the exchange rate, measured
 
@@ -402,9 +409,10 @@ Two measurement bugs were found and fixed before any of this was believed, both
 of which would have produced a confident wrong answer. The larger one: ACT's
 default `n_action_steps = 100` makes the policy drive a third of every episode
 open-loop, which alone was the difference between **0/200 and 20/200 successes
-on identical weights**. The first headroom gate failed because of it, and
-[docs/phase7-findings.md](docs/phase7-findings.md) now carries a correction
-notice, because that phase's evaluation used the same default.
+on identical weights**. The first headroom gate failed because of it, and so, as
+far as this setting reaches, did Phase 7 -- that phase's 450-episode evaluation
+used the same default, and [docs/phase7-findings.md](docs/phase7-findings.md) has
+been rewritten around what survives the correction and what does not.
 
 ## Data
 
