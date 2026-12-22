@@ -13,7 +13,7 @@ checkpoint is in this repository.
 ## The problem, in plain terms
 
 Teams training robots and video models buy recorded human activity: someone
-wearing a head camera makes a salad, and the delivery comes with *annotations* —
+wearing a head camera cooks a meal, and the delivery comes with *annotations* —
 a list of steps with a start and end time for each ("add cucumber, 14.2s to
 19.8s").
 
@@ -66,10 +66,10 @@ seven findings negative, and it is the thing most easily left out.
 | 4 | One check scored near-perfectly by **reading the answer key out of its own input**. Left unscreened, a benchmark ranks the circular check first and the working one last. | 0.971 vs 0.020 on Missing Step |
 | 5 | A quality score that **passes on average can fail completely for one subgroup**. The 61% corpus-wide flag rate hides a per-recipe range of 15% to 100%. | two recipes flagged in full (17/17, 16/16); another 3/20; p < 0.0001 |
 | 6 | A language model given the same information as the cheap checks **beats them on one defect out of four and is worse on another**, while costing money the cheap checks do not. Its best-looking score came from a side channel, not from detecting the defect it was credited with. | $2.63; wins on drift 0.677 vs 0.536 baseline, but 36% false alarms on clean data, and scores *below* baseline on boundary shift |
-| 7 | A policy can **look trained by a cheap proxy and be on the floor at the real task**. Held-out reach correlation peaked at 80k steps and chose the checkpoint; that checkpoint still scored under 2% on rollouts. This ran on a **private** corpus and used the re-plan interval that finding 8 later showed to matter, so the rollout number is a lower bound — the proxy gap is not. | held-out reach 0.839 at the selected checkpoint, rollout success 8/450 = 1.8% |
+| 7 | A policy can **look trained by a cheap proxy and be on the floor at the real task**. Held-out reach correlation peaked at 80k steps and chose the checkpoint; that checkpoint still scored under 2% on rollouts. This ran on a **private** corpus, so it cannot be audited; re-scoring the same checkpoint at the shorter re-plan interval finding 8 showed to matter returned 2/450, so the floor is not an artifact of that setting. | held-out reach 0.839 at the selected checkpoint, rollout success 8/450 = 1.8%; 2/450 at `n_action_steps = 20` |
 | 8 | Moved to a corpus with room to fall, the headline question **has an answer**: a half-second timing error costs a linear, measurable amount of robot competence — and at a realistic 10% corruption rate that cost is still **smaller than the noise between two training runs**. So the defect nothing detects is not harmless; it is just cheap enough, at low rates, to hide inside the measurement. | −0.136 coverage per unit defect rate, 95% CI [−0.233, −0.038], p = 0.014 across 8 trained policies |
 
-Six of these are negative results. That is the point: each one is a check,
+Seven of these are negative results. That is the point: each one is a check,
 a benchmark design, or a validity argument that looks reasonable and does not
 survive measurement. The eighth is the positive one the other seven were
 clearing the ground for.
@@ -343,7 +343,9 @@ from the duration side channel, not from noticing duplication.
 ### Phase 7: a baseline on a private corpus, and why the question moved
 
 Written up in [docs/phase7-findings.md](docs/phase7-findings.md), numbers in
-[`results/phase7_act_rollout.json`](results/phase7_act_rollout.json).
+[`results/phase7_act_rollout.json`](results/phase7_act_rollout.json) and the
+re-plan-interval re-check in
+[`results/phase7_nact20_recheck.json`](results/phase7_nact20_recheck.json).
 
 **Read this one knowing it cannot be checked.** The corpus behind it is a private
 simulated cooking dataset, not a public release, so every number here is an
@@ -358,22 +360,24 @@ peaked at the same step. That checkpoint still scored **8/450 = 1.8%** on held-o
 rollouts, against a scripted expert at 92-100% per step on the same simulator and
 success monitors. **Reach correlation is not a cheap proxy for task success**, and a
 policy that looks trained by that measure can be on the floor. The reach probes
-never touched the re-plan interval, so this part is unaffected by the correction
-below.
+never touched the re-plan interval, so this part is independent of the check below.
 
 That 1.8% was also the basis for closing the phase -- a defect that halved
-competence would move 8/450 to about 4/450, inseparable from noise (p = 0.38) --
-and that basis is now partly in question: the evaluation used ACT's default
-`n_action_steps = 100`, which Phase 8 showed was worth 0/200 versus 20/200 on
-identical weights. The figure is a lower bound. The phase's *other* reason for
-moving corpora is not affected: success here is all-or-nothing, and Phase 8's
-write-up is explicit that switching to a **graded** endpoint is what made the
-effect measurable at all.
+competence would move 8/450 to about 4/450, inseparable from noise (p = 0.38). After
+Phase 8 found that ACT's default `n_action_steps = 100` was worth 0/200 versus 20/200
+on identical weights, that basis was re-checked: the same checkpoint, re-scored on
+the same 450 episodes at `n_action_steps = 20`, returned **2/450**. Exact McNemar on
+the paired outcomes gives p = 0.109, so the drop itself is not significant — but a
+rescue large enough to overturn the phase would have needed about 19/450, and the
+floor is not explained by that setting. Only one alternative value was tried. The
+phase's *other* reason for moving corpora never depended on it: success here is
+all-or-nothing, and Phase 8's write-up is explicit that switching to a **graded**
+endpoint is what made the effect measurable at all.
 
 The lasting lesson is the one Phase 8 learned again: on this kind of work, most
 apparent findings are measurement bugs until proven otherwise. Phase 7 caught two
 -- a harness that would have scored a blind policy, and a timing estimate wrong by
-47x -- and shipped with a third.
+47x. A third was suspected after Phase 8 and the re-check above did not find it.
 
 ### Phase 8: the exchange rate, measured
 

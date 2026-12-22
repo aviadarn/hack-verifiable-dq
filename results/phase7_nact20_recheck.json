@@ -1,0 +1,92 @@
+{
+  "what": "Phase 7 re-plan-interval re-check. Same ACT checkpoint (80k steps), same harness, same eval_spec(test,i) seeds; only ACT's n_action_steps differs.",
+  "policy": "act_mac1 checkpoint 080000",
+  "corpus": "PRIVATE simulated cooking corpus (HF repo so101_sim_israeli_salad) - not auditable from this repository",
+  "arms": {
+    "n_action_steps_100": "as trained (ACT default)",
+    "n_action_steps_20": "override via eval_act.py --n-action-steps 20"
+  },
+  "override_path": "policy.config.n_action_steps set before first select_action; ACT sizes and refills its action queue at that width",
+  "per_test": {
+    "add_salt": {
+      "n100": 1,
+      "n20": 0,
+      "episodes": 50
+    },
+    "place_cucumber": {
+      "n100": 2,
+      "n20": 0,
+      "episodes": 50
+    },
+    "place_onion": {
+      "n100": 0,
+      "n20": 0,
+      "episodes": 50
+    },
+    "place_tomato": {
+      "n100": 1,
+      "n20": 0,
+      "episodes": 50
+    },
+    "pour_lemon_juice": {
+      "n100": 0,
+      "n20": 0,
+      "episodes": 50
+    },
+    "pour_olive_oil": {
+      "n100": 2,
+      "n20": 1,
+      "episodes": 50
+    },
+    "pour_parsley": {
+      "n100": 0,
+      "n20": 1,
+      "episodes": 50
+    },
+    "recipe": {
+      "n100": 0,
+      "n20": 0,
+      "episodes": 50
+    },
+    "stir": {
+      "n100": 2,
+      "n20": 0,
+      "episodes": 50
+    }
+  },
+  "totals": {
+    "n_action_steps_100": [
+      8,
+      450
+    ],
+    "n_action_steps_20": [
+      2,
+      450
+    ]
+  },
+  "wilson95": {
+    "n_action_steps_100": [
+      0.009,
+      0.0347
+    ],
+    "n_action_steps_20": [
+      0.0012,
+      0.0161
+    ]
+  },
+  "paired": {
+    "matched_test_seed_pairs": 450,
+    "ok_only_at_100": 8,
+    "ok_only_at_20": 2,
+    "ok_at_both": 0,
+    "mcnemar_exact_two_sided_p": 0.1094
+  },
+  "unpaired_fisher_two_sided_p": 0.1074,
+  "successes_n20_would_have_needed_to_beat_n100_at_p05": 19,
+  "caveats": [
+    "One alternative interval only; this is not evidence that no setting helps.",
+    "The drop from 8 to 2 is not itself significant.",
+    "No mechanism is offered for why the interval mattered on PushT and not here.",
+    "Private corpus: this check is no more auditable than the number it checks."
+  ]
+}

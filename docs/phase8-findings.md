@@ -17,13 +17,15 @@ whether the defect matters. A defect no check can see and that costs nothing is 
 non-problem; a defect no check can see and that halves the policy is the whole reason this
 repository exists.
 
-Phase 7 tried to settle that on a private salad corpus and could not: the clean policy
+Phase 7 tried to settle that on a private cooking corpus and could not: the clean policy
 succeeded 8 times in 450 episodes, so a defect that halved its competence would have moved the
 count to 4, which is indistinguishable from noise (Fisher p = 0.38). That phase read the
-failure as a property of the corpus; the `n_action_steps` bug below means part of it may
-instead have been a property of the evaluation. What is not in doubt is the endpoint: binary
-success on an eight-step recipe is a weak instrument at any baseline, and a corpus nobody
-outside can download is a weak place to publish from.
+failure as a property of the corpus, and the `n_action_steps` bug below put that reading in
+question -- so the same checkpoint was re-scored at `n_action_steps = 20` and returned 2/450,
+which leaves the floor unexplained by that setting (see
+[phase7-findings.md](phase7-findings.md), "The interval, tested"). What was never in doubt is
+the endpoint: binary success on an eight-step recipe is a weak instrument at any baseline, and
+a corpus nobody outside can download is a weak place to publish from.
 
 ## The corpus
 
